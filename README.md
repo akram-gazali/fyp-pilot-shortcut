@@ -53,6 +53,15 @@ GPU code paths are CPU-tested only (`tests/test_stage5*.py`); the tiny fine-tune
 
 Optional: `scripts/tune_generator.py` (generator tuning on separate seeds, no rendering).
 
+## Stage 6 (DEV / PILOT ONLY): biased pool, seed variance, test-size recommendation
+The test split is not read. Dev settings: `configs/dev.yaml`; protocol: `PROTOCOL.md` version 2.
+```bash
+.venv/bin/python scripts/build_dev.py             # CPU, about 7 minutes: dev pools, selections, eval set, images, d=1 rates
+.venv/bin/python colab/stage6_variance.py all --dry-run --out runs/stage6_dry   # CPU check of the whole job
+```
+GPU run: the single cell in `kaggle/STAGE6_CELL.md`. Then copy `frozen.json`, `run_*.json` and `run_meta.json` into `reports/stage6/` and run
+`.venv/bin/python scripts/analyse_stage6.py`. Other documents: `docs/` (SRS, architecture, decision and supervisor logs).
+
 ## Layout
 `src/siftvqa/` library (dsl, executor, scene, templates, audit, shortcuts, splits, leakage, edits, selectors),
 `configs/` (generator, shortcuts [frozen, hashed], splits, selection), `scripts/` (one CLI per step),

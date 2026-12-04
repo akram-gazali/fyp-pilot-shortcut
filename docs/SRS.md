@@ -16,14 +16,14 @@ Priority: MoSCoW (M/S/C/W). Status: implemented / partial / pending. Last update
 | FR-8 | Selectors: plain random, loss-based difficulty, d=0-only control | S | pending | difficulty is a model-free proxy now |
 | FR-9 | Selector registry (add a selector without editing the runner) | M | pending | |
 | FR-10 | Scene-disjoint splits with a held-out operation combination and leakage checks | M | implemented | `splits.py`, `leakage.py` |
-| FR-11 | Dev split separate from test, with its own held-out template | M | pending | |
-| FR-12 | Candidate pool with a configurable shortcut-consistency rate; log d=1 rates | M | pending | |
+| FR-11 | Dev split separate from test, with its own held-out template | M | implemented | `devdata.py`, `configs/dev.yaml` |
+| FR-12 | Candidate pool with a configurable shortcut-consistency rate; log d=1 rates | M | implemented | `scripts/build_dev.py`, `reports/stage6/pools.json` |
 | FR-13 | ModelAdapter: Qwen2.5-VL-3B with LoRA | M | partial | `colab/stage4_feasibility.py`; no interface |
 | FR-14 | ModelAdapter for a second model family | S | pending | |
 | FR-15 | Evaluators: plain, held-out, seen, paired-edit joint score | M | implemented | `vlm_eval.py`, `edits.py` |
-| FR-16 | Conflict-item evaluator (accuracy where p and q disagree) | M | pending | |
+| FR-16 | Conflict-item evaluator (accuracy where p and q disagree) | M | implemented | `vlm_eval.conflict_report` |
 | FR-17 | Evaluator plug-in interface | S | pending | |
-| FR-18 | Seed-variance analysis, confidence intervals, test-size recommendation | M | partial | `power.py` uses assumed inputs |
+| FR-18 | Seed-variance analysis, confidence intervals, test-size recommendation | M | partial | `variance.py`; measured inputs await the Stage 6 GPU run |
 | FR-19 | ReportGenerator built only from result files | S | partial | `scripts/make_pilot_report.py` |
 
 ## Non-functional requirements
