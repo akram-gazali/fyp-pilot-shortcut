@@ -23,7 +23,7 @@ def signature(p):
     return f"gt({signature(p.left)},{signature(p.right)})"
 
 
-_EXAMPLE_PARAMS = {"color": "red", "shape": "square", "shape_a": "square", "shape_b": "circle"}
+_EXAMPLE_PARAMS = {"color": "red", "shape": "square", "shape_a": "square", "shape_b": "circle", "color_a": "red", "color_b": "blue"}
 
 
 def template_signature(template):

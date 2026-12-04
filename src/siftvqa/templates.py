@@ -4,6 +4,9 @@ from . import dsl
 from .executor import answer_to_str, execute
 
 TEMPLATES = ["count_cs", "exists_cs", "compare_shape", "compare_cs"]
+# Held-out combination of the DEV split only. Deliberately NOT in TEMPLATES: adding it there would change
+# the generated pool and test set.
+DEV_HELD_OUT = "compare_cc"
 
 
 def _cs(color, shape):
@@ -12,6 +15,10 @@ def _cs(color, shape):
 
 def _s(shape):
     return dsl.FilterShape(dsl.Scene(), shape)
+
+
+def _color(color):
+    return dsl.FilterColor(dsl.Scene(), color)
 
 
 def build_program(template, params):
@@ -25,6 +32,8 @@ def build_program(template, params):
         return dsl.GreaterThan(
             dsl.Count(_cs(params["color"], params["shape_a"])), dsl.Count(_s(params["shape_b"]))
         )
+    if template == DEV_HELD_OUT:  # two colour filters compared: unseen in the dev pool
+        return dsl.GreaterThan(dsl.Count(_color(params["color_a"])), dsl.Count(_color(params["color_b"])))
     raise ValueError(template)
 
 
@@ -63,6 +72,8 @@ def _candidates(template, cfg):
             {"color": c, "shape_a": a, "shape_b": b}
             for c in colors for a in shapes for b in shapes if a != b
         ]
+    if template == DEV_HELD_OUT:
+        return [{"color_a": a, "color_b": b} for a in colors for b in colors if a != b]
     raise ValueError(template)
 
 

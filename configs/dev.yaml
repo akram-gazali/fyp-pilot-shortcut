@@ -1,0 +1,22 @@
+# DEV / PILOT settings (Stage 6). Separate from the test set: new scenes, own seed namespace, own held-out template.
+seed_namespace: dev
+held_out_template: compare_cc        # "Are there more red objects than blue objects?"; never in the dev pool
+
+n_pool_scenes: 14000                 # candidate scenes for the biased pool
+questions_per_pool_scene: {count_cs: 3, exists_cs: 2, compare_shape: 1}
+pool_size: {count_cs: 9600, exists_cs: 4800, compare_shape: 1000}   # questions kept in each biased pool
+exists_yes_share: 0.5                # exists "yes" share in the pool (every "yes" is d=0 by construction)
+consistency_rates: [0.90, 0.95]      # share of d=0 within count_cs and within exists_cs (d=1: ANY shortcut disagrees)
+study_rate: 0.95                     # rate used by the variance study
+min_d1_supply_multiple: 2.0          # d=1 available / d=1 taken by the shortcut-aware arm, checked per template
+
+n_eval_scenes: 500                   # one question per template (count, exists, compare_shape, compare_cc) per scene
+
+# variance study
+arms: [matched_random, shortcut_aware]
+seeds: [0, 1, 2]
+epochs: 3
+batch_size: 4
+lr: 0.0001
+resolution: 224
+method: choice

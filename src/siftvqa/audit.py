@@ -64,6 +64,8 @@ def answer_from_params(template, params, objs):
     if template == "compare_cs":
         left = _n(objs, params["color"], params["shape_a"])
         return "yes" if left > _n(objs, shape=params["shape_b"]) else "no"
+    if template == "compare_cc":
+        return "yes" if _n(objs, color=params["color_a"]) > _n(objs, color=params["color_b"]) else "no"
     raise ValueError(template)
 
 
