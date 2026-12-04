@@ -64,3 +64,18 @@ def joint_report(edit_recs, preds_by_scene, held_out_template):
     held = [r for r in edit_recs if r["template"] == held_out_template]
     seen = [r for r in edit_recs if r["template"] != held_out_template]
     return {"held_out": one(held), "seen": one(seen), "all_paired": one(edit_recs)}
+
+
+def conflict_report(rows, preds):
+    """Accuracy on conflict items (d=1: at least one shortcut disagrees with the intended answer) and on
+    consistent items (d=0), overall and by template. Rows need qid, answer, template, d and "shortcuts".
+    A template with no shortcut has no conflict items by definition and is reported as null."""
+    def one(rs):
+        c = [r for r in rs if r["d"]]
+        k = [r for r in rs if not r["d"]]
+        return {"n_conflict": len(c), "conflict_pct": accuracy(c, preds),
+                "n_consistent": len(k), "consistent_pct": accuracy(k, preds)}
+    app = [r for r in rows if r.get("shortcuts")]
+    return {"all_with_a_shortcut": one(app) if app else None,
+            "by_template": {t: (one([r for r in app if r["template"] == t]) if any(r["template"] == t for r in app) else None)
+                            for t in sorted({r["template"] for r in rows})}}

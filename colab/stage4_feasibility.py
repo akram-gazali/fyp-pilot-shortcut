@@ -368,8 +368,8 @@ def edit_items(edits, qrow):
     items = []
     for e in edits:
         q = qrow[e["qid"]]
-        items.append(eval_item(e["relevant_scene"], img_path(e["relevant_scene"], True), q, e["answers"]["relevant"]))
-        items.append(eval_item(e["irrelevant_scene"], img_path(e["irrelevant_scene"], True), q, e["answers"]["irrelevant"]))
+        items.append(eval_item(e["relevant_scene"], e.get("relevant_image") or img_path(e["relevant_scene"], True), q, e["answers"]["relevant"]))
+        items.append(eval_item(e["irrelevant_scene"], e.get("irrelevant_image") or img_path(e["irrelevant_scene"], True), q, e["answers"]["irrelevant"]))
     return items
 
 
@@ -426,7 +426,7 @@ def cmd_zero_shot(args):
 
 # ----------------------------------------------------------------------------- training
 def make_train_batch(proc, rows, res, device, method):
-    images = [load_image(img_path(r["scene_id"]), res) for r in rows]
+    images = [load_image(r.get("image_path") or img_path(r["scene_id"]), res) for r in rows]
     prompts = [chat_text(proc, r["question"], r["template"], method) for r in rows]     # same builder as evaluation
     enc = build_train_batch(proc, prompts, [r["answer"] for r in rows], images)
     return {k: v.to(device) for k, v in enc.items()}
