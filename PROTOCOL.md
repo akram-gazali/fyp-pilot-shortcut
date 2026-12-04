@@ -19,3 +19,16 @@ Pilot runs: Colab T4 (Stage 4, torch 2.14.1+cu130) and Kaggle T4 (Stage 5, torch
 
 ## Disclosure: the pipeline check used the test split
 The tiny fine-tune (`reports/stage5/tiny_finetune.json`, PIPELINE CHECK ONLY) evaluated trained arms on 200 questions sampled from the test split (100 held-out compare_cs, 100 seen), after the primary metric was chosen. Its results are not used to tune anything and are not evidence for the hypothesis. The first run recorded plain accuracy only; a Kaggle rerun (commit 7e1383b) also recorded the paired-edit joint score per arm (63 paired held-out items).
+
+---
+
+# Version 2 (2026-12-04, committed before any Stage 6 result exists)
+Unchanged from above: the primary metric, the secondary measure, the 2-point seen guard, the 3-point margin, the test set, the held-out combination compare_cs, the frozen shortcut file, format `choice` at 224 px.
+
+| Change | Reason (2026-12-04) |
+|---|---|
+| **Dev split.** New scenes from a separate seed namespace. Dev held-out template `compare_cc` ("Are there more red objects than blue objects?", signature `gt(count(fc(S)),count(fc(S)))`), absent from the dev pool. All tuning and pilots use dev only. | The test set must never be used for tuning, and dev needs its own unseen combination. |
+| **Biased candidate pool.** The share of d=0 questions within count_cs and within exists_cs is set by config (0.90 and 0.95 built; 0.95 used for the variance study). Actual d=1 rates of every pool and selected set are logged. | Viva feedback and weak contrast: the old pool was 64% conflict on count, unlike real data. |
+| **Conflict-item accuracy** (items where a shortcut disagrees with the intended answer) is reported with overall, held-out and joint scores. It is descriptive, not a criterion. It exists only for count_cs and exists_cs; exists conflict items all have answer "no". | Needed to see whether selection changes behaviour where the shortcut fails. No new shortcut is added. |
+| **Variance study (dev only).** matched_random and shortcut_aware, seeds 0, 1, 2 (selection and training seed), 400 examples, 3 epochs, batch 4, LoRA r=16, lr 1e-4. All runs are kept and reported. Analysis: per-seed scores, mean, sd, seed-paired difference with a 95% t interval, minimum detectable difference at the current test size (355 paired items). | Seed variance is unmeasured and the test size depends on it. |
+| **Test size.** To be recommended from the dev-measured sd. Any enlargement appends new scenes, leaves the existing 500 unchanged, and is recorded here before the test set is scored. | Keeps the test set fixed with respect to results. |
