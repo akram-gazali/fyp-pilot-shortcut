@@ -14,3 +14,10 @@ Short dated entries. Dates of Stage 0-5 entries are taken from git history and `
 | 2026-12-04 | Conflict-item accuracy reported on count and exists only; no new shortcut added | The shortcut file is frozen | `PROTOCOL.md` v2 |
 | 2026-12-04 | Variance runs use 3 epochs (300 steps at batch 4) | Matches the costed study setting | `PROTOCOL.md` v2 |
 | 2026-12-04 | Plug-in interfaces designed this week, refactor next week | Gate 1 scope | `docs/architecture.md` |
+| 2026-12-05 | Stage 6 outcome (dev/pilot): joint held-out shortcut-aware minus matched random +3.0 [-5.5, 11.5]; pooled seed sd 4.0; no test size reaches the 3-point margin | Measured; all six runs kept | `reports/stage6/` |
+| 2026-12-05 | Label skew is not treated as the cause of the arm difference | Matched random copies the shortcut-aware answer counts, so both arms share the skew | `reports/stage6b/labels.md` |
+| 2026-12-05 | Stage 6b uses one new configuration: 1 epoch, lr 5e-5, 400 examples; no 5-seed baseline of the old one | Both changes act against memorisation; GPU budget of 3 h | `PROTOCOL.md` v3 |
+| 2026-12-05 | Budget 1000 deferred | d=1 supply multiple would be 1.2 on the current pool; a larger pool means new dev data | `PROTOCOL.md` v3 |
+| 2026-12-05 | Dose sweep 0.3, 0.5, 1.0 with a label and bucket quota shared by all arms; one matched-random arm | Only the d=1 share then differs between arms | `PROTOCOL.md` v3 |
+| 2026-12-05 | Dose-selection rule and the 8-seed fallback fixed before any Stage 6b run | Avoid choosing after seeing results | `PROTOCOL.md` v3 |
+| 2026-12-05 | Stage 6b evaluation trimmed to originals and held-out edits; frozen reference reused | Fit the GPU budget | `PROTOCOL.md` v3 |

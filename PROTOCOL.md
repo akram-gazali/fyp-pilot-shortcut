@@ -32,3 +32,24 @@ Unchanged from above: the primary metric, the secondary measure, the 2-point see
 | **Conflict-item accuracy** (items where a shortcut disagrees with the intended answer) is reported with overall, held-out and joint scores. It is descriptive, not a criterion. It exists only for count_cs and exists_cs; exists conflict items all have answer "no". | Needed to see whether selection changes behaviour where the shortcut fails. No new shortcut is added. |
 | **Variance study (dev only).** matched_random and shortcut_aware, seeds 0, 1, 2 (selection and training seed), 400 examples, 3 epochs, batch 4, LoRA r=16, lr 1e-4. All runs are kept and reported. Analysis: per-seed scores, mean, sd, seed-paired difference with a 95% t interval, minimum detectable difference at the current test size (355 paired items). | Seed variance is unmeasured and the test size depends on it. |
 | **Test size.** To be recommended from the dev-measured sd. Any enlargement appends new scenes, leaves the existing 500 unchanged, and is recorded here before the test set is scored. | Keeps the test set fixed with respect to results. |
+
+---
+
+# Version 3 (2026-12-05, committed before any Stage 6b run). DEV / PILOT ONLY
+Unchanged: the primary metric, the secondary measure, the 2-point seen guard, the 3-point margin, the test set, the held-out combination compare_cs, the frozen shortcut file, format `choice` at 224 px. Stage 6b reads the dev split only; the test set is not scored.
+
+**Why (2026-12-05).** Stage 6 (dev, 3 seeds): pooled seed sd of the joint held-out score 4.0 points [2.4, 11.6], so no test size reaches 80% power for the 3-point margin; shortcut-aware minus matched random +3.0 [-5.5, 11.5]; conflict accuracy -2.7.
+
+| Item | Definition |
+|---|---|
+| Configuration | 400 examples, **1 epoch, lr 5e-5**, batch 4, LoRA r=16, 224 px, `choice`, 0.95 dev pool. Epochs and lr change together, so a change in sd cannot be attributed to either. A budget of 1000 is not run: the pool's d=1 supply multiple would be 1.2, below the required 2.0. |
+| Arms | `matched_random`, `sa_d030`, `sa_d050`, `shortcut_aware` (dose 1.0, unchanged selection code). Seeds 0 to 4. 20 runs, all kept. |
+| Dose | Share of d=1 among the 240 eligible slots (160 count_cs, 80 exists_cs "no"): 72, 120, 240. All arms have the (template, answer, object-count bucket) quota of `shortcut_aware`. A lower dose replaces some of its d=1 examples by d=0 examples of the same cell; the sets are nested. |
+| Evaluation | 2000 dev originals and the 838 held-out (compare_cc) edit images. The seen joint score is not computed. The frozen-model reference is reused from Stage 6 (same eval files). |
+| Comparisons | Each dose minus matched random, paired by seed, 95% t interval (df 4): joint held-out, plain held-out, plain seen, conflict, consistent. Three comparisons, no multiplicity correction. Descriptive. |
+| Seed sd reading rule | Joint held-out sd pooled over the 4 arms (df 16), with a 95% interval, and per arm. The configuration is "promising" if the pooled sd is at most 2.1 points (the ceiling for k=8 seeds). The comparison with Stage 6 (3 seeds) is descriptive. |
+| **Dose-selection rule for the later study** | Among `sa_d030`, `sa_d050`, `shortcut_aware`: a dose qualifies if the seen guard passes (mean paired seen-accuracy difference against matched random at least -2 points) and conflict accuracy is not below matched random (mean paired difference at least 0). Choose the qualifying dose with the highest mean joint held-out score; equal means: the lower dose. If none qualifies, report that and carry no dose forward. |
+| **Fallback if pooled sd > 2.1** | The study uses 8 seeds and reports the effect size with its confidence interval as it is. No metric or design change after seeing results. |
+| Secondary, descriptive: yes/no margin | Stage 6 saved only the chosen answers, so this cannot be computed for Stage 6 (or for the reused frozen reference). Stage 6b also saves the yes and no log-probabilities and reports the AUC of log p(yes) - log p(no) on compare_cc relevant edits. Predictions and all other scores are unchanged. |
+| Exploratory diagnostics | compare_cc relevant-edit accuracy by true answer; count conflict accuracy for true counts 0-2 and 3+, with under- and over-counting errors. Chosen after looking at Stage 6 predictions. |
+| Label distributions | Answer counts per template for every selected set, compared across arms, with the pool and with the dev eval set. |
