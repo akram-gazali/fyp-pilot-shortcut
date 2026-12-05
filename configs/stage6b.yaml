@@ -1,0 +1,13 @@
+# DEV / PILOT ONLY (Stage 6b): noise reduction and d=1 dose sweep on the Stage 6 dev split. See PROTOCOL.md version 3.
+# Data, held-out template, resolution and answer format come from configs/dev.yaml (unchanged).
+study_rate: 0.95
+baseline: matched_random
+arms: [matched_random, sa_d030, sa_d050, shortcut_aware]
+doses: {sa_d030: 0.3, sa_d050: 0.5, shortcut_aware: 1.0}   # share of d=1 among the eligible slots
+seeds: [0, 1, 2, 3, 4]
+epochs: 1
+batch_size: 4
+lr: 0.00005
+sd_ceiling_points: 2.1       # pooled seed sd at or below this: "promising"
+fallback_seeds: 8            # otherwise the study uses this many seeds
+seen_guard_points: 2.0

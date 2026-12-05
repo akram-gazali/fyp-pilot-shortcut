@@ -195,3 +195,47 @@ def run_all_arms(pool, cfg, seed):
     for name, (ids, _) in arms.items():
         assert len(ids) == cfg["budget"] and len(set(ids)) == len(ids), f"{name}: size {len(ids)}"
     return arms, quota, plan
+
+
+def select_dose(pool, sa_ids, fraction, seed, buckets):
+    """Stage 6b dose arm: the shortcut-aware selection with only `fraction` of its eligible d=1 slots kept.
+    Eligible slots are the count_cs examples and the exists_cs "no" examples (the d=1 picks of `sa_ids`). Every other
+    slot is refilled by a d=0 example of the same (template, answer, object-count bucket), so template, answer and
+    bucket counts equal those of `sa_ids` exactly. Exactly round(fraction * slots) d=1 examples remain per template,
+    spread proportionally over the cells. Sets are nested: a lower fraction keeps a subset of the d=1 examples of a
+    higher one and uses the same replacement for a given slot. Shared base and exists "yes" are untouched.
+    -> (qids in the order of sa_ids, info). Raises ValueError if a cell lacks d=0 supply."""
+    if not 0 <= fraction <= 1:
+        raise ValueError(fraction)
+    by_id = {r["qid"]: r for r in pool}
+    taken = set(sa_ids)
+    cells = defaultdict(list)
+    for i in sa_ids:
+        r = by_id[i]
+        if r["template"] == "count_cs" or (r["template"] == "exists_cs" and r["answer"] == "no"):
+            if not r["d"]:
+                raise ValueError(f"eligible slot {i} is not d=1: shortcut-aware shortfall or wrong input")
+            cells[(r["template"], r["answer"], bucket_of(r["n_objects"], buckets))].append(i)
+    order, replacement = defaultdict(list), {}
+    for cell in sorted(cells):
+        t, a, b = cell
+        slots = list(cells[cell])
+        make_rng(seed, "dose-d1", *cell).shuffle(slots)
+        d0 = sorted((r["qid"] for r in pool if r["template"] == t and r["answer"] == a and not r["d"]
+                     and bucket_of(r["n_objects"], buckets) == b and r["qid"] not in taken))
+        if len(d0) < len(slots):
+            raise ValueError(f"not enough d=0 examples in cell {cell}: need {len(slots)}, have {len(d0)}")
+        make_rng(seed, "dose-d0", *cell).shuffle(d0)
+        tie = make_rng(seed, "dose-tie", *cell)
+        for j, slot in enumerate(slots):
+            replacement[slot] = d0[j]
+            order[t].append(((j + 0.5) / len(slots), tie.random(), slot))
+    drop, info = set(), {"fraction": fraction, "d1_kept": {}, "eligible": {}}
+    for t, entries in order.items():
+        keep = round(fraction * len(entries))
+        entries.sort()
+        drop |= {slot for _p, _t, slot in entries[keep:]}
+        info["d1_kept"][t], info["eligible"][t] = keep, len(entries)
+    out = [replacement[i] if i in drop else i for i in sa_ids]
+    assert len(set(out)) == len(out)
+    return out, info

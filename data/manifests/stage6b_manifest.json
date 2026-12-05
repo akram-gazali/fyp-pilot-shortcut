@@ -1,0 +1,21 @@
+{
+  "stage": "6b-dev",
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS",
+  "stage6_manifest_sha256": "fb1371131177e1baaca4c7090d36cd1a0f7533520ecb7335af968c285b23c8a0",
+  "config_sha256": {
+    "stage6b": "5c57d3c89a27b7bb722ecdbeed82679d773d9d1d07d046e3786ed6ccdf3b89e2",
+    "selection": "374a9284d955c3dfb63027cb4b3b845b3c8c4cf13c46cd48a136d24f495cebc6"
+  },
+  "files_sha256": {
+    "selection_seed0": "cf22d283ab691b00215dc2119c07604746486d566dc68173879a67ca6ca88262",
+    "selection_seed1": "bc000c2b1ad3a9d43c070ef4a90352a2a8fce9cf411ba4838d02c066b9e82689",
+    "selection_seed2": "c094ed27527fbf1dbf4e32488d7f17fe2f1e1a30832bb8e11f162831f1a986b3",
+    "selection_seed3": "6a1aed117a23485e149134790efa77541f327527141be308c49c9d183abfe210",
+    "selection_seed4": "8c7c1c50c8881ed2bd8b340cea63f68881e2941fb0ade83ff45e486ae2032aba"
+  },
+  "counts": {
+    "selected_questions": 3361,
+    "training_scenes": 3034,
+    "label_audit_mismatches": 0
+  }
+}
