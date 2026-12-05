@@ -1,7 +1,7 @@
 # SIFT-VQA software requirements (skeleton)
 Framework and benchmark for comparing training-example selection strategies under shortcuts, across datasets and VLMs.
 SIFT (shortcut-aware selection of examples where intended program p and shortcut q disagree, d=1) is the proposed method.
-Priority: MoSCoW (M/S/C/W). Status: implemented / partial / pending. Last updated 2026-12-04.
+Priority: MoSCoW (M/S/C/W). Status: implemented / partial / pending. Last updated 2026-12-05.
 
 ## Functional requirements
 | ID | Requirement | Pri | Status | Evidence / note |
@@ -23,8 +23,11 @@ Priority: MoSCoW (M/S/C/W). Status: implemented / partial / pending. Last update
 | FR-15 | Evaluators: plain, held-out, seen, paired-edit joint score | M | implemented | `vlm_eval.py`, `edits.py` |
 | FR-16 | Conflict-item evaluator (accuracy where p and q disagree) | M | implemented | `vlm_eval.conflict_report` |
 | FR-17 | Evaluator plug-in interface | S | pending | |
-| FR-18 | Seed-variance analysis, confidence intervals, test-size recommendation | M | partial | `variance.py`; measured inputs await the Stage 6 GPU run |
+| FR-18 | Seed-variance analysis, confidence intervals, test-size recommendation | M | implemented | `variance.py`, `reports/stage6/` (dev: 3-point margin not reachable at any test size) |
 | FR-19 | ReportGenerator built only from result files | S | partial | `scripts/make_pilot_report.py` |
+| FR-20 | Selector with a controlled d=1 share (dose) under a fixed label quota | M | implemented | `selectors.select_dose`; GPU results pending (Stage 6b) |
+| FR-21 | Report answer-label distributions of every selected set and compare arms | M | implemented | `labels.py`, `reports/stage6b/labels.md` |
+| FR-22 | Threshold-free yes/no margin (AUC) as a descriptive measure | C | implemented | `diagnostics.py`; GPU results pending |
 
 ## Non-functional requirements
 | ID | Requirement | Pri | Status | Evidence / note |

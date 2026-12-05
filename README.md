@@ -62,6 +62,16 @@ The test split is not read. Dev settings: `configs/dev.yaml`; protocol: `PROTOCO
 GPU run: the single cell in `kaggle/STAGE6_CELL.md`. Then copy `frozen.json`, `run_*.json` and `run_meta.json` into `reports/stage6/` and run
 `.venv/bin/python scripts/analyse_stage6.py`. Other documents: `docs/` (SRS, architecture, decision and supervisor logs).
 
+## Stage 6b (DEV / PILOT ONLY): noise reduction and d=1 dose sweep
+Protocol: `PROTOCOL.md` version 3; settings: `configs/stage6b.yaml`. Stage 6 run files are in `reports/stage6/`.
+```bash
+.venv/bin/python scripts/build_stage6b.py          # CPU, after build_dev.py: selections, training images, label report
+.venv/bin/python colab/stage6b_dose.py run --dry-run --out runs/stage6b_dry
+.venv/bin/python colab/stage6b_dose.py analyse --out runs/stage6b_dry
+```
+GPU run: the single cell in `kaggle/STAGE6B_CELL.md`. Then copy `run_*.json` and `run_meta.json` into `reports/stage6b/` and run
+`.venv/bin/python scripts/analyse_stage6b.py`.
+
 ## Layout
 `src/siftvqa/` library (dsl, executor, scene, templates, audit, shortcuts, splits, leakage, edits, selectors),
 `configs/` (generator, shortcuts [frozen, hashed], splits, selection), `scripts/` (one CLI per step),
