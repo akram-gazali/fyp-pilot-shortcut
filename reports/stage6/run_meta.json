@@ -1,0 +1,60 @@
+{
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS",
+  "config": {
+    "args": {
+      "batch_size": "16",
+      "cmd": "all",
+      "dry_run": "False",
+      "dtype": "auto",
+      "load_4bit": "False",
+      "lora_r": "16",
+      "out": "/kaggle/working/stage6_results",
+      "skip_version_check": "False"
+    },
+    "dev": {
+      "arms": [
+        "matched_random",
+        "shortcut_aware"
+      ],
+      "batch_size": 4,
+      "consistency_rates": [
+        0.9,
+        0.95
+      ],
+      "epochs": 3,
+      "exists_yes_share": 0.5,
+      "held_out_template": "compare_cc",
+      "lr": 0.0001,
+      "method": "choice",
+      "min_d1_supply_multiple": 2.0,
+      "n_eval_scenes": 500,
+      "n_pool_scenes": 14000,
+      "pool_size": {
+        "compare_shape": 1000,
+        "count_cs": 9600,
+        "exists_cs": 4800
+      },
+      "questions_per_pool_scene": {
+        "compare_shape": 1,
+        "count_cs": 3,
+        "exists_cs": 2
+      },
+      "resolution": 224,
+      "seed_namespace": "dev",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "study_rate": 0.95
+    }
+  },
+  "fingerprint": "a02af7f8d3511d23",
+  "git": {
+    "commit": "3de875ad401bf9593c7ba9f6d36e09e735484249",
+    "dirty": false
+  },
+  "python": "3.13.16",
+  "stage": "6-variance",
+  "written_utc": "2026-12-05T10:48:45+00:00"
+}

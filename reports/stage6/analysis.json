@@ -1,0 +1,356 @@
+{
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS",
+  "arms": {
+    "a": "shortcut_aware",
+    "b": "matched_random"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "metrics": {
+    "joint_heldout": {
+      "description": "joint score, held-out (primary analogue)",
+      "a": {
+        "per_seed": [
+          78.04,
+          82.1,
+          79.24
+        ],
+        "mean": 79.793,
+        "sd": 2.086
+      },
+      "b": {
+        "per_seed": [
+          71.12,
+          81.62,
+          77.57
+        ],
+        "mean": 76.77,
+        "sd": 5.296
+      },
+      "difference_a_minus_b": {
+        "per_seed": [
+          6.92,
+          0.48,
+          1.67
+        ],
+        "mean": 3.023,
+        "sd": 3.427,
+        "ci95": [
+          -5.49,
+          11.536
+        ],
+        "df": 2
+      },
+      "sigma_seed_pooled": {
+        "points": 4.024,
+        "df": 4,
+        "ci95": [
+          2.411,
+          11.57
+        ]
+      }
+    },
+    "plain_heldout": {
+      "description": "plain accuracy, held-out",
+      "a": {
+        "per_seed": [
+          99.8,
+          98.6,
+          99.4
+        ],
+        "mean": 99.267,
+        "sd": 0.611
+      },
+      "b": {
+        "per_seed": [
+          98.2,
+          98.2,
+          98.8
+        ],
+        "mean": 98.4,
+        "sd": 0.346
+      },
+      "difference_a_minus_b": {
+        "per_seed": [
+          1.6,
+          0.4,
+          0.6
+        ],
+        "mean": 0.867,
+        "sd": 0.643,
+        "ci95": [
+          -0.731,
+          2.464
+        ],
+        "df": 2
+      },
+      "sigma_seed_pooled": {
+        "points": 0.497,
+        "df": 4,
+        "ci95": [
+          0.298,
+          1.428
+        ]
+      }
+    },
+    "plain_seen": {
+      "description": "plain accuracy, seen (guard)",
+      "a": {
+        "per_seed": [
+          96.0,
+          96.53,
+          97.33
+        ],
+        "mean": 96.62,
+        "sd": 0.67
+      },
+      "b": {
+        "per_seed": [
+          97.4,
+          97.8,
+          97.53
+        ],
+        "mean": 97.577,
+        "sd": 0.204
+      },
+      "difference_a_minus_b": {
+        "per_seed": [
+          -1.4,
+          -1.27,
+          -0.2
+        ],
+        "mean": -0.957,
+        "sd": 0.659,
+        "ci95": [
+          -2.593,
+          0.679
+        ],
+        "df": 2
+      },
+      "sigma_seed_pooled": {
+        "points": 0.495,
+        "df": 4,
+        "ci95": [
+          0.297,
+          1.423
+        ]
+      }
+    },
+    "joint_seen": {
+      "description": "joint score, seen",
+      "a": {
+        "per_seed": [
+          87.06,
+          85.87,
+          88.16
+        ],
+        "mean": 87.03,
+        "sd": 1.145
+      },
+      "b": {
+        "per_seed": [
+          87.69,
+          89.66,
+          87.77
+        ],
+        "mean": 88.373,
+        "sd": 1.115
+      },
+      "difference_a_minus_b": {
+        "per_seed": [
+          -0.63,
+          -3.79,
+          0.39
+        ],
+        "mean": -1.343,
+        "sd": 2.179,
+        "ci95": [
+          -6.758,
+          4.071
+        ],
+        "df": 2
+      },
+      "sigma_seed_pooled": {
+        "points": 1.13,
+        "df": 4,
+        "ci95": [
+          0.677,
+          3.249
+        ]
+      }
+    },
+    "conflict": {
+      "description": "accuracy on conflict items (count, exists)",
+      "a": {
+        "per_seed": [
+          90.95,
+          90.24,
+          93.81
+        ],
+        "mean": 91.667,
+        "sd": 1.89
+      },
+      "b": {
+        "per_seed": [
+          93.81,
+          94.52,
+          94.76
+        ],
+        "mean": 94.363,
+        "sd": 0.494
+      },
+      "difference_a_minus_b": {
+        "per_seed": [
+          -2.86,
+          -4.28,
+          -0.95
+        ],
+        "mean": -2.697,
+        "sd": 1.671,
+        "ci95": [
+          -6.848,
+          1.455
+        ],
+        "df": 2
+      },
+      "sigma_seed_pooled": {
+        "points": 1.381,
+        "df": 4,
+        "ci95": [
+          0.828,
+          3.971
+        ]
+      }
+    },
+    "consistent": {
+      "description": "accuracy on consistent items (count, exists)",
+      "a": {
+        "per_seed": [
+          96.9,
+          98.45,
+          98.1
+        ],
+        "mean": 97.817,
+        "sd": 0.813
+      },
+      "b": {
+        "per_seed": [
+          98.62,
+          98.97,
+          98.28
+        ],
+        "mean": 98.623,
+        "sd": 0.345
+      },
+      "difference_a_minus_b": {
+        "per_seed": [
+          -1.72,
+          -0.52,
+          -0.18
+        ],
+        "mean": -0.807,
+        "sd": 0.809,
+        "ci95": [
+          -2.817,
+          1.203
+        ],
+        "df": 2
+      },
+      "sigma_seed_pooled": {
+        "points": 0.624,
+        "df": 4,
+        "ci95": [
+          0.374,
+          1.795
+        ]
+      }
+    }
+  },
+  "minimum_detectable_difference_points": {
+    "note": "joint held-out, k=3 seeds, 80% power; null = not reachable at this size",
+    "current_test_n=355": {
+      "sigma_point": null,
+      "sigma_upper95": null
+    },
+    "dev_n=419": {
+      "sigma_point": null,
+      "sigma_upper95": null
+    }
+  },
+  "test_size": {
+    "margin_points": 3.0,
+    "paired_coverage_of_test_scenes": 0.71,
+    "psi_measured": 0.0621,
+    "psi_used": 0.0621,
+    "psi_floor_applied": false,
+    "rows": [
+      {
+        "k_seeds": 3,
+        "sigma": "point",
+        "sigma_points": 4.024,
+        "paired_items": null,
+        "test_scenes": null
+      },
+      {
+        "k_seeds": 3,
+        "sigma": "upper95",
+        "sigma_points": 11.57,
+        "paired_items": null,
+        "test_scenes": null
+      },
+      {
+        "k_seeds": 5,
+        "sigma": "point",
+        "sigma_points": 4.024,
+        "paired_items": null,
+        "test_scenes": null
+      },
+      {
+        "k_seeds": 5,
+        "sigma": "upper95",
+        "sigma_points": 11.57,
+        "paired_items": null,
+        "test_scenes": null
+      },
+      {
+        "k_seeds": 8,
+        "sigma": "point",
+        "sigma_points": 4.024,
+        "paired_items": null,
+        "test_scenes": null
+      },
+      {
+        "k_seeds": 8,
+        "sigma": "upper95",
+        "sigma_points": 11.57,
+        "paired_items": null,
+        "test_scenes": null
+      }
+    ],
+    "recommendation": {
+      "reachable": false,
+      "note": "seed noise at its point estimate exceeds the ceiling for every k in (3, 5, 8): no test size gives 80% power for a 3-point margin"
+    }
+  },
+  "seen_guard": {
+    "mean_difference_points": -0.957,
+    "within_2_points": true
+  },
+  "frozen_model_on_dev": {
+    "joint_heldout": 73.75,
+    "joint_seen": 77.43,
+    "plain_heldout": 97.6,
+    "plain_seen": 93.8,
+    "conflict": 88.57,
+    "consistent": 97.24
+  },
+  "caveats": [
+    "3 seeds give a very rough sd; read the interval, not the point estimate",
+    "dev held-out is compare_cc, not the test held-out compare_cs: carry-over of sigma and psi is ASSUMED",
+    "sigma over a fixed item set includes training and selection randomness"
+  ],
+  "dry_run": false
+}
