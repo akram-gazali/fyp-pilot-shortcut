@@ -233,9 +233,10 @@ def candidate_token_ids(proc, templates):
     return table
 
 
-def run_choice(model, proc, items, res, bs):
+def run_choice(model, proc, items, res, bs, keep=None):
     """Choice scoring: one forward pass per batch; the answer is the candidate with the highest log-probability at
-    the first answer position. No generation. Returns {key: answer}, seconds per item."""
+    the first answer position. No generation. Returns {key: answer}, seconds per item.
+    keep: optional dict, filled with {key: {answer: log-prob}} for yes/no items (does not change any prediction)."""
     import torch
     proc.tokenizer.padding_side = "left"
     model.eval()
@@ -254,8 +255,10 @@ def run_choice(model, proc, items, res, bs):
             logp = torch.log_softmax(logits.float(), dim=-1).cpu()
         for row, c in enumerate(chunk):
             need = {tid for ids in table[c["template"]].values() for tid in ids}
-            best, _ = formats.best_candidate({t: float(logp[row, t]) for t in need}, table[c["template"]])
+            best, scores = formats.best_candidate({t: float(logp[row, t]) for t in need}, table[c["template"]])
             out[c["key"]] = best
+            if keep is not None and formats.answer_kind(c["template"]) == "yesno":
+                keep[c["key"]] = scores
         if (i // bs) % 20 == 0:
             print(f"  choice {i + len(chunk)}/{len(items)}", flush=True)
     torch.cuda.synchronize()
