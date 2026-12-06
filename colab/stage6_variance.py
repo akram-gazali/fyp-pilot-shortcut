@@ -207,6 +207,8 @@ def main():
     ap.add_argument("--batch-size", type=int, default=16, help="inference batch size")
     args = ap.parse_args()
     dcfg = load_config(ROOT / "configs" / "dev.yaml")
+    if args.cmd in ('run', 'all'):
+        s4.require_gpu(args)
     steps = ["prepare", "run", "analyse"] if args.cmd == "all" else [args.cmd]
     for s in steps:
         {"prepare": cmd_prepare, "run": cmd_run, "analyse": cmd_analyse}[s](args, dcfg)

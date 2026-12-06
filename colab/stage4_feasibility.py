@@ -108,6 +108,17 @@ def dtype_name(dtype):
     return str(dtype).replace("torch.", "")
 
 
+def require_gpu(args):
+    """Stop at once, before any slow CPU preparation, if no GPU is visible (a Kaggle notebook saved with Accelerator "None" gets a
+    CPU-only torch and fails only when the model loads)."""
+    if getattr(args, "dry_run", False):
+        return
+    import torch
+    if not torch.cuda.is_available():
+        sys.exit(f"STOP: no GPU available (torch {torch.__version__}). In Kaggle set Accelerator to GPU T4 in the notebook settings "
+                 "(and in Save Version > Advanced settings) before running.")
+
+
 def preflight(args):
     if args.dry_run or args.skip_version_check:
         return {}

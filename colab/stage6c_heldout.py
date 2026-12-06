@@ -169,6 +169,8 @@ def main():
     ap.add_argument("--lora-r", type=int, default=16)
     ap.add_argument("--batch-size", type=int, default=16, help="inference batch size")
     args = ap.parse_args()
+    if args.cmd in ('run', 'all'):
+        s4.require_gpu(args)
     for step in ["prepare", "run", "analyse"] if args.cmd == "all" else [args.cmd]:
         {"prepare": cmd_prepare, "run": cmd_run, "analyse": lambda a: run_analysis(a.out)}[step](args)
 

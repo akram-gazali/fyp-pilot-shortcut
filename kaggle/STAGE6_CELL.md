@@ -5,6 +5,7 @@ Paste this as the only cell, then **Save Version > Save & Run All**.
 ```
 %%bash
 set -euo pipefail
+nvidia-smi -L || { echo "STOP: no GPU. Set Accelerator to GPU T4 in the notebook settings."; exit 1; }
 export CUDA_VISIBLE_DEVICES=0 HF_HOME=/kaggle/temp/hf
 R=/kaggle/temp/fyp-pilot-shortcut
 O=/kaggle/working/stage6_results

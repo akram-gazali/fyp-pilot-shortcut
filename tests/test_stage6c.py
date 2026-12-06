@@ -126,3 +126,22 @@ def test_repeatability():
     run = lambda seen, conf: {"plain": {"seen_pct": seen}, "conflict": {"all_with_a_shortcut": {"conflict_pct": conf}}}
     r = repeatability({("a", 0): run(97.0, 93.0)}, {("a", 0): run(96.5, 93.0), ("b", 0): run(1, 1)})
     assert r["n_values"] == 2 and r["n_identical"] == 1 and r["mean_abs_difference"] == 0.25
+
+
+def test_jobs_stop_at_once_without_a_gpu():
+    import importlib.util
+    from types import SimpleNamespace
+    pytest.importorskip("torch")
+    import torch
+    if torch.cuda.is_available():
+        pytest.skip("a GPU is present")
+    spec = importlib.util.spec_from_file_location("s4gpu", ROOT / "colab" / "stage4_feasibility.py")
+    s4 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(s4)
+    s4.require_gpu(SimpleNamespace(dry_run=True))                      # dry runs are allowed on the CPU
+    with pytest.raises(SystemExit, match="no GPU"):
+        s4.require_gpu(SimpleNamespace(dry_run=False))
+    for f in ("stage6_variance", "stage6b_dose", "stage6c_heldout"):
+        assert "s4.require_gpu(args)" in (ROOT / "colab" / f"{f}.py").read_text(), f
+    for cell in ("STAGE6_CELL", "STAGE6B_CELL", "STAGE6C_CELL"):
+        assert "nvidia-smi -L" in (ROOT / "kaggle" / f"{cell}.md").read_text(), cell
