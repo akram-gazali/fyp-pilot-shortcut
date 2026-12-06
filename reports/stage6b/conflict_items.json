@@ -1,0 +1,103 @@
+{
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS",
+  "n_conflict_items": 420,
+  "by_arm": {
+    "sa_d030": {
+      "0": {
+        "psi": 0.1,
+        "arm_right_baseline_wrong": 31,
+        "arm_wrong_baseline_right": 11,
+        "n_items": 420
+      },
+      "1": {
+        "psi": 0.07857,
+        "arm_right_baseline_wrong": 14,
+        "arm_wrong_baseline_right": 19,
+        "n_items": 420
+      },
+      "2": {
+        "psi": 0.05,
+        "arm_right_baseline_wrong": 11,
+        "arm_wrong_baseline_right": 10,
+        "n_items": 420
+      },
+      "3": {
+        "psi": 0.03571,
+        "arm_right_baseline_wrong": 11,
+        "arm_wrong_baseline_right": 4,
+        "n_items": 420
+      },
+      "4": {
+        "psi": 0.0881,
+        "arm_right_baseline_wrong": 30,
+        "arm_wrong_baseline_right": 7,
+        "n_items": 420
+      }
+    },
+    "sa_d050": {
+      "0": {
+        "psi": 0.10476,
+        "arm_right_baseline_wrong": 34,
+        "arm_wrong_baseline_right": 10,
+        "n_items": 420
+      },
+      "1": {
+        "psi": 0.06667,
+        "arm_right_baseline_wrong": 11,
+        "arm_wrong_baseline_right": 17,
+        "n_items": 420
+      },
+      "2": {
+        "psi": 0.04762,
+        "arm_right_baseline_wrong": 10,
+        "arm_wrong_baseline_right": 10,
+        "n_items": 420
+      },
+      "3": {
+        "psi": 0.05476,
+        "arm_right_baseline_wrong": 16,
+        "arm_wrong_baseline_right": 7,
+        "n_items": 420
+      },
+      "4": {
+        "psi": 0.08571,
+        "arm_right_baseline_wrong": 31,
+        "arm_wrong_baseline_right": 5,
+        "n_items": 420
+      }
+    },
+    "shortcut_aware": {
+      "0": {
+        "psi": 0.11429,
+        "arm_right_baseline_wrong": 37,
+        "arm_wrong_baseline_right": 11,
+        "n_items": 420
+      },
+      "1": {
+        "psi": 0.04524,
+        "arm_right_baseline_wrong": 10,
+        "arm_wrong_baseline_right": 9,
+        "n_items": 420
+      },
+      "2": {
+        "psi": 0.05,
+        "arm_right_baseline_wrong": 13,
+        "arm_wrong_baseline_right": 8,
+        "n_items": 420
+      },
+      "3": {
+        "psi": 0.05476,
+        "arm_right_baseline_wrong": 18,
+        "arm_wrong_baseline_right": 5,
+        "n_items": 420
+      },
+      "4": {
+        "psi": 0.08333,
+        "arm_right_baseline_wrong": 25,
+        "arm_wrong_baseline_right": 10,
+        "n_items": 420
+      }
+    }
+  },
+  "source": "per-run prediction files of the Kaggle job (not committed)"
+}
