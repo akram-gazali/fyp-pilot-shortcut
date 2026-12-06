@@ -1,0 +1,16 @@
+# DEV / PILOT ONLY (Stage 6c): option (a) dev check. See PROTOCOL.md version 4 (draft).
+# Training sets, seeds and training settings are those of Stage 6b (configs/stage6b.yaml), arms restricted to three.
+held_out_template: compare_cx        # DEV held-out; "Are there more red squares than blue objects?"; never in the dev pool
+cx_questions_per_scene: 2            # on the 500 dev eval scenes; raise (max 4) before any run if fewer conflict items than below
+min_conflict_items: 150
+study_rate: 0.95
+baseline: matched_random
+arms: [matched_random, sa_d030, shortcut_aware]
+doses: {sa_d030: 0.3, shortcut_aware: 1.0}
+seeds: [0, 1, 2, 3, 4]
+epochs: 1
+batch_size: 4
+lr: 0.00005
+seen_guard_points: 2.0
+yes_guard_points: 2.0                # proposed guard: accuracy on non-conflict held-out "yes" items
+margin_points: 3.0

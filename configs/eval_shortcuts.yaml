@@ -1,0 +1,10 @@
+# EVALUATOR-ONLY what-if shortcuts (PROTOCOL.md version 4 draft, DEV / PILOT ONLY). They are never used to select training
+# examples and they do not change configs/shortcuts.yaml (frozen; its hash stays in every manifest).
+# A what-if shortcut applies one of the frozen filter-dropping rules to the LEFT count term of a compare template (the
+# colour+shape count, which is the count_cs program). A held-out question is a "conflict item" if the what-if answer
+# differs from the intended answer.
+# compare_cx is the DEV held-out template of the Stage 6c check. compare_cs is listed so that the two can be compared; it is
+# NOT applied to the test split in this stage.
+shortcuts:
+  - {name: cmp_left_ignore_color, templates: [compare_cx, compare_cs], rule: drop_color, term: left}
+  - {name: cmp_left_ignore_shape, templates: [compare_cx, compare_cs], rule: drop_shape, term: left}

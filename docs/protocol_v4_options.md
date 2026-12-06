@@ -1,4 +1,6 @@
 # PROTOCOL v4: options (DRAFT, NOT ACTIVE)
+**Update 2026-12-06:** the project owner chose option (a) for a dev check (Stage 6c). Its rules are recorded in `PROTOCOL.md` version 4 (draft). Adoption for the test set is still undecided.
+
 **DEV / PILOT ONLY - NOT RESULTS.** 2026-12-06. This file is a draft for discussion. `PROTOCOL.md` is unchanged and versions 1 to 3 stay in force. Nothing here is active until the project owner picks an option and it is appended to `PROTOCOL.md` with a date, before the test set is scored. All numbers are dev/pilot numbers from `reports/stage6b/followup.md` (5 seeds; the sd of a paired difference has 4 df, so its 95% interval runs from about 0.6x to 2.9x).
 
 ## Why these options (evidence)
