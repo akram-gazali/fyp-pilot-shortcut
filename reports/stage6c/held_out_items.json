@@ -1,0 +1,55 @@
+{
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS",
+  "held_out_template": "compare_cx",
+  "signature": "gt(count(fc(fs(S))),count(fc(S)))",
+  "compare_cs_signature": "gt(count(fc(fs(S))),count(fs(S)))",
+  "question_example": "Are there more orange circles than red objects?",
+  "eval_scenes": 500,
+  "questions_per_scene": 2,
+  "dev_items_touched_before_training": {
+    "n_questions": 986,
+    "n_with_paired_edit": 809,
+    "by_rule": {
+      "cmp_left_ignore_color": 162,
+      "cmp_left_ignore_shape": 81
+    },
+    "n_conflict_either_rule": 226,
+    "n_conflict_both_rules": 17,
+    "conflict_pct_of_questions": 22.92,
+    "conflict_by_intended_answer": {
+      "yes": 0,
+      "no": 226
+    },
+    "non_conflict_by_intended_answer": {
+      "yes": 490,
+      "no": 270
+    },
+    "conflict_with_paired_edit": 223,
+    "intended_answer_by_template": {
+      "yes": 490,
+      "no": 496
+    }
+  },
+  "compare_cs_what_if_on_dev_scenes_for_reference": {
+    "n": 3000,
+    "drop_color_differs_pct": 19.77,
+    "drop_shape_differs_pct": 5.2,
+    "either_differs_pct": 23.87
+  },
+  "gpu_estimate": {
+    "timing_from_stage6b": {
+      "sec_per_step": 1.2974,
+      "sec_per_eval_item": 0.0976,
+      "overhead_sec": 10.2277
+    },
+    "eval_items_per_run": 4104,
+    "steps": 100,
+    "hours_per_run": 0.15,
+    "runs": 15,
+    "runs_hours": 2.25,
+    "frozen_hours": 0.1,
+    "setup_hours_assumed": 0.25,
+    "total_hours": 2.6,
+    "note": "extrapolated from Stage 6b timings; setup and frozen load ASSUMED"
+  }
+}

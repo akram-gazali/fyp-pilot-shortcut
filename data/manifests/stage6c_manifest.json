@@ -1,0 +1,22 @@
+{
+  "stage": "6c-dev",
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS",
+  "stage6_manifest_sha256": "fb1371131177e1baaca4c7090d36cd1a0f7533520ecb7335af968c285b23c8a0",
+  "stage6b_manifest_sha256": "6c9626d93ddb1edfe08588088d55306eb5f29cc3e6d4f2dd73021aa1b2ec452a",
+  "config_sha256": {
+    "stage6c": "654e1f1e24aa0679b31adcc399801b70cf1505c8ff73f342289581b53b1aafb7",
+    "eval_shortcuts": "26878fe7655673d22d009da3037f4b8bf7559310f05914ae3e5774350ab4b739",
+    "dev": "7815fbe19e826a852f8e7d9b212c4e9ef19a7dfd2691e3f41539d43039df7fa3"
+  },
+  "files_sha256": {
+    "eval_cx": "b0386f86972f2c3814ebfbd4aeed6bae75cde639387b7c27150f2412cfc49a5d",
+    "eval_cx_edits": "57f2a4ff35b89970e5376b247e05807107ed30741af6c2e05b5cb70384c515b9"
+  },
+  "counts": {
+    "questions": 986,
+    "paired": 809,
+    "images_rendered": 1618,
+    "conflict_items": 226,
+    "label_audit_mismatches": 0
+  }
+}
