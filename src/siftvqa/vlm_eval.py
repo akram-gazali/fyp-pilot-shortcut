@@ -79,3 +79,19 @@ def conflict_report(rows, preds):
     return {"all_with_a_shortcut": one(app) if app else None,
             "by_template": {t: (one([r for r in app if r["template"] == t]) if any(r["template"] == t for r in app) else None)
                             for t in sorted({r["template"] for r in rows})}}
+
+
+def held_out_conflict_report(rows, preds):
+    """Held-out conflict accuracy (PROTOCOL.md version 4 draft): accuracy on the original-image held-out questions whose
+    what-if shortcut answer differs from the intended answer, and on the others, with the split by intended answer.
+    Rows need qid, answer and what_if_d."""
+    def acc(rs):
+        return {"n": len(rs), "pct": accuracy(rs, preds)}
+    conflict = [r for r in rows if r["what_if_d"]]
+    other = [r for r in rows if not r["what_if_d"]]
+    return {"n_conflict": len(conflict), "conflict_pct": accuracy(conflict, preds),
+            "conflict_intended_answers": {a: sum(r["answer"] == a for r in conflict) for a in ("yes", "no")},
+            "non_conflict": acc(other), "non_conflict_yes": acc([r for r in other if r["answer"] == "yes"]),
+            "non_conflict_no": acc([r for r in other if r["answer"] == "no"]),
+            "by_rule": {n: sum(r["what_if_d_per_shortcut"].get(n, 0) for r in rows)
+                        for n in sorted({n for r in rows for n in r["what_if_d_per_shortcut"]})}}

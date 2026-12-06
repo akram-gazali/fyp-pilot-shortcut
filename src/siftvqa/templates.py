@@ -7,6 +7,8 @@ TEMPLATES = ["count_cs", "exists_cs", "compare_shape", "compare_cs"]
 # Held-out combination of the DEV split only. Deliberately NOT in TEMPLATES: adding it there would change
 # the generated pool and test set.
 DEV_HELD_OUT = "compare_cc"
+# DEV held-out of the Stage 6c check (PROTOCOL.md version 4 draft). Also kept out of TEMPLATES.
+DEV_HELD_OUT_6C = "compare_cx"
 
 
 def _cs(color, shape):
@@ -34,6 +36,8 @@ def build_program(template, params):
         )
     if template == DEV_HELD_OUT:  # two colour filters compared: unseen in the dev pool
         return dsl.GreaterThan(dsl.Count(_color(params["color_a"])), dsl.Count(_color(params["color_b"])))
+    if template == DEV_HELD_OUT_6C:  # colour+shape count against a colour-only count: same structure as compare_cs
+        return dsl.GreaterThan(dsl.Count(_cs(params["color"], params["shape"])), dsl.Count(_color(params["color_b"])))
     raise ValueError(template)
 
 
@@ -74,6 +78,8 @@ def _candidates(template, cfg):
         ]
     if template == DEV_HELD_OUT:
         return [{"color_a": a, "color_b": b} for a in colors for b in colors if a != b]
+    if template == DEV_HELD_OUT_6C:
+        return [{"color": c, "shape": s, "color_b": b} for c in colors for s in shapes for b in colors if b != c]
     raise ValueError(template)
 
 

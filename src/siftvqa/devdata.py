@@ -12,6 +12,7 @@ from .executor import answer_to_str, execute
 from .leakage import scene_hash
 from .scene import sample_scene
 from .seeding import make_rng
+from .eval_shortcuts import score_what_if
 from .shortcuts import score_question
 from .splits import signature, template_signature
 from .templates import build_program, question_text, sample_params
@@ -125,6 +126,31 @@ def eval_set(scenes, dcfg, gcfg, shortcuts):
                 continue
             edited += [pair["relevant"], pair["irrelevant"]]
             edits.append({"qid": q["qid"], "scene_id": sc["scene_id"], "template": t, "question": q["question"],
+                          "params": q["params"], "answers": pair["answers"],
+                          "relevant_scene": pair["relevant"]["scene_id"], "irrelevant_scene": pair["irrelevant"]["scene_id"]})
+    return rows, edits, edited
+
+
+def held_out_eval(scenes, template, per_scene, dcfg, gcfg, eval_shortcuts):
+    """Stage 6c: `per_scene` held-out questions on each dev eval scene, each with its what-if shortcut score and paired edits.
+    Identical repeated questions on one scene are dropped. -> (questions, edit records, edited scenes). Dev scenes only."""
+    rows, edits, edited = [], [], []
+    for sc in scenes:
+        seen = set()
+        for j in range(per_scene):
+            q = make_question(sc, template, gcfg, make_rng(dcfg["seed_namespace"], "evalq", sc["scene_id"], template, j),
+                              f"{sc['scene_id']}_{template}_{j}", [])
+            if q["question"] in seen:
+                continue
+            seen.add(q["question"])
+            q.update(score_what_if(q, sc, eval_shortcuts))
+            rows.append(q)
+            base = {**sc, "scene_id": q["qid"]}
+            pair = make_paired_edits(base, dsl.from_dict(q["program"]), gcfg, make_rng(dcfg["seed_namespace"], "edit", q["qid"]))
+            if pair is None:
+                continue
+            edited += [pair["relevant"], pair["irrelevant"]]
+            edits.append({"qid": q["qid"], "scene_id": sc["scene_id"], "template": template, "question": q["question"],
                           "params": q["params"], "answers": pair["answers"],
                           "relevant_scene": pair["relevant"]["scene_id"], "irrelevant_scene": pair["irrelevant"]["scene_id"]})
     return rows, edits, edited

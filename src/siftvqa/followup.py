@@ -4,7 +4,7 @@ from math import ceil, comb, sqrt
 from statistics import mean, stdev
 
 from . import dsl
-from .shortcuts import apply_rule
+from .eval_shortcuts import swap_left as _swap_left
 from .splits import template_signature
 from .power import n_with_seed_noise
 from .variance import MARGIN, discordance, mdd_points, sd_interval
@@ -112,10 +112,6 @@ def structure(template):
     return {"signature": template_signature(template), "n_count_terms": len(terms),
             "n_terms_with_colour_and_shape": sum(has_both_filters(t.child) for t in terms),
             "contains_count_cs_program": template_signature("count_cs") in template_signature(template)}
-
-
-def _swap_left(p, rule):
-    return dsl.GreaterThan(apply_rule(p.left, rule), p.right)
 
 
 def hypothetical_conflict(program, scene, executor_answer, rules=("drop_color", "drop_shape")):
