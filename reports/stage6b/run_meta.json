@@ -1,0 +1,88 @@
+{
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS",
+  "config": {
+    "args": {
+      "batch_size": "16",
+      "cmd": "all",
+      "dry_run": "False",
+      "dtype": "auto",
+      "load_4bit": "False",
+      "lora_r": "16",
+      "out": "/kaggle/working/stage6b_results",
+      "skip_version_check": "False"
+    },
+    "dev": {
+      "arms": [
+        "matched_random",
+        "shortcut_aware"
+      ],
+      "batch_size": 4,
+      "consistency_rates": [
+        0.9,
+        0.95
+      ],
+      "epochs": 3,
+      "exists_yes_share": 0.5,
+      "held_out_template": "compare_cc",
+      "lr": 0.0001,
+      "method": "choice",
+      "min_d1_supply_multiple": 2.0,
+      "n_eval_scenes": 500,
+      "n_pool_scenes": 14000,
+      "pool_size": {
+        "compare_shape": 1000,
+        "count_cs": 9600,
+        "exists_cs": 4800
+      },
+      "questions_per_pool_scene": {
+        "compare_shape": 1,
+        "count_cs": 3,
+        "exists_cs": 2
+      },
+      "resolution": 224,
+      "seed_namespace": "dev",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "study_rate": 0.95
+    },
+    "stage6b": {
+      "arms": [
+        "matched_random",
+        "sa_d030",
+        "sa_d050",
+        "shortcut_aware"
+      ],
+      "baseline": "matched_random",
+      "batch_size": 4,
+      "doses": {
+        "sa_d030": 0.3,
+        "sa_d050": 0.5,
+        "shortcut_aware": 1.0
+      },
+      "epochs": 1,
+      "fallback_seeds": 8,
+      "lr": 5e-05,
+      "sd_ceiling_points": 2.1,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "seen_guard_points": 2.0,
+      "study_rate": 0.95
+    }
+  },
+  "fingerprint": "6443f013d357fdd1",
+  "git": {
+    "commit": "f01840a7f73efdbd93916768ad078f7e8d6a7676",
+    "dirty": false
+  },
+  "python": "3.13.16",
+  "stage": "6b-dose",
+  "written_utc": "2026-12-05T23:38:56+00:00"
+}

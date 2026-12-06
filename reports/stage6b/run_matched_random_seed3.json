@@ -1,0 +1,2327 @@
+{
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS",
+  "fingerprint": "6443f013d357fdd1",
+  "dry_run": false,
+  "method": "choice",
+  "resolution": 224,
+  "arm": "matched_random",
+  "seed": 3,
+  "n_train": 400,
+  "selection_sha256": "6a1aed117a23485e149134790efa77541f327527141be308c49c9d183abfe210",
+  "selected_d1": {
+    "all": {
+      "n": 400,
+      "d1": 24,
+      "d1_pct": 6.0
+    },
+    "shortcut_applicable": {
+      "n": 320,
+      "d1": 24,
+      "d1_pct": 7.5
+    },
+    "by_template": {
+      "compare_shape": {
+        "n": 80,
+        "d1": 0,
+        "d1_pct": 0.0,
+        "by_answer": {
+          "no": {
+            "n": 46,
+            "d1": 0,
+            "d1_pct": 0.0
+          },
+          "yes": {
+            "n": 34,
+            "d1": 0,
+            "d1_pct": 0.0
+          }
+        },
+        "answer_counts": {
+          "no": 46,
+          "yes": 34
+        }
+      },
+      "count_cs": {
+        "n": 160,
+        "d1": 11,
+        "d1_pct": 6.88,
+        "by_answer": {
+          "0": {
+            "n": 59,
+            "d1": 1,
+            "d1_pct": 1.69
+          },
+          "1": {
+            "n": 58,
+            "d1": 5,
+            "d1_pct": 8.62
+          },
+          "2": {
+            "n": 13,
+            "d1": 2,
+            "d1_pct": 15.38
+          },
+          "3": {
+            "n": 14,
+            "d1": 2,
+            "d1_pct": 14.29
+          },
+          "4": {
+            "n": 9,
+            "d1": 1,
+            "d1_pct": 11.11
+          },
+          "5": {
+            "n": 7,
+            "d1": 0,
+            "d1_pct": 0.0
+          }
+        },
+        "answer_counts": {
+          "0": 59,
+          "1": 58,
+          "2": 13,
+          "3": 14,
+          "4": 9,
+          "5": 7
+        }
+      },
+      "exists_cs": {
+        "n": 160,
+        "d1": 13,
+        "d1_pct": 8.12,
+        "by_answer": {
+          "no": {
+            "n": 80,
+            "d1": 13,
+            "d1_pct": 16.25
+          },
+          "yes": {
+            "n": 80,
+            "d1": 0,
+            "d1_pct": 0.0
+          }
+        },
+        "answer_counts": {
+          "no": 80,
+          "yes": 80
+        }
+      }
+    }
+  },
+  "epochs": 1,
+  "train_batch": 4,
+  "lr": 5e-05,
+  "steps": 100,
+  "train_seconds": 129.8,
+  "dtype": "float16",
+  "lora": {
+    "n_trainable_tensors": 504,
+    "n_trainable_params": 29933568,
+    "trainable_dtypes": [
+      "torch.float32"
+    ],
+    "lora_in_vision_tower": 0
+  },
+  "loss_first10": 0.4098,
+  "loss_last10": 0.002,
+  "env": {
+    "python": "3.13.16",
+    "platform": "kaggle",
+    "torch": "2.11.0+cu130",
+    "cuda": true,
+    "gpu": "Tesla T4",
+    "gpu_memory_gb": 14.6,
+    "compute_capability": "7.5",
+    "bf16_supported": true,
+    "transformers": "5.22.1",
+    "peft": "0.21.2"
+  },
+  "plain": {
+    "n_all": 2000,
+    "all_pct": 97.25,
+    "seen_pct": 96.87,
+    "n_seen": 1500,
+    "held_out_pct": 98.4,
+    "n_held_out": 500,
+    "by_template_pct": {
+      "compare_cc": 98.4,
+      "compare_shape": 98.6,
+      "count_cs": 92.2,
+      "exists_cs": 99.8
+    }
+  },
+  "joint": {
+    "held_out": {
+      "n_paired": 419,
+      "joint_pct": 81.15,
+      "original_pct": 98.09,
+      "relevant_edit_pct": 83.53,
+      "irrelevant_edit_pct": 97.85
+    },
+    "seen": null,
+    "all_paired": {
+      "n_paired": 419,
+      "joint_pct": 81.15,
+      "original_pct": 98.09,
+      "relevant_edit_pct": 83.53,
+      "irrelevant_edit_pct": 97.85
+    }
+  },
+  "conflict": {
+    "all_with_a_shortcut": {
+      "n_conflict": 420,
+      "conflict_pct": 92.38,
+      "n_consistent": 580,
+      "consistent_pct": 98.62
+    },
+    "by_template": {
+      "compare_cc": null,
+      "compare_shape": null,
+      "count_cs": {
+        "n_conflict": 303,
+        "conflict_pct": 89.77,
+        "n_consistent": 197,
+        "consistent_pct": 95.94
+      },
+      "exists_cs": {
+        "n_conflict": 117,
+        "conflict_pct": 99.15,
+        "n_consistent": 383,
+        "consistent_pct": 100.0
+      }
+    }
+  },
+  "joint_items": {
+    "e00000_compare_cc": 1,
+    "e00001_compare_cc": 1,
+    "e00002_compare_cc": 1,
+    "e00003_compare_cc": 1,
+    "e00005_compare_cc": 1,
+    "e00006_compare_cc": 0,
+    "e00007_compare_cc": 1,
+    "e00008_compare_cc": 1,
+    "e00009_compare_cc": 1,
+    "e00010_compare_cc": 0,
+    "e00011_compare_cc": 1,
+    "e00012_compare_cc": 1,
+    "e00013_compare_cc": 1,
+    "e00016_compare_cc": 1,
+    "e00020_compare_cc": 1,
+    "e00021_compare_cc": 0,
+    "e00022_compare_cc": 1,
+    "e00023_compare_cc": 1,
+    "e00024_compare_cc": 1,
+    "e00025_compare_cc": 1,
+    "e00026_compare_cc": 1,
+    "e00027_compare_cc": 1,
+    "e00028_compare_cc": 1,
+    "e00029_compare_cc": 0,
+    "e00030_compare_cc": 1,
+    "e00031_compare_cc": 1,
+    "e00032_compare_cc": 1,
+    "e00033_compare_cc": 0,
+    "e00034_compare_cc": 1,
+    "e00035_compare_cc": 1,
+    "e00036_compare_cc": 1,
+    "e00037_compare_cc": 1,
+    "e00038_compare_cc": 1,
+    "e00040_compare_cc": 1,
+    "e00042_compare_cc": 1,
+    "e00043_compare_cc": 1,
+    "e00045_compare_cc": 1,
+    "e00046_compare_cc": 0,
+    "e00047_compare_cc": 1,
+    "e00048_compare_cc": 1,
+    "e00049_compare_cc": 1,
+    "e00050_compare_cc": 1,
+    "e00052_compare_cc": 1,
+    "e00053_compare_cc": 1,
+    "e00055_compare_cc": 1,
+    "e00056_compare_cc": 0,
+    "e00057_compare_cc": 1,
+    "e00058_compare_cc": 1,
+    "e00059_compare_cc": 1,
+    "e00060_compare_cc": 1,
+    "e00061_compare_cc": 1,
+    "e00062_compare_cc": 1,
+    "e00064_compare_cc": 0,
+    "e00065_compare_cc": 1,
+    "e00066_compare_cc": 1,
+    "e00067_compare_cc": 0,
+    "e00068_compare_cc": 1,
+    "e00069_compare_cc": 1,
+    "e00070_compare_cc": 1,
+    "e00071_compare_cc": 0,
+    "e00072_compare_cc": 1,
+    "e00073_compare_cc": 1,
+    "e00074_compare_cc": 0,
+    "e00075_compare_cc": 1,
+    "e00076_compare_cc": 1,
+    "e00078_compare_cc": 1,
+    "e00079_compare_cc": 1,
+    "e00080_compare_cc": 1,
+    "e00081_compare_cc": 1,
+    "e00082_compare_cc": 1,
+    "e00084_compare_cc": 0,
+    "e00085_compare_cc": 1,
+    "e00086_compare_cc": 1,
+    "e00087_compare_cc": 1,
+    "e00088_compare_cc": 1,
+    "e00089_compare_cc": 0,
+    "e00090_compare_cc": 0,
+    "e00091_compare_cc": 1,
+    "e00092_compare_cc": 1,
+    "e00093_compare_cc": 0,
+    "e00094_compare_cc": 1,
+    "e00095_compare_cc": 1,
+    "e00096_compare_cc": 1,
+    "e00097_compare_cc": 1,
+    "e00098_compare_cc": 1,
+    "e00100_compare_cc": 1,
+    "e00101_compare_cc": 1,
+    "e00102_compare_cc": 1,
+    "e00103_compare_cc": 1,
+    "e00104_compare_cc": 1,
+    "e00105_compare_cc": 0,
+    "e00106_compare_cc": 1,
+    "e00107_compare_cc": 1,
+    "e00109_compare_cc": 1,
+    "e00110_compare_cc": 1,
+    "e00111_compare_cc": 0,
+    "e00113_compare_cc": 0,
+    "e00114_compare_cc": 0,
+    "e00115_compare_cc": 0,
+    "e00116_compare_cc": 1,
+    "e00118_compare_cc": 0,
+    "e00120_compare_cc": 1,
+    "e00121_compare_cc": 1,
+    "e00122_compare_cc": 1,
+    "e00123_compare_cc": 1,
+    "e00124_compare_cc": 1,
+    "e00125_compare_cc": 0,
+    "e00126_compare_cc": 1,
+    "e00127_compare_cc": 1,
+    "e00128_compare_cc": 1,
+    "e00129_compare_cc": 1,
+    "e00130_compare_cc": 1,
+    "e00131_compare_cc": 1,
+    "e00132_compare_cc": 1,
+    "e00133_compare_cc": 1,
+    "e00135_compare_cc": 1,
+    "e00136_compare_cc": 1,
+    "e00137_compare_cc": 1,
+    "e00138_compare_cc": 1,
+    "e00139_compare_cc": 1,
+    "e00140_compare_cc": 1,
+    "e00141_compare_cc": 1,
+    "e00142_compare_cc": 1,
+    "e00144_compare_cc": 1,
+    "e00145_compare_cc": 1,
+    "e00146_compare_cc": 1,
+    "e00147_compare_cc": 1,
+    "e00148_compare_cc": 0,
+    "e00149_compare_cc": 1,
+    "e00150_compare_cc": 1,
+    "e00151_compare_cc": 1,
+    "e00152_compare_cc": 1,
+    "e00154_compare_cc": 0,
+    "e00155_compare_cc": 1,
+    "e00157_compare_cc": 1,
+    "e00158_compare_cc": 1,
+    "e00159_compare_cc": 1,
+    "e00160_compare_cc": 1,
+    "e00161_compare_cc": 1,
+    "e00162_compare_cc": 1,
+    "e00163_compare_cc": 1,
+    "e00164_compare_cc": 0,
+    "e00165_compare_cc": 1,
+    "e00166_compare_cc": 0,
+    "e00167_compare_cc": 1,
+    "e00168_compare_cc": 1,
+    "e00169_compare_cc": 1,
+    "e00171_compare_cc": 1,
+    "e00173_compare_cc": 1,
+    "e00174_compare_cc": 1,
+    "e00175_compare_cc": 1,
+    "e00176_compare_cc": 1,
+    "e00177_compare_cc": 0,
+    "e00178_compare_cc": 0,
+    "e00179_compare_cc": 1,
+    "e00181_compare_cc": 1,
+    "e00182_compare_cc": 1,
+    "e00183_compare_cc": 1,
+    "e00184_compare_cc": 1,
+    "e00185_compare_cc": 0,
+    "e00186_compare_cc": 1,
+    "e00187_compare_cc": 1,
+    "e00188_compare_cc": 0,
+    "e00189_compare_cc": 1,
+    "e00190_compare_cc": 0,
+    "e00191_compare_cc": 1,
+    "e00193_compare_cc": 1,
+    "e00194_compare_cc": 1,
+    "e00195_compare_cc": 1,
+    "e00196_compare_cc": 1,
+    "e00197_compare_cc": 1,
+    "e00198_compare_cc": 1,
+    "e00199_compare_cc": 0,
+    "e00200_compare_cc": 1,
+    "e00201_compare_cc": 1,
+    "e00202_compare_cc": 1,
+    "e00203_compare_cc": 1,
+    "e00204_compare_cc": 1,
+    "e00205_compare_cc": 1,
+    "e00208_compare_cc": 1,
+    "e00209_compare_cc": 1,
+    "e00210_compare_cc": 1,
+    "e00211_compare_cc": 1,
+    "e00212_compare_cc": 1,
+    "e00213_compare_cc": 1,
+    "e00214_compare_cc": 1,
+    "e00216_compare_cc": 1,
+    "e00217_compare_cc": 1,
+    "e00218_compare_cc": 1,
+    "e00219_compare_cc": 1,
+    "e00220_compare_cc": 1,
+    "e00221_compare_cc": 1,
+    "e00223_compare_cc": 0,
+    "e00224_compare_cc": 1,
+    "e00225_compare_cc": 1,
+    "e00226_compare_cc": 1,
+    "e00227_compare_cc": 1,
+    "e00228_compare_cc": 1,
+    "e00229_compare_cc": 1,
+    "e00231_compare_cc": 1,
+    "e00233_compare_cc": 1,
+    "e00234_compare_cc": 1,
+    "e00237_compare_cc": 1,
+    "e00238_compare_cc": 1,
+    "e00239_compare_cc": 1,
+    "e00241_compare_cc": 0,
+    "e00242_compare_cc": 1,
+    "e00243_compare_cc": 1,
+    "e00245_compare_cc": 1,
+    "e00246_compare_cc": 1,
+    "e00247_compare_cc": 1,
+    "e00248_compare_cc": 1,
+    "e00249_compare_cc": 1,
+    "e00250_compare_cc": 1,
+    "e00251_compare_cc": 0,
+    "e00252_compare_cc": 1,
+    "e00253_compare_cc": 1,
+    "e00255_compare_cc": 1,
+    "e00257_compare_cc": 1,
+    "e00258_compare_cc": 0,
+    "e00259_compare_cc": 0,
+    "e00260_compare_cc": 0,
+    "e00261_compare_cc": 1,
+    "e00262_compare_cc": 1,
+    "e00263_compare_cc": 1,
+    "e00264_compare_cc": 1,
+    "e00265_compare_cc": 1,
+    "e00266_compare_cc": 1,
+    "e00269_compare_cc": 0,
+    "e00270_compare_cc": 1,
+    "e00271_compare_cc": 0,
+    "e00273_compare_cc": 1,
+    "e00274_compare_cc": 1,
+    "e00275_compare_cc": 1,
+    "e00277_compare_cc": 0,
+    "e00279_compare_cc": 0,
+    "e00281_compare_cc": 1,
+    "e00282_compare_cc": 1,
+    "e00283_compare_cc": 1,
+    "e00284_compare_cc": 1,
+    "e00286_compare_cc": 1,
+    "e00287_compare_cc": 0,
+    "e00288_compare_cc": 1,
+    "e00292_compare_cc": 1,
+    "e00293_compare_cc": 0,
+    "e00294_compare_cc": 1,
+    "e00295_compare_cc": 1,
+    "e00296_compare_cc": 1,
+    "e00297_compare_cc": 0,
+    "e00298_compare_cc": 1,
+    "e00299_compare_cc": 0,
+    "e00300_compare_cc": 0,
+    "e00301_compare_cc": 1,
+    "e00302_compare_cc": 1,
+    "e00305_compare_cc": 1,
+    "e00306_compare_cc": 0,
+    "e00307_compare_cc": 0,
+    "e00308_compare_cc": 1,
+    "e00309_compare_cc": 1,
+    "e00310_compare_cc": 1,
+    "e00311_compare_cc": 1,
+    "e00312_compare_cc": 1,
+    "e00313_compare_cc": 1,
+    "e00314_compare_cc": 1,
+    "e00315_compare_cc": 1,
+    "e00316_compare_cc": 1,
+    "e00317_compare_cc": 1,
+    "e00318_compare_cc": 1,
+    "e00319_compare_cc": 1,
+    "e00320_compare_cc": 1,
+    "e00321_compare_cc": 1,
+    "e00322_compare_cc": 1,
+    "e00323_compare_cc": 1,
+    "e00324_compare_cc": 0,
+    "e00325_compare_cc": 1,
+    "e00326_compare_cc": 0,
+    "e00327_compare_cc": 1,
+    "e00328_compare_cc": 1,
+    "e00329_compare_cc": 1,
+    "e00330_compare_cc": 0,
+    "e00331_compare_cc": 1,
+    "e00333_compare_cc": 1,
+    "e00334_compare_cc": 1,
+    "e00335_compare_cc": 0,
+    "e00337_compare_cc": 1,
+    "e00338_compare_cc": 1,
+    "e00339_compare_cc": 1,
+    "e00340_compare_cc": 1,
+    "e00341_compare_cc": 1,
+    "e00342_compare_cc": 1,
+    "e00343_compare_cc": 1,
+    "e00346_compare_cc": 0,
+    "e00347_compare_cc": 1,
+    "e00348_compare_cc": 0,
+    "e00349_compare_cc": 0,
+    "e00350_compare_cc": 1,
+    "e00351_compare_cc": 1,
+    "e00352_compare_cc": 1,
+    "e00353_compare_cc": 1,
+    "e00354_compare_cc": 0,
+    "e00355_compare_cc": 1,
+    "e00357_compare_cc": 0,
+    "e00358_compare_cc": 0,
+    "e00361_compare_cc": 0,
+    "e00362_compare_cc": 1,
+    "e00363_compare_cc": 1,
+    "e00364_compare_cc": 1,
+    "e00365_compare_cc": 0,
+    "e00366_compare_cc": 1,
+    "e00368_compare_cc": 1,
+    "e00369_compare_cc": 1,
+    "e00370_compare_cc": 0,
+    "e00372_compare_cc": 1,
+    "e00373_compare_cc": 0,
+    "e00375_compare_cc": 0,
+    "e00377_compare_cc": 1,
+    "e00378_compare_cc": 1,
+    "e00380_compare_cc": 1,
+    "e00384_compare_cc": 1,
+    "e00385_compare_cc": 1,
+    "e00386_compare_cc": 1,
+    "e00388_compare_cc": 1,
+    "e00389_compare_cc": 1,
+    "e00390_compare_cc": 1,
+    "e00391_compare_cc": 1,
+    "e00393_compare_cc": 1,
+    "e00394_compare_cc": 1,
+    "e00395_compare_cc": 1,
+    "e00396_compare_cc": 0,
+    "e00397_compare_cc": 1,
+    "e00398_compare_cc": 1,
+    "e00399_compare_cc": 1,
+    "e00400_compare_cc": 1,
+    "e00402_compare_cc": 1,
+    "e00403_compare_cc": 1,
+    "e00404_compare_cc": 0,
+    "e00406_compare_cc": 1,
+    "e00407_compare_cc": 1,
+    "e00408_compare_cc": 0,
+    "e00409_compare_cc": 1,
+    "e00410_compare_cc": 1,
+    "e00411_compare_cc": 1,
+    "e00412_compare_cc": 0,
+    "e00413_compare_cc": 0,
+    "e00414_compare_cc": 1,
+    "e00415_compare_cc": 1,
+    "e00416_compare_cc": 1,
+    "e00417_compare_cc": 1,
+    "e00419_compare_cc": 1,
+    "e00420_compare_cc": 1,
+    "e00421_compare_cc": 1,
+    "e00422_compare_cc": 1,
+    "e00423_compare_cc": 1,
+    "e00425_compare_cc": 1,
+    "e00426_compare_cc": 1,
+    "e00427_compare_cc": 0,
+    "e00428_compare_cc": 0,
+    "e00429_compare_cc": 1,
+    "e00430_compare_cc": 0,
+    "e00431_compare_cc": 1,
+    "e00432_compare_cc": 1,
+    "e00433_compare_cc": 1,
+    "e00434_compare_cc": 0,
+    "e00435_compare_cc": 1,
+    "e00436_compare_cc": 1,
+    "e00437_compare_cc": 1,
+    "e00438_compare_cc": 1,
+    "e00439_compare_cc": 1,
+    "e00440_compare_cc": 0,
+    "e00441_compare_cc": 1,
+    "e00442_compare_cc": 1,
+    "e00443_compare_cc": 1,
+    "e00444_compare_cc": 1,
+    "e00446_compare_cc": 1,
+    "e00447_compare_cc": 1,
+    "e00448_compare_cc": 1,
+    "e00449_compare_cc": 1,
+    "e00450_compare_cc": 1,
+    "e00451_compare_cc": 1,
+    "e00452_compare_cc": 1,
+    "e00453_compare_cc": 1,
+    "e00454_compare_cc": 1,
+    "e00455_compare_cc": 1,
+    "e00456_compare_cc": 1,
+    "e00458_compare_cc": 1,
+    "e00459_compare_cc": 1,
+    "e00461_compare_cc": 1,
+    "e00463_compare_cc": 1,
+    "e00464_compare_cc": 1,
+    "e00465_compare_cc": 0,
+    "e00466_compare_cc": 1,
+    "e00467_compare_cc": 1,
+    "e00469_compare_cc": 1,
+    "e00470_compare_cc": 1,
+    "e00471_compare_cc": 1,
+    "e00473_compare_cc": 1,
+    "e00474_compare_cc": 0,
+    "e00476_compare_cc": 0,
+    "e00477_compare_cc": 1,
+    "e00478_compare_cc": 1,
+    "e00479_compare_cc": 1,
+    "e00481_compare_cc": 0,
+    "e00482_compare_cc": 1,
+    "e00483_compare_cc": 1,
+    "e00484_compare_cc": 1,
+    "e00486_compare_cc": 1,
+    "e00487_compare_cc": 1,
+    "e00488_compare_cc": 1,
+    "e00489_compare_cc": 0,
+    "e00490_compare_cc": 1,
+    "e00491_compare_cc": 1,
+    "e00492_compare_cc": 1,
+    "e00493_compare_cc": 1,
+    "e00494_compare_cc": 1,
+    "e00495_compare_cc": 1,
+    "e00496_compare_cc": 1,
+    "e00497_compare_cc": 1,
+    "e00498_compare_cc": 1,
+    "e00499_compare_cc": 1
+  },
+  "diagnostics": {
+    "relevant_edit": {
+      "true_yes": {
+        "n": 207,
+        "correct": 203
+      },
+      "true_no": {
+        "n": 212,
+        "correct": 147
+      },
+      "auc": 0.97786,
+      "margins": {
+        "e00000_compare_cc__rel": [
+          9.89063,
+          "yes"
+        ],
+        "e00001_compare_cc__rel": [
+          -6.89062,
+          "no"
+        ],
+        "e00002_compare_cc__rel": [
+          6.5625,
+          "yes"
+        ],
+        "e00003_compare_cc__rel": [
+          -4.95312,
+          "no"
+        ],
+        "e00005_compare_cc__rel": [
+          -5.875,
+          "no"
+        ],
+        "e00006_compare_cc__rel": [
+          -0.3125,
+          "yes"
+        ],
+        "e00007_compare_cc__rel": [
+          -6.67187,
+          "no"
+        ],
+        "e00008_compare_cc__rel": [
+          11.85938,
+          "yes"
+        ],
+        "e00009_compare_cc__rel": [
+          8.20313,
+          "yes"
+        ],
+        "e00010_compare_cc__rel": [
+          0.95313,
+          "no"
+        ],
+        "e00011_compare_cc__rel": [
+          11.54688,
+          "yes"
+        ],
+        "e00012_compare_cc__rel": [
+          -2.07812,
+          "no"
+        ],
+        "e00013_compare_cc__rel": [
+          9.4375,
+          "yes"
+        ],
+        "e00016_compare_cc__rel": [
+          9.60938,
+          "yes"
+        ],
+        "e00020_compare_cc__rel": [
+          9.67187,
+          "yes"
+        ],
+        "e00021_compare_cc__rel": [
+          1.8125,
+          "no"
+        ],
+        "e00022_compare_cc__rel": [
+          9.60937,
+          "yes"
+        ],
+        "e00023_compare_cc__rel": [
+          10.59375,
+          "yes"
+        ],
+        "e00024_compare_cc__rel": [
+          10.84375,
+          "yes"
+        ],
+        "e00025_compare_cc__rel": [
+          5.07812,
+          "yes"
+        ],
+        "e00026_compare_cc__rel": [
+          10.04687,
+          "yes"
+        ],
+        "e00027_compare_cc__rel": [
+          -5.5625,
+          "no"
+        ],
+        "e00028_compare_cc__rel": [
+          8.95312,
+          "yes"
+        ],
+        "e00029_compare_cc__rel": [
+          4.625,
+          "no"
+        ],
+        "e00030_compare_cc__rel": [
+          -1.89062,
+          "no"
+        ],
+        "e00031_compare_cc__rel": [
+          -4.46875,
+          "no"
+        ],
+        "e00032_compare_cc__rel": [
+          -7.70312,
+          "no"
+        ],
+        "e00033_compare_cc__rel": [
+          7.46875,
+          "no"
+        ],
+        "e00034_compare_cc__rel": [
+          -8.60937,
+          "no"
+        ],
+        "e00035_compare_cc__rel": [
+          -7.54687,
+          "no"
+        ],
+        "e00036_compare_cc__rel": [
+          6.64062,
+          "yes"
+        ],
+        "e00037_compare_cc__rel": [
+          -2.82812,
+          "no"
+        ],
+        "e00038_compare_cc__rel": [
+          10.40625,
+          "yes"
+        ],
+        "e00040_compare_cc__rel": [
+          8.32812,
+          "yes"
+        ],
+        "e00042_compare_cc__rel": [
+          10.0625,
+          "yes"
+        ],
+        "e00043_compare_cc__rel": [
+          -1.90625,
+          "no"
+        ],
+        "e00045_compare_cc__rel": [
+          -5.96875,
+          "no"
+        ],
+        "e00046_compare_cc__rel": [
+          0.98438,
+          "no"
+        ],
+        "e00047_compare_cc__rel": [
+          -9.6875,
+          "no"
+        ],
+        "e00048_compare_cc__rel": [
+          11.54687,
+          "yes"
+        ],
+        "e00049_compare_cc__rel": [
+          4.15625,
+          "yes"
+        ],
+        "e00050_compare_cc__rel": [
+          -1.3125,
+          "no"
+        ],
+        "e00052_compare_cc__rel": [
+          -4.92187,
+          "no"
+        ],
+        "e00053_compare_cc__rel": [
+          -6.20312,
+          "no"
+        ],
+        "e00055_compare_cc__rel": [
+          -2.70312,
+          "no"
+        ],
+        "e00056_compare_cc__rel": [
+          0.0,
+          "no"
+        ],
+        "e00057_compare_cc__rel": [
+          6.45312,
+          "yes"
+        ],
+        "e00058_compare_cc__rel": [
+          11.54688,
+          "yes"
+        ],
+        "e00059_compare_cc__rel": [
+          -8.03125,
+          "no"
+        ],
+        "e00060_compare_cc__rel": [
+          -3.4375,
+          "no"
+        ],
+        "e00061_compare_cc__rel": [
+          5.3125,
+          "yes"
+        ],
+        "e00062_compare_cc__rel": [
+          -8.125,
+          "no"
+        ],
+        "e00064_compare_cc__rel": [
+          7.79687,
+          "no"
+        ],
+        "e00065_compare_cc__rel": [
+          8.76562,
+          "yes"
+        ],
+        "e00066_compare_cc__rel": [
+          -1.79687,
+          "no"
+        ],
+        "e00067_compare_cc__rel": [
+          2.09375,
+          "no"
+        ],
+        "e00068_compare_cc__rel": [
+          -3.90625,
+          "no"
+        ],
+        "e00069_compare_cc__rel": [
+          9.0625,
+          "yes"
+        ],
+        "e00070_compare_cc__rel": [
+          -1.40625,
+          "no"
+        ],
+        "e00071_compare_cc__rel": [
+          10.23438,
+          "yes"
+        ],
+        "e00072_compare_cc__rel": [
+          -8.48437,
+          "no"
+        ],
+        "e00073_compare_cc__rel": [
+          10.8125,
+          "yes"
+        ],
+        "e00074_compare_cc__rel": [
+          1.375,
+          "no"
+        ],
+        "e00075_compare_cc__rel": [
+          -2.60937,
+          "no"
+        ],
+        "e00076_compare_cc__rel": [
+          9.23437,
+          "yes"
+        ],
+        "e00078_compare_cc__rel": [
+          3.46875,
+          "yes"
+        ],
+        "e00079_compare_cc__rel": [
+          -3.70312,
+          "no"
+        ],
+        "e00080_compare_cc__rel": [
+          -2.48437,
+          "no"
+        ],
+        "e00081_compare_cc__rel": [
+          1.79688,
+          "yes"
+        ],
+        "e00082_compare_cc__rel": [
+          -3.03125,
+          "no"
+        ],
+        "e00084_compare_cc__rel": [
+          11.32812,
+          "yes"
+        ],
+        "e00085_compare_cc__rel": [
+          7.01562,
+          "yes"
+        ],
+        "e00086_compare_cc__rel": [
+          -0.60937,
+          "no"
+        ],
+        "e00087_compare_cc__rel": [
+          -2.42187,
+          "no"
+        ],
+        "e00088_compare_cc__rel": [
+          -4.6875,
+          "no"
+        ],
+        "e00089_compare_cc__rel": [
+          12.67188,
+          "yes"
+        ],
+        "e00090_compare_cc__rel": [
+          4.375,
+          "no"
+        ],
+        "e00091_compare_cc__rel": [
+          -4.82812,
+          "no"
+        ],
+        "e00092_compare_cc__rel": [
+          7.67187,
+          "yes"
+        ],
+        "e00093_compare_cc__rel": [
+          3.84375,
+          "no"
+        ],
+        "e00094_compare_cc__rel": [
+          6.53125,
+          "yes"
+        ],
+        "e00095_compare_cc__rel": [
+          7.89062,
+          "yes"
+        ],
+        "e00096_compare_cc__rel": [
+          8.60938,
+          "yes"
+        ],
+        "e00097_compare_cc__rel": [
+          10.125,
+          "yes"
+        ],
+        "e00098_compare_cc__rel": [
+          10.10937,
+          "yes"
+        ],
+        "e00100_compare_cc__rel": [
+          4.76562,
+          "yes"
+        ],
+        "e00101_compare_cc__rel": [
+          10.53125,
+          "yes"
+        ],
+        "e00102_compare_cc__rel": [
+          9.46875,
+          "yes"
+        ],
+        "e00103_compare_cc__rel": [
+          9.40625,
+          "yes"
+        ],
+        "e00104_compare_cc__rel": [
+          -7.34375,
+          "no"
+        ],
+        "e00105_compare_cc__rel": [
+          6.45312,
+          "no"
+        ],
+        "e00106_compare_cc__rel": [
+          8.625,
+          "yes"
+        ],
+        "e00107_compare_cc__rel": [
+          8.78125,
+          "yes"
+        ],
+        "e00109_compare_cc__rel": [
+          -1.65625,
+          "no"
+        ],
+        "e00110_compare_cc__rel": [
+          7.34375,
+          "yes"
+        ],
+        "e00111_compare_cc__rel": [
+          2.20312,
+          "no"
+        ],
+        "e00113_compare_cc__rel": [
+          5.32812,
+          "no"
+        ],
+        "e00114_compare_cc__rel": [
+          6.0,
+          "no"
+        ],
+        "e00115_compare_cc__rel": [
+          3.51562,
+          "no"
+        ],
+        "e00116_compare_cc__rel": [
+          11.125,
+          "yes"
+        ],
+        "e00118_compare_cc__rel": [
+          4.8125,
+          "no"
+        ],
+        "e00120_compare_cc__rel": [
+          -6.375,
+          "no"
+        ],
+        "e00121_compare_cc__rel": [
+          -5.10937,
+          "no"
+        ],
+        "e00122_compare_cc__rel": [
+          9.875,
+          "yes"
+        ],
+        "e00123_compare_cc__rel": [
+          9.04687,
+          "yes"
+        ],
+        "e00124_compare_cc__rel": [
+          -5.25,
+          "no"
+        ],
+        "e00125_compare_cc__rel": [
+          2.25,
+          "no"
+        ],
+        "e00126_compare_cc__rel": [
+          -3.20312,
+          "no"
+        ],
+        "e00127_compare_cc__rel": [
+          10.3125,
+          "yes"
+        ],
+        "e00128_compare_cc__rel": [
+          -6.15625,
+          "no"
+        ],
+        "e00129_compare_cc__rel": [
+          7.29687,
+          "yes"
+        ],
+        "e00130_compare_cc__rel": [
+          -1.5,
+          "no"
+        ],
+        "e00131_compare_cc__rel": [
+          -4.82812,
+          "no"
+        ],
+        "e00132_compare_cc__rel": [
+          9.39063,
+          "yes"
+        ],
+        "e00133_compare_cc__rel": [
+          4.28125,
+          "yes"
+        ],
+        "e00135_compare_cc__rel": [
+          2.67188,
+          "yes"
+        ],
+        "e00136_compare_cc__rel": [
+          11.0625,
+          "yes"
+        ],
+        "e00137_compare_cc__rel": [
+          6.1875,
+          "yes"
+        ],
+        "e00138_compare_cc__rel": [
+          -11.45312,
+          "no"
+        ],
+        "e00139_compare_cc__rel": [
+          -1.07812,
+          "no"
+        ],
+        "e00140_compare_cc__rel": [
+          -13.875,
+          "no"
+        ],
+        "e00141_compare_cc__rel": [
+          10.71875,
+          "yes"
+        ],
+        "e00142_compare_cc__rel": [
+          9.57812,
+          "yes"
+        ],
+        "e00144_compare_cc__rel": [
+          -3.23437,
+          "no"
+        ],
+        "e00145_compare_cc__rel": [
+          10.10937,
+          "yes"
+        ],
+        "e00146_compare_cc__rel": [
+          10.51563,
+          "yes"
+        ],
+        "e00147_compare_cc__rel": [
+          -2.35937,
+          "no"
+        ],
+        "e00148_compare_cc__rel": [
+          1.73438,
+          "no"
+        ],
+        "e00149_compare_cc__rel": [
+          10.09375,
+          "yes"
+        ],
+        "e00150_compare_cc__rel": [
+          5.54688,
+          "yes"
+        ],
+        "e00151_compare_cc__rel": [
+          10.29687,
+          "yes"
+        ],
+        "e00152_compare_cc__rel": [
+          -6.76562,
+          "no"
+        ],
+        "e00154_compare_cc__rel": [
+          5.6875,
+          "no"
+        ],
+        "e00155_compare_cc__rel": [
+          9.67188,
+          "yes"
+        ],
+        "e00157_compare_cc__rel": [
+          11.76562,
+          "yes"
+        ],
+        "e00158_compare_cc__rel": [
+          -6.32812,
+          "no"
+        ],
+        "e00159_compare_cc__rel": [
+          -5.57812,
+          "no"
+        ],
+        "e00160_compare_cc__rel": [
+          -8.20312,
+          "no"
+        ],
+        "e00161_compare_cc__rel": [
+          3.0625,
+          "yes"
+        ],
+        "e00162_compare_cc__rel": [
+          9.5,
+          "yes"
+        ],
+        "e00163_compare_cc__rel": [
+          -3.26562,
+          "no"
+        ],
+        "e00164_compare_cc__rel": [
+          1.39063,
+          "no"
+        ],
+        "e00165_compare_cc__rel": [
+          -2.92187,
+          "no"
+        ],
+        "e00166_compare_cc__rel": [
+          9.89062,
+          "yes"
+        ],
+        "e00167_compare_cc__rel": [
+          4.6875,
+          "yes"
+        ],
+        "e00168_compare_cc__rel": [
+          8.29687,
+          "yes"
+        ],
+        "e00169_compare_cc__rel": [
+          10.10937,
+          "yes"
+        ],
+        "e00171_compare_cc__rel": [
+          6.32813,
+          "yes"
+        ],
+        "e00173_compare_cc__rel": [
+          9.23437,
+          "yes"
+        ],
+        "e00174_compare_cc__rel": [
+          -6.85937,
+          "no"
+        ],
+        "e00175_compare_cc__rel": [
+          -3.20312,
+          "no"
+        ],
+        "e00176_compare_cc__rel": [
+          9.5625,
+          "yes"
+        ],
+        "e00177_compare_cc__rel": [
+          3.85937,
+          "no"
+        ],
+        "e00178_compare_cc__rel": [
+          2.5625,
+          "no"
+        ],
+        "e00179_compare_cc__rel": [
+          7.125,
+          "yes"
+        ],
+        "e00181_compare_cc__rel": [
+          9.03125,
+          "yes"
+        ],
+        "e00182_compare_cc__rel": [
+          4.65625,
+          "yes"
+        ],
+        "e00183_compare_cc__rel": [
+          10.21875,
+          "yes"
+        ],
+        "e00184_compare_cc__rel": [
+          11.20313,
+          "yes"
+        ],
+        "e00185_compare_cc__rel": [
+          4.17187,
+          "no"
+        ],
+        "e00186_compare_cc__rel": [
+          7.34375,
+          "yes"
+        ],
+        "e00187_compare_cc__rel": [
+          -0.20312,
+          "no"
+        ],
+        "e00188_compare_cc__rel": [
+          -3.21874,
+          "yes"
+        ],
+        "e00189_compare_cc__rel": [
+          11.29687,
+          "yes"
+        ],
+        "e00190_compare_cc__rel": [
+          3.34375,
+          "no"
+        ],
+        "e00191_compare_cc__rel": [
+          9.29687,
+          "yes"
+        ],
+        "e00193_compare_cc__rel": [
+          -0.1875,
+          "no"
+        ],
+        "e00194_compare_cc__rel": [
+          -1.15625,
+          "no"
+        ],
+        "e00195_compare_cc__rel": [
+          9.96875,
+          "yes"
+        ],
+        "e00196_compare_cc__rel": [
+          -3.59375,
+          "no"
+        ],
+        "e00197_compare_cc__rel": [
+          11.4375,
+          "yes"
+        ],
+        "e00198_compare_cc__rel": [
+          9.07812,
+          "yes"
+        ],
+        "e00199_compare_cc__rel": [
+          3.29687,
+          "no"
+        ],
+        "e00200_compare_cc__rel": [
+          -6.3125,
+          "no"
+        ],
+        "e00201_compare_cc__rel": [
+          -1.98437,
+          "no"
+        ],
+        "e00202_compare_cc__rel": [
+          -2.5,
+          "no"
+        ],
+        "e00203_compare_cc__rel": [
+          9.73437,
+          "yes"
+        ],
+        "e00204_compare_cc__rel": [
+          -1.625,
+          "no"
+        ],
+        "e00205_compare_cc__rel": [
+          -8.95312,
+          "no"
+        ],
+        "e00208_compare_cc__rel": [
+          5.92187,
+          "yes"
+        ],
+        "e00209_compare_cc__rel": [
+          10.34375,
+          "yes"
+        ],
+        "e00210_compare_cc__rel": [
+          8.51562,
+          "yes"
+        ],
+        "e00211_compare_cc__rel": [
+          -0.76562,
+          "no"
+        ],
+        "e00212_compare_cc__rel": [
+          -3.75,
+          "no"
+        ],
+        "e00213_compare_cc__rel": [
+          8.21875,
+          "yes"
+        ],
+        "e00214_compare_cc__rel": [
+          11.82812,
+          "yes"
+        ],
+        "e00216_compare_cc__rel": [
+          -8.5625,
+          "no"
+        ],
+        "e00217_compare_cc__rel": [
+          -3.34375,
+          "no"
+        ],
+        "e00218_compare_cc__rel": [
+          7.0,
+          "yes"
+        ],
+        "e00219_compare_cc__rel": [
+          7.90625,
+          "yes"
+        ],
+        "e00220_compare_cc__rel": [
+          -4.48437,
+          "no"
+        ],
+        "e00221_compare_cc__rel": [
+          9.21875,
+          "yes"
+        ],
+        "e00223_compare_cc__rel": [
+          6.71875,
+          "no"
+        ],
+        "e00224_compare_cc__rel": [
+          -3.03125,
+          "no"
+        ],
+        "e00225_compare_cc__rel": [
+          -3.3125,
+          "no"
+        ],
+        "e00226_compare_cc__rel": [
+          7.60937,
+          "yes"
+        ],
+        "e00227_compare_cc__rel": [
+          11.96875,
+          "yes"
+        ],
+        "e00228_compare_cc__rel": [
+          10.95313,
+          "yes"
+        ],
+        "e00229_compare_cc__rel": [
+          -6.09375,
+          "no"
+        ],
+        "e00231_compare_cc__rel": [
+          10.0,
+          "yes"
+        ],
+        "e00233_compare_cc__rel": [
+          0.125,
+          "yes"
+        ],
+        "e00234_compare_cc__rel": [
+          -6.4375,
+          "no"
+        ],
+        "e00237_compare_cc__rel": [
+          10.14062,
+          "yes"
+        ],
+        "e00238_compare_cc__rel": [
+          6.5,
+          "yes"
+        ],
+        "e00239_compare_cc__rel": [
+          7.46875,
+          "yes"
+        ],
+        "e00241_compare_cc__rel": [
+          3.76562,
+          "no"
+        ],
+        "e00242_compare_cc__rel": [
+          -7.65625,
+          "no"
+        ],
+        "e00243_compare_cc__rel": [
+          9.60938,
+          "yes"
+        ],
+        "e00245_compare_cc__rel": [
+          5.375,
+          "yes"
+        ],
+        "e00246_compare_cc__rel": [
+          10.57812,
+          "yes"
+        ],
+        "e00247_compare_cc__rel": [
+          9.98437,
+          "yes"
+        ],
+        "e00248_compare_cc__rel": [
+          8.64062,
+          "yes"
+        ],
+        "e00249_compare_cc__rel": [
+          -0.10937,
+          "no"
+        ],
+        "e00250_compare_cc__rel": [
+          8.25,
+          "yes"
+        ],
+        "e00251_compare_cc__rel": [
+          2.04688,
+          "no"
+        ],
+        "e00252_compare_cc__rel": [
+          -5.70312,
+          "no"
+        ],
+        "e00253_compare_cc__rel": [
+          12.07812,
+          "yes"
+        ],
+        "e00255_compare_cc__rel": [
+          3.82812,
+          "yes"
+        ],
+        "e00257_compare_cc__rel": [
+          -7.21875,
+          "no"
+        ],
+        "e00258_compare_cc__rel": [
+          2.65625,
+          "no"
+        ],
+        "e00259_compare_cc__rel": [
+          7.82812,
+          "yes"
+        ],
+        "e00260_compare_cc__rel": [
+          -1.25,
+          "yes"
+        ],
+        "e00261_compare_cc__rel": [
+          11.23437,
+          "yes"
+        ],
+        "e00262_compare_cc__rel": [
+          8.45312,
+          "yes"
+        ],
+        "e00263_compare_cc__rel": [
+          -5.125,
+          "no"
+        ],
+        "e00264_compare_cc__rel": [
+          -2.20312,
+          "no"
+        ],
+        "e00265_compare_cc__rel": [
+          10.125,
+          "yes"
+        ],
+        "e00266_compare_cc__rel": [
+          12.26563,
+          "yes"
+        ],
+        "e00269_compare_cc__rel": [
+          5.40625,
+          "no"
+        ],
+        "e00270_compare_cc__rel": [
+          7.5,
+          "yes"
+        ],
+        "e00271_compare_cc__rel": [
+          2.04687,
+          "no"
+        ],
+        "e00273_compare_cc__rel": [
+          -3.12499,
+          "no"
+        ],
+        "e00274_compare_cc__rel": [
+          6.65625,
+          "yes"
+        ],
+        "e00275_compare_cc__rel": [
+          -2.75,
+          "no"
+        ],
+        "e00277_compare_cc__rel": [
+          3.32812,
+          "no"
+        ],
+        "e00279_compare_cc__rel": [
+          11.14062,
+          "yes"
+        ],
+        "e00281_compare_cc__rel": [
+          -3.95312,
+          "no"
+        ],
+        "e00282_compare_cc__rel": [
+          -8.625,
+          "no"
+        ],
+        "e00283_compare_cc__rel": [
+          -7.125,
+          "no"
+        ],
+        "e00284_compare_cc__rel": [
+          -3.40625,
+          "no"
+        ],
+        "e00286_compare_cc__rel": [
+          -1.0625,
+          "no"
+        ],
+        "e00287_compare_cc__rel": [
+          10.29687,
+          "yes"
+        ],
+        "e00288_compare_cc__rel": [
+          3.51562,
+          "yes"
+        ],
+        "e00292_compare_cc__rel": [
+          -7.34375,
+          "no"
+        ],
+        "e00293_compare_cc__rel": [
+          2.90625,
+          "no"
+        ],
+        "e00294_compare_cc__rel": [
+          8.01562,
+          "yes"
+        ],
+        "e00295_compare_cc__rel": [
+          3.98437,
+          "yes"
+        ],
+        "e00296_compare_cc__rel": [
+          -2.375,
+          "no"
+        ],
+        "e00297_compare_cc__rel": [
+          0.54688,
+          "no"
+        ],
+        "e00298_compare_cc__rel": [
+          5.04687,
+          "yes"
+        ],
+        "e00299_compare_cc__rel": [
+          2.28125,
+          "no"
+        ],
+        "e00300_compare_cc__rel": [
+          0.48438,
+          "no"
+        ],
+        "e00301_compare_cc__rel": [
+          9.03125,
+          "yes"
+        ],
+        "e00302_compare_cc__rel": [
+          8.48437,
+          "yes"
+        ],
+        "e00305_compare_cc__rel": [
+          9.76563,
+          "yes"
+        ],
+        "e00306_compare_cc__rel": [
+          0.29688,
+          "no"
+        ],
+        "e00307_compare_cc__rel": [
+          5.98437,
+          "yes"
+        ],
+        "e00308_compare_cc__rel": [
+          -6.29687,
+          "no"
+        ],
+        "e00309_compare_cc__rel": [
+          -5.76562,
+          "no"
+        ],
+        "e00310_compare_cc__rel": [
+          -2.59375,
+          "no"
+        ],
+        "e00311_compare_cc__rel": [
+          12.34375,
+          "yes"
+        ],
+        "e00312_compare_cc__rel": [
+          -6.0625,
+          "no"
+        ],
+        "e00313_compare_cc__rel": [
+          -3.51562,
+          "no"
+        ],
+        "e00314_compare_cc__rel": [
+          11.51563,
+          "yes"
+        ],
+        "e00315_compare_cc__rel": [
+          -8.03125,
+          "no"
+        ],
+        "e00316_compare_cc__rel": [
+          -0.8125,
+          "no"
+        ],
+        "e00317_compare_cc__rel": [
+          7.35937,
+          "yes"
+        ],
+        "e00318_compare_cc__rel": [
+          -3.07812,
+          "no"
+        ],
+        "e00319_compare_cc__rel": [
+          -7.53125,
+          "no"
+        ],
+        "e00320_compare_cc__rel": [
+          10.90625,
+          "yes"
+        ],
+        "e00321_compare_cc__rel": [
+          -0.90625,
+          "no"
+        ],
+        "e00322_compare_cc__rel": [
+          11.375,
+          "yes"
+        ],
+        "e00323_compare_cc__rel": [
+          -3.14062,
+          "no"
+        ],
+        "e00324_compare_cc__rel": [
+          4.03125,
+          "no"
+        ],
+        "e00325_compare_cc__rel": [
+          -5.25,
+          "no"
+        ],
+        "e00326_compare_cc__rel": [
+          0.76563,
+          "no"
+        ],
+        "e00327_compare_cc__rel": [
+          8.14062,
+          "yes"
+        ],
+        "e00328_compare_cc__rel": [
+          10.0625,
+          "yes"
+        ],
+        "e00329_compare_cc__rel": [
+          11.32812,
+          "yes"
+        ],
+        "e00330_compare_cc__rel": [
+          4.20312,
+          "no"
+        ],
+        "e00331_compare_cc__rel": [
+          7.84375,
+          "yes"
+        ],
+        "e00333_compare_cc__rel": [
+          9.48437,
+          "yes"
+        ],
+        "e00334_compare_cc__rel": [
+          10.15625,
+          "yes"
+        ],
+        "e00335_compare_cc__rel": [
+          1.5,
+          "no"
+        ],
+        "e00337_compare_cc__rel": [
+          12.0625,
+          "yes"
+        ],
+        "e00338_compare_cc__rel": [
+          9.28125,
+          "yes"
+        ],
+        "e00339_compare_cc__rel": [
+          -2.34375,
+          "no"
+        ],
+        "e00340_compare_cc__rel": [
+          12.48437,
+          "yes"
+        ],
+        "e00341_compare_cc__rel": [
+          7.67187,
+          "yes"
+        ],
+        "e00342_compare_cc__rel": [
+          9.34375,
+          "yes"
+        ],
+        "e00343_compare_cc__rel": [
+          6.29687,
+          "yes"
+        ],
+        "e00346_compare_cc__rel": [
+          2.5625,
+          "no"
+        ],
+        "e00347_compare_cc__rel": [
+          9.70312,
+          "yes"
+        ],
+        "e00348_compare_cc__rel": [
+          3.04688,
+          "no"
+        ],
+        "e00349_compare_cc__rel": [
+          2.21875,
+          "no"
+        ],
+        "e00350_compare_cc__rel": [
+          9.8125,
+          "yes"
+        ],
+        "e00351_compare_cc__rel": [
+          -0.90625,
+          "no"
+        ],
+        "e00352_compare_cc__rel": [
+          7.10937,
+          "yes"
+        ],
+        "e00353_compare_cc__rel": [
+          -4.03125,
+          "no"
+        ],
+        "e00354_compare_cc__rel": [
+          1.89063,
+          "no"
+        ],
+        "e00355_compare_cc__rel": [
+          11.35938,
+          "yes"
+        ],
+        "e00357_compare_cc__rel": [
+          2.90625,
+          "no"
+        ],
+        "e00358_compare_cc__rel": [
+          3.82812,
+          "no"
+        ],
+        "e00361_compare_cc__rel": [
+          2.17187,
+          "no"
+        ],
+        "e00362_compare_cc__rel": [
+          -0.39062,
+          "no"
+        ],
+        "e00363_compare_cc__rel": [
+          7.51562,
+          "yes"
+        ],
+        "e00364_compare_cc__rel": [
+          9.34375,
+          "yes"
+        ],
+        "e00365_compare_cc__rel": [
+          0.01563,
+          "no"
+        ],
+        "e00366_compare_cc__rel": [
+          -3.6875,
+          "no"
+        ],
+        "e00368_compare_cc__rel": [
+          8.85937,
+          "yes"
+        ],
+        "e00369_compare_cc__rel": [
+          -0.23437,
+          "no"
+        ],
+        "e00370_compare_cc__rel": [
+          11.48437,
+          "yes"
+        ],
+        "e00372_compare_cc__rel": [
+          8.65625,
+          "yes"
+        ],
+        "e00373_compare_cc__rel": [
+          2.875,
+          "no"
+        ],
+        "e00375_compare_cc__rel": [
+          3.5625,
+          "no"
+        ],
+        "e00377_compare_cc__rel": [
+          -9.01562,
+          "no"
+        ],
+        "e00378_compare_cc__rel": [
+          -4.4375,
+          "no"
+        ],
+        "e00380_compare_cc__rel": [
+          2.26563,
+          "yes"
+        ],
+        "e00384_compare_cc__rel": [
+          11.3125,
+          "yes"
+        ],
+        "e00385_compare_cc__rel": [
+          7.23437,
+          "yes"
+        ],
+        "e00386_compare_cc__rel": [
+          2.25,
+          "yes"
+        ],
+        "e00388_compare_cc__rel": [
+          11.79687,
+          "yes"
+        ],
+        "e00389_compare_cc__rel": [
+          7.26562,
+          "yes"
+        ],
+        "e00390_compare_cc__rel": [
+          -0.54687,
+          "no"
+        ],
+        "e00391_compare_cc__rel": [
+          10.67188,
+          "yes"
+        ],
+        "e00393_compare_cc__rel": [
+          -7.54687,
+          "no"
+        ],
+        "e00394_compare_cc__rel": [
+          10.46875,
+          "yes"
+        ],
+        "e00395_compare_cc__rel": [
+          8.5,
+          "yes"
+        ],
+        "e00396_compare_cc__rel": [
+          2.75,
+          "no"
+        ],
+        "e00397_compare_cc__rel": [
+          -5.32812,
+          "no"
+        ],
+        "e00398_compare_cc__rel": [
+          -4.78125,
+          "no"
+        ],
+        "e00399_compare_cc__rel": [
+          11.09375,
+          "yes"
+        ],
+        "e00400_compare_cc__rel": [
+          11.03125,
+          "yes"
+        ],
+        "e00402_compare_cc__rel": [
+          10.59375,
+          "yes"
+        ],
+        "e00403_compare_cc__rel": [
+          8.01562,
+          "yes"
+        ],
+        "e00404_compare_cc__rel": [
+          1.625,
+          "no"
+        ],
+        "e00406_compare_cc__rel": [
+          11.82812,
+          "yes"
+        ],
+        "e00407_compare_cc__rel": [
+          -3.14062,
+          "no"
+        ],
+        "e00408_compare_cc__rel": [
+          0.46875,
+          "no"
+        ],
+        "e00409_compare_cc__rel": [
+          7.01562,
+          "yes"
+        ],
+        "e00410_compare_cc__rel": [
+          -2.29687,
+          "no"
+        ],
+        "e00411_compare_cc__rel": [
+          2.28125,
+          "yes"
+        ],
+        "e00412_compare_cc__rel": [
+          0.76563,
+          "no"
+        ],
+        "e00413_compare_cc__rel": [
+          3.42188,
+          "no"
+        ],
+        "e00414_compare_cc__rel": [
+          6.85937,
+          "yes"
+        ],
+        "e00415_compare_cc__rel": [
+          -9.51562,
+          "no"
+        ],
+        "e00416_compare_cc__rel": [
+          -7.54687,
+          "no"
+        ],
+        "e00417_compare_cc__rel": [
+          9.15625,
+          "yes"
+        ],
+        "e00419_compare_cc__rel": [
+          -12.96875,
+          "no"
+        ],
+        "e00420_compare_cc__rel": [
+          9.60937,
+          "yes"
+        ],
+        "e00421_compare_cc__rel": [
+          3.70312,
+          "yes"
+        ],
+        "e00422_compare_cc__rel": [
+          8.59375,
+          "yes"
+        ],
+        "e00423_compare_cc__rel": [
+          -6.07812,
+          "no"
+        ],
+        "e00425_compare_cc__rel": [
+          10.67187,
+          "yes"
+        ],
+        "e00426_compare_cc__rel": [
+          9.73438,
+          "yes"
+        ],
+        "e00427_compare_cc__rel": [
+          4.01562,
+          "no"
+        ],
+        "e00428_compare_cc__rel": [
+          -0.95312,
+          "yes"
+        ],
+        "e00429_compare_cc__rel": [
+          7.65625,
+          "yes"
+        ],
+        "e00430_compare_cc__rel": [
+          1.78125,
+          "no"
+        ],
+        "e00431_compare_cc__rel": [
+          -0.1875,
+          "no"
+        ],
+        "e00432_compare_cc__rel": [
+          10.73437,
+          "yes"
+        ],
+        "e00433_compare_cc__rel": [
+          -4.51562,
+          "no"
+        ],
+        "e00434_compare_cc__rel": [
+          4.65625,
+          "no"
+        ],
+        "e00435_compare_cc__rel": [
+          -5.39062,
+          "no"
+        ],
+        "e00436_compare_cc__rel": [
+          12.34375,
+          "yes"
+        ],
+        "e00437_compare_cc__rel": [
+          -2.6875,
+          "no"
+        ],
+        "e00438_compare_cc__rel": [
+          -10.84375,
+          "no"
+        ],
+        "e00439_compare_cc__rel": [
+          -4.10937,
+          "no"
+        ],
+        "e00440_compare_cc__rel": [
+          2.60938,
+          "no"
+        ],
+        "e00441_compare_cc__rel": [
+          9.9375,
+          "yes"
+        ],
+        "e00442_compare_cc__rel": [
+          -8.35937,
+          "no"
+        ],
+        "e00443_compare_cc__rel": [
+          -14.79687,
+          "no"
+        ],
+        "e00444_compare_cc__rel": [
+          -5.10937,
+          "no"
+        ],
+        "e00446_compare_cc__rel": [
+          11.53125,
+          "yes"
+        ],
+        "e00447_compare_cc__rel": [
+          -0.73437,
+          "no"
+        ],
+        "e00448_compare_cc__rel": [
+          9.90625,
+          "yes"
+        ],
+        "e00449_compare_cc__rel": [
+          -6.15625,
+          "no"
+        ],
+        "e00450_compare_cc__rel": [
+          9.9375,
+          "yes"
+        ],
+        "e00451_compare_cc__rel": [
+          -0.0625,
+          "no"
+        ],
+        "e00452_compare_cc__rel": [
+          -3.5,
+          "no"
+        ],
+        "e00453_compare_cc__rel": [
+          -3.48437,
+          "no"
+        ],
+        "e00454_compare_cc__rel": [
+          7.92187,
+          "yes"
+        ],
+        "e00455_compare_cc__rel": [
+          -0.45312,
+          "no"
+        ],
+        "e00456_compare_cc__rel": [
+          11.90625,
+          "yes"
+        ],
+        "e00458_compare_cc__rel": [
+          -4.76562,
+          "no"
+        ],
+        "e00459_compare_cc__rel": [
+          -9.1875,
+          "no"
+        ],
+        "e00461_compare_cc__rel": [
+          -3.20312,
+          "no"
+        ],
+        "e00463_compare_cc__rel": [
+          10.46875,
+          "yes"
+        ],
+        "e00464_compare_cc__rel": [
+          -6.70312,
+          "no"
+        ],
+        "e00465_compare_cc__rel": [
+          3.10938,
+          "no"
+        ],
+        "e00466_compare_cc__rel": [
+          -5.82812,
+          "no"
+        ],
+        "e00467_compare_cc__rel": [
+          5.45312,
+          "yes"
+        ],
+        "e00469_compare_cc__rel": [
+          -3.20312,
+          "no"
+        ],
+        "e00470_compare_cc__rel": [
+          -5.71875,
+          "no"
+        ],
+        "e00471_compare_cc__rel": [
+          7.5,
+          "yes"
+        ],
+        "e00473_compare_cc__rel": [
+          10.51562,
+          "yes"
+        ],
+        "e00474_compare_cc__rel": [
+          4.59375,
+          "no"
+        ],
+        "e00476_compare_cc__rel": [
+          4.78125,
+          "no"
+        ],
+        "e00477_compare_cc__rel": [
+          10.14062,
+          "yes"
+        ],
+        "e00478_compare_cc__rel": [
+          10.26563,
+          "yes"
+        ],
+        "e00479_compare_cc__rel": [
+          -3.46875,
+          "no"
+        ],
+        "e00481_compare_cc__rel": [
+          4.17187,
+          "no"
+        ],
+        "e00482_compare_cc__rel": [
+          -0.34375,
+          "no"
+        ],
+        "e00483_compare_cc__rel": [
+          4.04687,
+          "yes"
+        ],
+        "e00484_compare_cc__rel": [
+          11.78125,
+          "yes"
+        ],
+        "e00486_compare_cc__rel": [
+          10.29687,
+          "yes"
+        ],
+        "e00487_compare_cc__rel": [
+          -0.73437,
+          "no"
+        ],
+        "e00488_compare_cc__rel": [
+          6.92187,
+          "yes"
+        ],
+        "e00489_compare_cc__rel": [
+          8.3125,
+          "yes"
+        ],
+        "e00490_compare_cc__rel": [
+          11.0,
+          "yes"
+        ],
+        "e00491_compare_cc__rel": [
+          7.75,
+          "yes"
+        ],
+        "e00492_compare_cc__rel": [
+          -4.64062,
+          "no"
+        ],
+        "e00493_compare_cc__rel": [
+          -3.95312,
+          "no"
+        ],
+        "e00494_compare_cc__rel": [
+          10.5625,
+          "yes"
+        ],
+        "e00495_compare_cc__rel": [
+          11.57812,
+          "yes"
+        ],
+        "e00496_compare_cc__rel": [
+          -2.9375,
+          "no"
+        ],
+        "e00497_compare_cc__rel": [
+          9.39062,
+          "yes"
+        ],
+        "e00498_compare_cc__rel": [
+          5.9375,
+          "yes"
+        ],
+        "e00499_compare_cc__rel": [
+          12.0,
+          "yes"
+        ]
+      }
+    },
+    "count_conflict": {
+      "true_0_2": {
+        "n": 234,
+        "correct": 221,
+        "under": 0,
+        "over": 13,
+        "other": 0
+      },
+      "true_3_plus": {
+        "n": 69,
+        "correct": 51,
+        "under": 15,
+        "over": 3,
+        "other": 0
+      }
+    }
+  },
+  "sec_per_eval_item": 0.0978,
+  "n_eval_items": 2838,
+  "wall_seconds": 414.1,
+  "complete": true
+}
