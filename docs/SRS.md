@@ -25,9 +25,10 @@ Priority: MoSCoW (M/S/C/W). Status: implemented / partial / pending. Last update
 | FR-17 | Evaluator plug-in interface | S | pending | |
 | FR-18 | Seed-variance analysis, confidence intervals, test-size recommendation | M | implemented | `variance.py`, `reports/stage6/` (dev: 3-point margin not reachable at any test size) |
 | FR-19 | ReportGenerator built only from result files | S | partial | `scripts/make_pilot_report.py` |
-| FR-20 | Selector with a controlled d=1 share (dose) under a fixed label quota | M | implemented | `selectors.select_dose`; GPU results pending (Stage 6b) |
+| FR-20 | Selector with a controlled d=1 share (dose) under a fixed label quota | M | implemented | `selectors.select_dose`, `reports/stage6b/` |
 | FR-21 | Report answer-label distributions of every selected set and compare arms | M | implemented | `labels.py`, `reports/stage6b/labels.md` |
-| FR-22 | Threshold-free yes/no margin (AUC) as a descriptive measure | C | implemented | `diagnostics.py`; GPU results pending |
+| FR-22 | Threshold-free yes/no margin (AUC) as a descriptive measure | C | implemented | `diagnostics.py`, `reports/stage6b/` |
+| FR-23 | Held-out template sharing the count shortcut, with evaluator-only what-if shortcuts and held-out conflict accuracy | M | partial | dev check built (`build_stage6c.py`, `eval_shortcuts.py`); GPU results pending; test adoption undecided |
 
 ## Non-functional requirements
 | ID | Requirement | Pri | Status | Evidence / note |

@@ -72,6 +72,16 @@ Protocol: `PROTOCOL.md` version 3; settings: `configs/stage6b.yaml`. Stage 6 run
 GPU run: the single cell in `kaggle/STAGE6B_CELL.md`. Then copy `run_*.json` and `run_meta.json` into `reports/stage6b/` and run
 `.venv/bin/python scripts/analyse_stage6b.py`.
 
+## Stage 6c (DEV / PILOT ONLY): option (a) dev check
+Protocol: `PROTOCOL.md` version 4 (draft); settings: `configs/stage6c.yaml`, `configs/eval_shortcuts.yaml`.
+```bash
+.venv/bin/python scripts/build_stage6c.py          # CPU, about 4 minutes: compare_cx eval, paired edits, items touched
+.venv/bin/python colab/stage6c_heldout.py run --dry-run --out runs/stage6c_dry
+.venv/bin/python colab/stage6c_heldout.py analyse --out runs/stage6c_dry
+```
+GPU run: the single cell in `kaggle/STAGE6C_CELL.md`. Then copy `frozen.json`, `run_*.json` and `run_meta.json` into `reports/stage6c/` and run
+`.venv/bin/python scripts/analyse_stage6c.py`.
+
 ## Layout
 `src/siftvqa/` library (dsl, executor, scene, templates, audit, shortcuts, splits, leakage, edits, selectors),
 `configs/` (generator, shortcuts [frozen, hashed], splits, selection), `scripts/` (one CLI per step),
