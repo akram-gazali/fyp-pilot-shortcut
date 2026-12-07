@@ -17,6 +17,23 @@ SETUP_H, FROZEN_RUNS = 0.5, 1      # ASSUMED setup hours; frozen model evaluated
 STEPS = 100
 
 
+def v41(sd, ci, psi, rate, timing, za, zb):
+    """PROTOCOL v4.1: 2000 test scenes, matched_random and sa_d030, k = 16, two Kaggle sessions of 8 seeds."""
+    scenes, k, effect = 2000, 16, 7.8
+    n = round(scenes * rate)
+    items = round(scenes * ITEMS_PER_SCENE)
+    h = run_hours(timing, STEPS, items)
+    sds = {"point": sd, "lower95": ci[0], "upper95": ci[1]}
+    pw = {lab: round(power.power_at(n, effect / 100, psi, s / sqrt(2) / 100, k), 3) for lab, s in sds.items()}
+    prep = 1.0                                   # ASSUMED CPU preparation per session (Stage 6c measured about 0.3 h; this study also rebuilds Stage 1-3 data and the extension)
+    per_session = 8 * 2 * h
+    return {"scenes": scenes, "conflict_items_ASSUMED": n, "k": k, "arms": 2, "true_effect_points": effect,
+            "mdd_point": paired_mdd(n, psi, sd, k), "mdd_upper95": paired_mdd(n, psi, ci[1], k), "mdd_lower95": paired_mdd(n, psi, ci[0], k),
+            "power_at_true_effect": pw, "eval_items_per_run_ASSUMED": items, "hours_per_run": round(h, 3),
+            "gpu_hours_session1": round(prep + per_session + h, 1), "gpu_hours_session2": round(prep + per_session, 1),
+            "gpu_hours_total": round(2 * prep + 2 * per_session + h, 1), "prep_hours_per_session_ASSUMED": prep}
+
+
 def main():
     a = json.load(open(R / "analysis.json"))
     pp = a["primary_paired"]["sa_d030"]
@@ -39,6 +56,7 @@ def main():
         out["gpu"][str(sc)] = {"eval_items_per_run_ASSUMED": round(sc * ITEMS_PER_SCENE), "hours_per_run": round(h, 3),
                                **{f"k={k}_3arms": round(3 * k * h + FROZEN_RUNS * h + SETUP_H, 1) for k in KS},
                                **{f"k={k}_2arms": round(2 * k * h + FROZEN_RUNS * h + SETUP_H, 1) for k in KS}}
+    out["v4_1"] = v41(sd, ci, psi, rate, timing, za, zb)
     (R / "test_study_plan.json").write_text(json.dumps(out, indent=1))
     L = [f"# Test study plan (primary: sa_d030 minus matched_random, held-out conflict accuracy on compare_cs)", "", f"**{BANNER}**", "",
          f"Paired sd of the primary on dev (5 seeds, 4 df): {sd} points, 95% interval {ci}; psi {psi}; test conflict items per scene {rate} (what-if rate on dev-scene compare_cs, ASSUMED to carry to test).", "",
@@ -52,6 +70,12 @@ def main():
           "| test scenes | hours per run | k=12 3 arms | k=16 3 arms | k=20 3 arms | k=16 2 arms |", "|---|---|---|---|---|---|"]
     for sc, g in out["gpu"].items():
         L.append(f"| {sc} | {g['hours_per_run']} | {g['k=12_3arms']} | {g['k=16_3arms']} | {g['k=20_3arms']} | {g['k=16_2arms']} |")
+    v = out["v4_1"]
+    L += ["", "## PROTOCOL v4.1 (2000 test scenes, matched_random and sa_d030, k = 16)", "",
+          f"Conflict items {v['conflict_items_ASSUMED']} (ASSUMED from the dev rate). Paired MDD: point sd {v['mdd_point']}, upper95 sd {v['mdd_upper95']}, lower95 sd {v['mdd_lower95']} points.",
+          f"Power at a true effect of {v['true_effect_points']} points: {v['power_at_true_effect']}.",
+          f"GPU hours: {v['hours_per_run']} per run ({v['eval_items_per_run_ASSUMED']} eval items per run, ASSUMED); session 1 (seeds 0-7, frozen model) {v['gpu_hours_session1']} h, "
+          f"session 2 (seeds 8-15) {v['gpu_hours_session2']} h, total {v['gpu_hours_total']} h, each including {v['prep_hours_per_session_ASSUMED']} h CPU preparation (ASSUMED)."]
     (R / "test_study_plan.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

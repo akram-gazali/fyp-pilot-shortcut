@@ -100,3 +100,22 @@ Unchanged: `configs/shortcuts.yaml` (frozen), format `choice` at 224 px, the 500
 | **GPU estimate (see plan)** | 3 arms, k = 16, 1000 test scenes: about 8.9 GPU-hours (0.171 h per run from timings measured on Stage 6c; eval item counts and the 0.5 h setup are ASSUMED), over at least two Kaggle sessions. |
 
 **Addendum 2026-12-07 (before any model is scored on a test scene): test extension built.** `scripts/build_test_ext.py`, `configs/test_ext.yaml`, manifest `data/manifests/test_ext_manifest.json` (hashes reproduce on a second build). 500 scenes `x00000`-`x00499`, 2000 questions, 1591 with a valid paired edit, 3682 images, label audit from pixels: 0 mismatches. `compare_cs` questions: 500, of which 115 are conflict items (what-if answer differs; all intended "no"; 107 with a valid pair). With the dev-rate estimate of 119 on the existing 500 scenes, the pooled test has about 234 conflict items (existing part ASSUMED, not read). No existing test item was read.
+
+---
+
+# Version 4.1 (2026-12-07; amends version 4 before any test-study run, before any GPU run, and before any model scored a test scene)
+**Reason: power.** At 1000 test scenes the paired detectable difference at k = 16 is 8.2 points (point estimate of the paired sd), above the roughly 7.8-point effect the dev check suggests (sa_d030 +7.79). At 2000 scenes it is 7.0 points. The owner therefore enlarges the test, and drops the secondary arm to pay for it. Planning numbers: `reports/stage6c/test_study_plan.md` (code-produced; item counts and CPU preparation hours ASSUMED).
+
+**Changes to version 4** (everything not listed stays as in version 4):
+
+| Item | Version 4.1 |
+|---|---|
+| Test scenes | 2000: the 500 existing scenes (unchanged, never edited) plus 1500 new scenes `x00000`-`x01499` (namespace `test_ext`, same generator, audit and hash check). The first 500 new scenes are those already built and committed (version 4 addendum; same seeds, same hashes); 1000 are added. Pooled analysis. Built and committed before any test scene is scored. |
+| Arms | `matched_random` and `sa_d030` only. `shortcut_aware` (dose 1.0) is removed from the test study; it stays as dev evidence (Stage 6b, 6c). The "secondary, labelled so" row of version 4 is void. |
+| Seeds | k = 16, unchanged (seeds 0 to 15). Two Kaggle sessions: seeds 0-7 (with the frozen-model run), then seeds 8-15. 2 arms x 16 seeds = 32 runs plus the frozen run; all kept, none re-run. |
+| Training data (correction) | Version 4 said "main selection pool". That is wrong for this design: the main pool has a natural d=1 rate of 64% in count_cs (974 of 1514) and 25% in exists_cs, so matched random would already be d=1-rich and a dose of 30% would be below it. The test study trains on the same biased dev pool (consistency rate 0.95, `pool_r95`) and the same selection code as Stages 6b and 6c, 400 examples, 1 epoch, lr 5e-5, batch 4, LoRA r=16. Seeds 0 to 4 are the Stage 6b/6c training sets (hash checked); seeds 5 to 15 are built the same way. Dev-pool scenes are not test scenes. |
+| Supply check | Before the first run the job checks, for every seed, that `shortcut_aware` can be built without a shortfall and that the d=1 examples available are at least 2 times those needed (as at the dev study rate). Any shortfall stops the job with an error naming the seed, template and counts; nothing is relaxed silently. |
+| Note on seeds 0 to 4 | The dose was chosen on the dev results of these same training sets (version 3 rule), so seeds 0-4 are not independent of that choice. They are kept (the seeds were fixed in version 4); the primary analysis uses all 16, and the analysis also reports seeds 5-15 separately, descriptive. |
+| Analysis | As version 4, with the 95% t interval at df 15 (2.131). Primary: `sa_d030` minus `matched_random`, success rule unchanged. |
+| GPU estimate | About 12.1 GPU-hours in all (0.306 h per run, 11352 eval items per run ASSUMED): session 1 about 6.2 h, session 2 about 5.9 h, each including 1.0 h of CPU preparation (ASSUMED). |
+| Expected power | Conflict items about 477 (ASSUMED from the dev rate 0.2387 per scene). Paired MDD 7.04 points at the point estimate of the paired sd (7.97), 5.47 at its lower 95% bound, and not reachable at its upper bound (22.9). Power at a true effect of 7.8 points: 0.875 (point sd), 0.981 (lower bound), 0.26 (upper bound). The sd has only 4 df, so these are planning numbers, not guarantees. |
