@@ -1,0 +1,4411 @@
+{
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS",
+  "fingerprint": "d156595ac3fe7a78",
+  "dry_run": false,
+  "method": "choice",
+  "resolution": 224,
+  "arm": "frozen",
+  "seed": null,
+  "env": {
+    "python": "3.13.16",
+    "platform": "kaggle",
+    "torch": "2.11.0+cu130",
+    "cuda": true,
+    "gpu": "Tesla T4",
+    "gpu_memory_gb": 14.6,
+    "compute_capability": "7.5",
+    "bf16_supported": true,
+    "transformers": "5.22.1",
+    "peft": "0.21.2"
+  },
+  "plain": {
+    "n_all": 2486,
+    "all_pct": 92.88,
+    "seen_pct": 93.67,
+    "n_seen": 1500,
+    "held_out_pct": 91.68,
+    "n_held_out": 986,
+    "by_template_pct": {
+      "compare_cx": 91.68,
+      "compare_shape": 94.0,
+      "count_cs": 88.0,
+      "exists_cs": 99.0
+    }
+  },
+  "joint": {
+    "held_out": {
+      "n_paired": 809,
+      "joint_pct": 60.2,
+      "original_pct": 89.86,
+      "relevant_edit_pct": 71.32,
+      "irrelevant_edit_pct": 89.86
+    },
+    "seen": null,
+    "all_paired": {
+      "n_paired": 809,
+      "joint_pct": 60.2,
+      "original_pct": 89.86,
+      "relevant_edit_pct": 71.32,
+      "irrelevant_edit_pct": 89.86
+    }
+  },
+  "conflict": {
+    "all_with_a_shortcut": {
+      "n_conflict": 420,
+      "conflict_pct": 88.33,
+      "n_consistent": 580,
+      "consistent_pct": 97.24
+    },
+    "by_template": {
+      "compare_cx": null,
+      "compare_shape": null,
+      "count_cs": {
+        "n_conflict": 303,
+        "conflict_pct": 84.16,
+        "n_consistent": 197,
+        "consistent_pct": 93.91
+      },
+      "exists_cs": {
+        "n_conflict": 117,
+        "conflict_pct": 99.15,
+        "n_consistent": 383,
+        "consistent_pct": 98.96
+      }
+    }
+  },
+  "joint_items": {
+    "e00000_compare_cx_0": 1,
+    "e00000_compare_cx_1": 0,
+    "e00001_compare_cx_0": 0,
+    "e00001_compare_cx_1": 0,
+    "e00002_compare_cx_0": 1,
+    "e00003_compare_cx_0": 0,
+    "e00003_compare_cx_1": 0,
+    "e00004_compare_cx_0": 1,
+    "e00004_compare_cx_1": 1,
+    "e00005_compare_cx_0": 0,
+    "e00005_compare_cx_1": 0,
+    "e00006_compare_cx_0": 1,
+    "e00006_compare_cx_1": 1,
+    "e00007_compare_cx_0": 1,
+    "e00007_compare_cx_1": 0,
+    "e00008_compare_cx_1": 1,
+    "e00009_compare_cx_0": 0,
+    "e00009_compare_cx_1": 0,
+    "e00010_compare_cx_0": 1,
+    "e00010_compare_cx_1": 1,
+    "e00012_compare_cx_0": 0,
+    "e00012_compare_cx_1": 1,
+    "e00013_compare_cx_0": 1,
+    "e00013_compare_cx_1": 0,
+    "e00014_compare_cx_1": 1,
+    "e00015_compare_cx_0": 1,
+    "e00016_compare_cx_0": 1,
+    "e00016_compare_cx_1": 0,
+    "e00017_compare_cx_0": 0,
+    "e00017_compare_cx_1": 0,
+    "e00018_compare_cx_1": 1,
+    "e00019_compare_cx_0": 0,
+    "e00020_compare_cx_0": 0,
+    "e00021_compare_cx_0": 1,
+    "e00021_compare_cx_1": 0,
+    "e00022_compare_cx_1": 1,
+    "e00023_compare_cx_0": 0,
+    "e00023_compare_cx_1": 0,
+    "e00024_compare_cx_0": 0,
+    "e00024_compare_cx_1": 0,
+    "e00025_compare_cx_0": 1,
+    "e00025_compare_cx_1": 1,
+    "e00026_compare_cx_0": 0,
+    "e00026_compare_cx_1": 1,
+    "e00027_compare_cx_0": 0,
+    "e00027_compare_cx_1": 0,
+    "e00029_compare_cx_0": 1,
+    "e00029_compare_cx_1": 0,
+    "e00030_compare_cx_0": 1,
+    "e00030_compare_cx_1": 1,
+    "e00031_compare_cx_0": 1,
+    "e00031_compare_cx_1": 1,
+    "e00032_compare_cx_0": 1,
+    "e00032_compare_cx_1": 1,
+    "e00033_compare_cx_0": 1,
+    "e00033_compare_cx_1": 0,
+    "e00034_compare_cx_1": 0,
+    "e00035_compare_cx_0": 1,
+    "e00035_compare_cx_1": 0,
+    "e00036_compare_cx_0": 1,
+    "e00036_compare_cx_1": 1,
+    "e00037_compare_cx_0": 1,
+    "e00037_compare_cx_1": 0,
+    "e00038_compare_cx_0": 0,
+    "e00038_compare_cx_1": 1,
+    "e00039_compare_cx_1": 1,
+    "e00040_compare_cx_0": 1,
+    "e00040_compare_cx_1": 1,
+    "e00041_compare_cx_0": 0,
+    "e00041_compare_cx_1": 0,
+    "e00042_compare_cx_0": 1,
+    "e00042_compare_cx_1": 0,
+    "e00043_compare_cx_0": 1,
+    "e00043_compare_cx_1": 1,
+    "e00044_compare_cx_1": 1,
+    "e00045_compare_cx_0": 0,
+    "e00045_compare_cx_1": 1,
+    "e00047_compare_cx_0": 1,
+    "e00047_compare_cx_1": 0,
+    "e00048_compare_cx_1": 0,
+    "e00049_compare_cx_0": 1,
+    "e00049_compare_cx_1": 1,
+    "e00050_compare_cx_0": 1,
+    "e00050_compare_cx_1": 1,
+    "e00051_compare_cx_1": 1,
+    "e00052_compare_cx_0": 1,
+    "e00052_compare_cx_1": 0,
+    "e00053_compare_cx_0": 1,
+    "e00053_compare_cx_1": 0,
+    "e00054_compare_cx_0": 0,
+    "e00055_compare_cx_0": 1,
+    "e00055_compare_cx_1": 1,
+    "e00056_compare_cx_0": 1,
+    "e00056_compare_cx_1": 0,
+    "e00057_compare_cx_0": 1,
+    "e00057_compare_cx_1": 0,
+    "e00058_compare_cx_0": 0,
+    "e00058_compare_cx_1": 1,
+    "e00059_compare_cx_0": 0,
+    "e00059_compare_cx_1": 1,
+    "e00060_compare_cx_0": 1,
+    "e00060_compare_cx_1": 1,
+    "e00061_compare_cx_0": 1,
+    "e00062_compare_cx_0": 1,
+    "e00062_compare_cx_1": 1,
+    "e00063_compare_cx_0": 1,
+    "e00063_compare_cx_1": 1,
+    "e00064_compare_cx_0": 1,
+    "e00064_compare_cx_1": 1,
+    "e00065_compare_cx_0": 1,
+    "e00065_compare_cx_1": 0,
+    "e00066_compare_cx_0": 1,
+    "e00066_compare_cx_1": 1,
+    "e00067_compare_cx_0": 0,
+    "e00067_compare_cx_1": 1,
+    "e00068_compare_cx_1": 1,
+    "e00069_compare_cx_1": 0,
+    "e00070_compare_cx_0": 1,
+    "e00070_compare_cx_1": 0,
+    "e00071_compare_cx_1": 0,
+    "e00072_compare_cx_0": 1,
+    "e00072_compare_cx_1": 1,
+    "e00073_compare_cx_0": 1,
+    "e00073_compare_cx_1": 0,
+    "e00074_compare_cx_0": 0,
+    "e00074_compare_cx_1": 1,
+    "e00075_compare_cx_0": 1,
+    "e00075_compare_cx_1": 0,
+    "e00076_compare_cx_0": 1,
+    "e00076_compare_cx_1": 0,
+    "e00077_compare_cx_0": 0,
+    "e00077_compare_cx_1": 1,
+    "e00078_compare_cx_0": 0,
+    "e00079_compare_cx_0": 0,
+    "e00080_compare_cx_0": 1,
+    "e00081_compare_cx_0": 1,
+    "e00081_compare_cx_1": 0,
+    "e00082_compare_cx_0": 1,
+    "e00083_compare_cx_0": 0,
+    "e00083_compare_cx_1": 1,
+    "e00084_compare_cx_0": 0,
+    "e00085_compare_cx_0": 0,
+    "e00085_compare_cx_1": 0,
+    "e00086_compare_cx_1": 1,
+    "e00087_compare_cx_0": 0,
+    "e00087_compare_cx_1": 0,
+    "e00088_compare_cx_0": 1,
+    "e00088_compare_cx_1": 0,
+    "e00089_compare_cx_0": 0,
+    "e00089_compare_cx_1": 1,
+    "e00090_compare_cx_0": 1,
+    "e00090_compare_cx_1": 1,
+    "e00091_compare_cx_0": 0,
+    "e00091_compare_cx_1": 1,
+    "e00092_compare_cx_1": 1,
+    "e00093_compare_cx_0": 1,
+    "e00093_compare_cx_1": 1,
+    "e00094_compare_cx_0": 1,
+    "e00095_compare_cx_0": 0,
+    "e00095_compare_cx_1": 0,
+    "e00096_compare_cx_0": 0,
+    "e00096_compare_cx_1": 1,
+    "e00098_compare_cx_1": 0,
+    "e00099_compare_cx_0": 1,
+    "e00100_compare_cx_0": 1,
+    "e00101_compare_cx_0": 0,
+    "e00101_compare_cx_1": 1,
+    "e00102_compare_cx_1": 0,
+    "e00103_compare_cx_0": 0,
+    "e00103_compare_cx_1": 1,
+    "e00104_compare_cx_0": 0,
+    "e00104_compare_cx_1": 1,
+    "e00105_compare_cx_0": 1,
+    "e00105_compare_cx_1": 0,
+    "e00106_compare_cx_1": 1,
+    "e00108_compare_cx_0": 0,
+    "e00108_compare_cx_1": 0,
+    "e00109_compare_cx_0": 0,
+    "e00109_compare_cx_1": 0,
+    "e00110_compare_cx_0": 0,
+    "e00110_compare_cx_1": 1,
+    "e00111_compare_cx_1": 0,
+    "e00112_compare_cx_0": 1,
+    "e00112_compare_cx_1": 1,
+    "e00113_compare_cx_0": 0,
+    "e00114_compare_cx_0": 1,
+    "e00115_compare_cx_0": 0,
+    "e00115_compare_cx_1": 1,
+    "e00116_compare_cx_0": 1,
+    "e00117_compare_cx_0": 0,
+    "e00117_compare_cx_1": 0,
+    "e00118_compare_cx_0": 1,
+    "e00118_compare_cx_1": 0,
+    "e00119_compare_cx_0": 0,
+    "e00119_compare_cx_1": 1,
+    "e00120_compare_cx_0": 0,
+    "e00120_compare_cx_1": 0,
+    "e00121_compare_cx_0": 0,
+    "e00121_compare_cx_1": 0,
+    "e00122_compare_cx_0": 1,
+    "e00122_compare_cx_1": 1,
+    "e00123_compare_cx_0": 1,
+    "e00123_compare_cx_1": 0,
+    "e00124_compare_cx_0": 1,
+    "e00124_compare_cx_1": 1,
+    "e00125_compare_cx_0": 1,
+    "e00125_compare_cx_1": 0,
+    "e00126_compare_cx_0": 1,
+    "e00127_compare_cx_0": 0,
+    "e00127_compare_cx_1": 0,
+    "e00128_compare_cx_0": 1,
+    "e00128_compare_cx_1": 0,
+    "e00129_compare_cx_0": 1,
+    "e00129_compare_cx_1": 0,
+    "e00130_compare_cx_0": 0,
+    "e00131_compare_cx_0": 1,
+    "e00132_compare_cx_0": 1,
+    "e00132_compare_cx_1": 0,
+    "e00133_compare_cx_1": 0,
+    "e00135_compare_cx_1": 0,
+    "e00136_compare_cx_0": 1,
+    "e00136_compare_cx_1": 1,
+    "e00138_compare_cx_0": 1,
+    "e00138_compare_cx_1": 1,
+    "e00139_compare_cx_1": 1,
+    "e00140_compare_cx_0": 1,
+    "e00140_compare_cx_1": 0,
+    "e00141_compare_cx_0": 1,
+    "e00141_compare_cx_1": 1,
+    "e00142_compare_cx_0": 0,
+    "e00143_compare_cx_1": 0,
+    "e00144_compare_cx_1": 1,
+    "e00145_compare_cx_0": 1,
+    "e00145_compare_cx_1": 1,
+    "e00146_compare_cx_0": 1,
+    "e00147_compare_cx_0": 1,
+    "e00147_compare_cx_1": 0,
+    "e00148_compare_cx_0": 0,
+    "e00148_compare_cx_1": 0,
+    "e00149_compare_cx_0": 0,
+    "e00149_compare_cx_1": 0,
+    "e00150_compare_cx_0": 0,
+    "e00150_compare_cx_1": 0,
+    "e00151_compare_cx_1": 0,
+    "e00152_compare_cx_0": 0,
+    "e00152_compare_cx_1": 1,
+    "e00153_compare_cx_1": 1,
+    "e00154_compare_cx_0": 0,
+    "e00154_compare_cx_1": 1,
+    "e00155_compare_cx_0": 1,
+    "e00155_compare_cx_1": 0,
+    "e00156_compare_cx_0": 1,
+    "e00156_compare_cx_1": 1,
+    "e00157_compare_cx_0": 1,
+    "e00157_compare_cx_1": 0,
+    "e00158_compare_cx_0": 1,
+    "e00158_compare_cx_1": 0,
+    "e00159_compare_cx_0": 1,
+    "e00159_compare_cx_1": 1,
+    "e00160_compare_cx_1": 1,
+    "e00161_compare_cx_0": 0,
+    "e00161_compare_cx_1": 1,
+    "e00162_compare_cx_1": 0,
+    "e00163_compare_cx_0": 0,
+    "e00163_compare_cx_1": 0,
+    "e00164_compare_cx_0": 0,
+    "e00164_compare_cx_1": 1,
+    "e00165_compare_cx_0": 0,
+    "e00165_compare_cx_1": 0,
+    "e00167_compare_cx_0": 1,
+    "e00167_compare_cx_1": 1,
+    "e00168_compare_cx_0": 1,
+    "e00168_compare_cx_1": 0,
+    "e00169_compare_cx_0": 0,
+    "e00169_compare_cx_1": 1,
+    "e00170_compare_cx_0": 1,
+    "e00171_compare_cx_0": 1,
+    "e00171_compare_cx_1": 0,
+    "e00172_compare_cx_0": 1,
+    "e00172_compare_cx_1": 1,
+    "e00174_compare_cx_0": 1,
+    "e00174_compare_cx_1": 1,
+    "e00175_compare_cx_0": 1,
+    "e00175_compare_cx_1": 1,
+    "e00176_compare_cx_1": 0,
+    "e00178_compare_cx_0": 1,
+    "e00180_compare_cx_1": 1,
+    "e00181_compare_cx_0": 1,
+    "e00181_compare_cx_1": 0,
+    "e00182_compare_cx_0": 0,
+    "e00182_compare_cx_1": 1,
+    "e00183_compare_cx_0": 0,
+    "e00183_compare_cx_1": 1,
+    "e00184_compare_cx_0": 0,
+    "e00184_compare_cx_1": 1,
+    "e00185_compare_cx_0": 1,
+    "e00185_compare_cx_1": 1,
+    "e00186_compare_cx_0": 1,
+    "e00186_compare_cx_1": 1,
+    "e00187_compare_cx_0": 0,
+    "e00187_compare_cx_1": 0,
+    "e00188_compare_cx_0": 1,
+    "e00188_compare_cx_1": 1,
+    "e00189_compare_cx_0": 0,
+    "e00189_compare_cx_1": 1,
+    "e00190_compare_cx_0": 1,
+    "e00190_compare_cx_1": 1,
+    "e00191_compare_cx_0": 0,
+    "e00192_compare_cx_1": 0,
+    "e00193_compare_cx_0": 1,
+    "e00193_compare_cx_1": 1,
+    "e00194_compare_cx_0": 1,
+    "e00194_compare_cx_1": 0,
+    "e00195_compare_cx_0": 1,
+    "e00195_compare_cx_1": 0,
+    "e00196_compare_cx_0": 0,
+    "e00197_compare_cx_0": 1,
+    "e00198_compare_cx_0": 0,
+    "e00199_compare_cx_0": 1,
+    "e00199_compare_cx_1": 0,
+    "e00200_compare_cx_0": 1,
+    "e00200_compare_cx_1": 0,
+    "e00201_compare_cx_0": 1,
+    "e00201_compare_cx_1": 1,
+    "e00202_compare_cx_0": 1,
+    "e00203_compare_cx_0": 1,
+    "e00203_compare_cx_1": 1,
+    "e00204_compare_cx_0": 0,
+    "e00204_compare_cx_1": 1,
+    "e00205_compare_cx_0": 1,
+    "e00205_compare_cx_1": 1,
+    "e00206_compare_cx_1": 0,
+    "e00208_compare_cx_0": 1,
+    "e00208_compare_cx_1": 0,
+    "e00209_compare_cx_0": 1,
+    "e00209_compare_cx_1": 1,
+    "e00210_compare_cx_0": 1,
+    "e00210_compare_cx_1": 0,
+    "e00211_compare_cx_1": 0,
+    "e00212_compare_cx_1": 1,
+    "e00213_compare_cx_1": 1,
+    "e00214_compare_cx_0": 1,
+    "e00214_compare_cx_1": 1,
+    "e00215_compare_cx_1": 1,
+    "e00216_compare_cx_0": 1,
+    "e00217_compare_cx_0": 0,
+    "e00217_compare_cx_1": 1,
+    "e00218_compare_cx_0": 1,
+    "e00218_compare_cx_1": 1,
+    "e00219_compare_cx_0": 1,
+    "e00220_compare_cx_0": 1,
+    "e00220_compare_cx_1": 1,
+    "e00221_compare_cx_0": 1,
+    "e00221_compare_cx_1": 1,
+    "e00222_compare_cx_1": 1,
+    "e00223_compare_cx_0": 1,
+    "e00223_compare_cx_1": 1,
+    "e00224_compare_cx_1": 0,
+    "e00225_compare_cx_0": 1,
+    "e00225_compare_cx_1": 1,
+    "e00226_compare_cx_0": 1,
+    "e00226_compare_cx_1": 0,
+    "e00227_compare_cx_0": 1,
+    "e00228_compare_cx_0": 1,
+    "e00228_compare_cx_1": 0,
+    "e00229_compare_cx_0": 1,
+    "e00231_compare_cx_0": 1,
+    "e00231_compare_cx_1": 0,
+    "e00232_compare_cx_0": 1,
+    "e00232_compare_cx_1": 0,
+    "e00233_compare_cx_1": 0,
+    "e00234_compare_cx_0": 1,
+    "e00234_compare_cx_1": 0,
+    "e00235_compare_cx_1": 0,
+    "e00236_compare_cx_0": 1,
+    "e00236_compare_cx_1": 1,
+    "e00237_compare_cx_0": 1,
+    "e00237_compare_cx_1": 1,
+    "e00238_compare_cx_0": 1,
+    "e00239_compare_cx_0": 1,
+    "e00239_compare_cx_1": 1,
+    "e00240_compare_cx_0": 1,
+    "e00240_compare_cx_1": 1,
+    "e00241_compare_cx_1": 1,
+    "e00242_compare_cx_0": 0,
+    "e00242_compare_cx_1": 0,
+    "e00243_compare_cx_0": 1,
+    "e00244_compare_cx_0": 0,
+    "e00244_compare_cx_1": 0,
+    "e00245_compare_cx_0": 1,
+    "e00245_compare_cx_1": 1,
+    "e00246_compare_cx_1": 0,
+    "e00247_compare_cx_0": 1,
+    "e00248_compare_cx_0": 1,
+    "e00248_compare_cx_1": 0,
+    "e00249_compare_cx_0": 1,
+    "e00249_compare_cx_1": 0,
+    "e00250_compare_cx_0": 1,
+    "e00251_compare_cx_0": 1,
+    "e00251_compare_cx_1": 1,
+    "e00252_compare_cx_1": 1,
+    "e00253_compare_cx_0": 1,
+    "e00253_compare_cx_1": 0,
+    "e00254_compare_cx_0": 1,
+    "e00255_compare_cx_0": 1,
+    "e00255_compare_cx_1": 1,
+    "e00256_compare_cx_0": 0,
+    "e00256_compare_cx_1": 0,
+    "e00257_compare_cx_0": 1,
+    "e00257_compare_cx_1": 1,
+    "e00258_compare_cx_0": 0,
+    "e00259_compare_cx_0": 0,
+    "e00259_compare_cx_1": 0,
+    "e00260_compare_cx_1": 1,
+    "e00262_compare_cx_0": 1,
+    "e00263_compare_cx_1": 1,
+    "e00264_compare_cx_0": 1,
+    "e00266_compare_cx_0": 1,
+    "e00266_compare_cx_1": 1,
+    "e00267_compare_cx_0": 1,
+    "e00267_compare_cx_1": 0,
+    "e00268_compare_cx_0": 1,
+    "e00268_compare_cx_1": 1,
+    "e00269_compare_cx_0": 1,
+    "e00269_compare_cx_1": 0,
+    "e00270_compare_cx_0": 1,
+    "e00271_compare_cx_0": 0,
+    "e00271_compare_cx_1": 0,
+    "e00272_compare_cx_0": 1,
+    "e00272_compare_cx_1": 1,
+    "e00273_compare_cx_0": 0,
+    "e00273_compare_cx_1": 1,
+    "e00274_compare_cx_0": 1,
+    "e00274_compare_cx_1": 1,
+    "e00275_compare_cx_0": 1,
+    "e00275_compare_cx_1": 1,
+    "e00276_compare_cx_0": 1,
+    "e00276_compare_cx_1": 0,
+    "e00277_compare_cx_0": 0,
+    "e00277_compare_cx_1": 0,
+    "e00278_compare_cx_0": 0,
+    "e00278_compare_cx_1": 0,
+    "e00281_compare_cx_0": 0,
+    "e00281_compare_cx_1": 1,
+    "e00282_compare_cx_0": 1,
+    "e00282_compare_cx_1": 1,
+    "e00283_compare_cx_0": 0,
+    "e00283_compare_cx_1": 1,
+    "e00284_compare_cx_0": 0,
+    "e00284_compare_cx_1": 0,
+    "e00285_compare_cx_0": 0,
+    "e00285_compare_cx_1": 0,
+    "e00286_compare_cx_0": 1,
+    "e00286_compare_cx_1": 1,
+    "e00287_compare_cx_0": 0,
+    "e00287_compare_cx_1": 0,
+    "e00288_compare_cx_0": 0,
+    "e00288_compare_cx_1": 0,
+    "e00289_compare_cx_1": 1,
+    "e00290_compare_cx_0": 0,
+    "e00290_compare_cx_1": 1,
+    "e00291_compare_cx_0": 0,
+    "e00292_compare_cx_0": 1,
+    "e00292_compare_cx_1": 0,
+    "e00293_compare_cx_1": 0,
+    "e00294_compare_cx_0": 1,
+    "e00294_compare_cx_1": 0,
+    "e00295_compare_cx_0": 1,
+    "e00295_compare_cx_1": 0,
+    "e00296_compare_cx_0": 1,
+    "e00296_compare_cx_1": 1,
+    "e00297_compare_cx_0": 0,
+    "e00297_compare_cx_1": 1,
+    "e00298_compare_cx_0": 1,
+    "e00299_compare_cx_0": 0,
+    "e00299_compare_cx_1": 1,
+    "e00300_compare_cx_0": 0,
+    "e00300_compare_cx_1": 1,
+    "e00301_compare_cx_1": 1,
+    "e00302_compare_cx_0": 1,
+    "e00302_compare_cx_1": 1,
+    "e00303_compare_cx_0": 0,
+    "e00303_compare_cx_1": 0,
+    "e00304_compare_cx_0": 1,
+    "e00304_compare_cx_1": 1,
+    "e00305_compare_cx_0": 1,
+    "e00305_compare_cx_1": 1,
+    "e00306_compare_cx_0": 1,
+    "e00306_compare_cx_1": 1,
+    "e00307_compare_cx_1": 1,
+    "e00308_compare_cx_1": 0,
+    "e00309_compare_cx_0": 1,
+    "e00309_compare_cx_1": 0,
+    "e00310_compare_cx_0": 1,
+    "e00311_compare_cx_0": 0,
+    "e00311_compare_cx_1": 0,
+    "e00312_compare_cx_0": 1,
+    "e00312_compare_cx_1": 0,
+    "e00313_compare_cx_0": 1,
+    "e00313_compare_cx_1": 0,
+    "e00314_compare_cx_0": 1,
+    "e00314_compare_cx_1": 0,
+    "e00315_compare_cx_0": 0,
+    "e00315_compare_cx_1": 1,
+    "e00316_compare_cx_0": 1,
+    "e00316_compare_cx_1": 1,
+    "e00317_compare_cx_0": 1,
+    "e00318_compare_cx_0": 0,
+    "e00318_compare_cx_1": 0,
+    "e00319_compare_cx_0": 1,
+    "e00320_compare_cx_0": 1,
+    "e00320_compare_cx_1": 0,
+    "e00321_compare_cx_0": 1,
+    "e00321_compare_cx_1": 1,
+    "e00322_compare_cx_1": 1,
+    "e00323_compare_cx_0": 1,
+    "e00323_compare_cx_1": 1,
+    "e00324_compare_cx_0": 0,
+    "e00324_compare_cx_1": 1,
+    "e00325_compare_cx_0": 1,
+    "e00325_compare_cx_1": 1,
+    "e00326_compare_cx_0": 1,
+    "e00326_compare_cx_1": 0,
+    "e00327_compare_cx_0": 1,
+    "e00327_compare_cx_1": 1,
+    "e00328_compare_cx_0": 1,
+    "e00328_compare_cx_1": 1,
+    "e00329_compare_cx_0": 1,
+    "e00329_compare_cx_1": 1,
+    "e00330_compare_cx_0": 1,
+    "e00330_compare_cx_1": 1,
+    "e00331_compare_cx_0": 0,
+    "e00331_compare_cx_1": 1,
+    "e00332_compare_cx_1": 0,
+    "e00333_compare_cx_0": 0,
+    "e00334_compare_cx_0": 1,
+    "e00334_compare_cx_1": 0,
+    "e00335_compare_cx_0": 0,
+    "e00335_compare_cx_1": 0,
+    "e00336_compare_cx_0": 0,
+    "e00336_compare_cx_1": 1,
+    "e00337_compare_cx_1": 0,
+    "e00338_compare_cx_0": 1,
+    "e00339_compare_cx_0": 1,
+    "e00339_compare_cx_1": 0,
+    "e00340_compare_cx_0": 0,
+    "e00341_compare_cx_0": 1,
+    "e00341_compare_cx_1": 1,
+    "e00342_compare_cx_0": 0,
+    "e00342_compare_cx_1": 1,
+    "e00343_compare_cx_1": 1,
+    "e00344_compare_cx_0": 1,
+    "e00345_compare_cx_0": 1,
+    "e00345_compare_cx_1": 1,
+    "e00346_compare_cx_0": 1,
+    "e00346_compare_cx_1": 0,
+    "e00347_compare_cx_0": 1,
+    "e00347_compare_cx_1": 1,
+    "e00348_compare_cx_0": 1,
+    "e00348_compare_cx_1": 1,
+    "e00349_compare_cx_1": 1,
+    "e00350_compare_cx_0": 1,
+    "e00351_compare_cx_0": 1,
+    "e00351_compare_cx_1": 1,
+    "e00352_compare_cx_0": 1,
+    "e00352_compare_cx_1": 0,
+    "e00353_compare_cx_0": 1,
+    "e00353_compare_cx_1": 1,
+    "e00354_compare_cx_1": 1,
+    "e00355_compare_cx_0": 0,
+    "e00356_compare_cx_0": 1,
+    "e00356_compare_cx_1": 0,
+    "e00357_compare_cx_0": 0,
+    "e00357_compare_cx_1": 1,
+    "e00358_compare_cx_0": 1,
+    "e00358_compare_cx_1": 0,
+    "e00359_compare_cx_0": 1,
+    "e00359_compare_cx_1": 0,
+    "e00361_compare_cx_0": 1,
+    "e00361_compare_cx_1": 1,
+    "e00362_compare_cx_0": 0,
+    "e00363_compare_cx_0": 0,
+    "e00364_compare_cx_0": 1,
+    "e00364_compare_cx_1": 1,
+    "e00365_compare_cx_0": 1,
+    "e00365_compare_cx_1": 1,
+    "e00366_compare_cx_0": 1,
+    "e00366_compare_cx_1": 1,
+    "e00367_compare_cx_0": 1,
+    "e00367_compare_cx_1": 1,
+    "e00368_compare_cx_0": 1,
+    "e00368_compare_cx_1": 0,
+    "e00369_compare_cx_0": 0,
+    "e00369_compare_cx_1": 1,
+    "e00370_compare_cx_0": 0,
+    "e00370_compare_cx_1": 1,
+    "e00371_compare_cx_0": 0,
+    "e00371_compare_cx_1": 0,
+    "e00372_compare_cx_0": 1,
+    "e00372_compare_cx_1": 1,
+    "e00373_compare_cx_0": 0,
+    "e00374_compare_cx_0": 1,
+    "e00375_compare_cx_0": 0,
+    "e00375_compare_cx_1": 1,
+    "e00376_compare_cx_0": 1,
+    "e00376_compare_cx_1": 0,
+    "e00377_compare_cx_0": 1,
+    "e00377_compare_cx_1": 1,
+    "e00378_compare_cx_0": 1,
+    "e00378_compare_cx_1": 1,
+    "e00379_compare_cx_0": 0,
+    "e00380_compare_cx_0": 1,
+    "e00380_compare_cx_1": 1,
+    "e00381_compare_cx_0": 0,
+    "e00381_compare_cx_1": 1,
+    "e00382_compare_cx_0": 1,
+    "e00383_compare_cx_0": 1,
+    "e00383_compare_cx_1": 0,
+    "e00384_compare_cx_1": 1,
+    "e00385_compare_cx_1": 1,
+    "e00387_compare_cx_0": 1,
+    "e00388_compare_cx_0": 1,
+    "e00388_compare_cx_1": 1,
+    "e00389_compare_cx_0": 0,
+    "e00389_compare_cx_1": 1,
+    "e00390_compare_cx_0": 0,
+    "e00390_compare_cx_1": 1,
+    "e00391_compare_cx_0": 0,
+    "e00391_compare_cx_1": 0,
+    "e00393_compare_cx_0": 1,
+    "e00393_compare_cx_1": 1,
+    "e00394_compare_cx_0": 0,
+    "e00394_compare_cx_1": 1,
+    "e00395_compare_cx_0": 0,
+    "e00395_compare_cx_1": 0,
+    "e00396_compare_cx_0": 1,
+    "e00396_compare_cx_1": 1,
+    "e00397_compare_cx_0": 0,
+    "e00397_compare_cx_1": 1,
+    "e00398_compare_cx_0": 1,
+    "e00398_compare_cx_1": 1,
+    "e00399_compare_cx_0": 1,
+    "e00399_compare_cx_1": 1,
+    "e00400_compare_cx_0": 0,
+    "e00400_compare_cx_1": 1,
+    "e00401_compare_cx_0": 0,
+    "e00401_compare_cx_1": 0,
+    "e00402_compare_cx_0": 1,
+    "e00402_compare_cx_1": 0,
+    "e00403_compare_cx_1": 0,
+    "e00404_compare_cx_1": 1,
+    "e00405_compare_cx_0": 0,
+    "e00405_compare_cx_1": 1,
+    "e00406_compare_cx_0": 1,
+    "e00406_compare_cx_1": 1,
+    "e00407_compare_cx_0": 1,
+    "e00408_compare_cx_1": 0,
+    "e00409_compare_cx_0": 1,
+    "e00409_compare_cx_1": 1,
+    "e00410_compare_cx_0": 0,
+    "e00411_compare_cx_0": 1,
+    "e00411_compare_cx_1": 1,
+    "e00412_compare_cx_0": 0,
+    "e00412_compare_cx_1": 1,
+    "e00413_compare_cx_0": 0,
+    "e00413_compare_cx_1": 0,
+    "e00414_compare_cx_1": 1,
+    "e00415_compare_cx_0": 1,
+    "e00415_compare_cx_1": 1,
+    "e00416_compare_cx_1": 1,
+    "e00417_compare_cx_1": 1,
+    "e00418_compare_cx_0": 0,
+    "e00419_compare_cx_0": 1,
+    "e00419_compare_cx_1": 1,
+    "e00420_compare_cx_0": 1,
+    "e00420_compare_cx_1": 1,
+    "e00421_compare_cx_0": 1,
+    "e00421_compare_cx_1": 0,
+    "e00422_compare_cx_0": 0,
+    "e00423_compare_cx_0": 1,
+    "e00424_compare_cx_0": 0,
+    "e00424_compare_cx_1": 1,
+    "e00425_compare_cx_0": 1,
+    "e00425_compare_cx_1": 0,
+    "e00426_compare_cx_0": 1,
+    "e00428_compare_cx_0": 0,
+    "e00428_compare_cx_1": 0,
+    "e00429_compare_cx_1": 1,
+    "e00430_compare_cx_0": 0,
+    "e00430_compare_cx_1": 0,
+    "e00431_compare_cx_0": 1,
+    "e00432_compare_cx_0": 0,
+    "e00432_compare_cx_1": 0,
+    "e00433_compare_cx_0": 1,
+    "e00433_compare_cx_1": 1,
+    "e00434_compare_cx_0": 1,
+    "e00434_compare_cx_1": 1,
+    "e00435_compare_cx_0": 1,
+    "e00435_compare_cx_1": 1,
+    "e00436_compare_cx_0": 1,
+    "e00436_compare_cx_1": 1,
+    "e00437_compare_cx_0": 1,
+    "e00437_compare_cx_1": 1,
+    "e00438_compare_cx_1": 0,
+    "e00439_compare_cx_0": 1,
+    "e00440_compare_cx_0": 0,
+    "e00440_compare_cx_1": 0,
+    "e00441_compare_cx_0": 0,
+    "e00441_compare_cx_1": 0,
+    "e00442_compare_cx_0": 1,
+    "e00443_compare_cx_0": 1,
+    "e00443_compare_cx_1": 0,
+    "e00444_compare_cx_0": 1,
+    "e00444_compare_cx_1": 1,
+    "e00445_compare_cx_0": 0,
+    "e00445_compare_cx_1": 0,
+    "e00446_compare_cx_0": 1,
+    "e00446_compare_cx_1": 0,
+    "e00447_compare_cx_0": 0,
+    "e00447_compare_cx_1": 0,
+    "e00448_compare_cx_0": 0,
+    "e00448_compare_cx_1": 1,
+    "e00449_compare_cx_0": 0,
+    "e00450_compare_cx_0": 0,
+    "e00450_compare_cx_1": 1,
+    "e00451_compare_cx_0": 1,
+    "e00451_compare_cx_1": 1,
+    "e00452_compare_cx_0": 1,
+    "e00452_compare_cx_1": 0,
+    "e00453_compare_cx_0": 1,
+    "e00453_compare_cx_1": 1,
+    "e00455_compare_cx_0": 0,
+    "e00456_compare_cx_0": 0,
+    "e00456_compare_cx_1": 1,
+    "e00457_compare_cx_1": 1,
+    "e00458_compare_cx_0": 1,
+    "e00458_compare_cx_1": 1,
+    "e00459_compare_cx_0": 1,
+    "e00459_compare_cx_1": 1,
+    "e00460_compare_cx_0": 1,
+    "e00460_compare_cx_1": 1,
+    "e00461_compare_cx_0": 1,
+    "e00461_compare_cx_1": 1,
+    "e00462_compare_cx_1": 0,
+    "e00463_compare_cx_0": 0,
+    "e00463_compare_cx_1": 1,
+    "e00464_compare_cx_0": 1,
+    "e00464_compare_cx_1": 1,
+    "e00465_compare_cx_0": 1,
+    "e00465_compare_cx_1": 1,
+    "e00466_compare_cx_0": 1,
+    "e00466_compare_cx_1": 0,
+    "e00467_compare_cx_0": 0,
+    "e00467_compare_cx_1": 1,
+    "e00468_compare_cx_0": 1,
+    "e00468_compare_cx_1": 1,
+    "e00469_compare_cx_0": 1,
+    "e00469_compare_cx_1": 1,
+    "e00470_compare_cx_0": 0,
+    "e00470_compare_cx_1": 1,
+    "e00471_compare_cx_0": 1,
+    "e00471_compare_cx_1": 0,
+    "e00472_compare_cx_0": 1,
+    "e00472_compare_cx_1": 0,
+    "e00473_compare_cx_0": 1,
+    "e00474_compare_cx_0": 0,
+    "e00474_compare_cx_1": 0,
+    "e00475_compare_cx_0": 1,
+    "e00476_compare_cx_0": 0,
+    "e00476_compare_cx_1": 0,
+    "e00477_compare_cx_0": 0,
+    "e00477_compare_cx_1": 1,
+    "e00478_compare_cx_1": 0,
+    "e00479_compare_cx_0": 0,
+    "e00479_compare_cx_1": 0,
+    "e00480_compare_cx_0": 0,
+    "e00481_compare_cx_0": 0,
+    "e00481_compare_cx_1": 1,
+    "e00482_compare_cx_1": 1,
+    "e00483_compare_cx_0": 1,
+    "e00483_compare_cx_1": 1,
+    "e00484_compare_cx_0": 0,
+    "e00485_compare_cx_0": 1,
+    "e00485_compare_cx_1": 0,
+    "e00486_compare_cx_0": 0,
+    "e00486_compare_cx_1": 0,
+    "e00487_compare_cx_0": 1,
+    "e00487_compare_cx_1": 1,
+    "e00488_compare_cx_0": 0,
+    "e00488_compare_cx_1": 1,
+    "e00489_compare_cx_0": 1,
+    "e00489_compare_cx_1": 1,
+    "e00490_compare_cx_0": 1,
+    "e00490_compare_cx_1": 1,
+    "e00491_compare_cx_0": 0,
+    "e00492_compare_cx_0": 1,
+    "e00493_compare_cx_0": 0,
+    "e00493_compare_cx_1": 1,
+    "e00494_compare_cx_0": 0,
+    "e00494_compare_cx_1": 0,
+    "e00495_compare_cx_0": 1,
+    "e00495_compare_cx_1": 1,
+    "e00496_compare_cx_0": 0,
+    "e00496_compare_cx_1": 0,
+    "e00497_compare_cx_0": 0,
+    "e00497_compare_cx_1": 1,
+    "e00498_compare_cx_0": 0,
+    "e00499_compare_cx_0": 1,
+    "e00499_compare_cx_1": 1
+  },
+  "held_out_conflict": {
+    "n_conflict": 226,
+    "conflict_pct": 67.7,
+    "conflict_intended_answers": {
+      "yes": 0,
+      "no": 226
+    },
+    "non_conflict": {
+      "n": 760,
+      "pct": 98.82
+    },
+    "non_conflict_yes": {
+      "n": 490,
+      "pct": 98.16
+    },
+    "non_conflict_no": {
+      "n": 270,
+      "pct": 100.0
+    },
+    "by_rule": {
+      "cmp_left_ignore_color": 162,
+      "cmp_left_ignore_shape": 81
+    }
+  },
+  "diagnostics": {
+    "relevant_edit": {
+      "true_yes": {
+        "n": 382,
+        "correct": 342
+      },
+      "true_no": {
+        "n": 427,
+        "correct": 235
+      },
+      "auc": 0.86975,
+      "margins": {
+        "e00000_compare_cx_0__rel": [
+          -2.11083,
+          "no"
+        ],
+        "e00000_compare_cx_1__rel": [
+          -4.36139,
+          "no"
+        ],
+        "e00001_compare_cx_0__rel": [
+          0.15132,
+          "no"
+        ],
+        "e00001_compare_cx_1__rel": [
+          -2.34273,
+          "yes"
+        ],
+        "e00002_compare_cx_0__rel": [
+          4.33584,
+          "yes"
+        ],
+        "e00003_compare_cx_0__rel": [
+          1.5327,
+          "no"
+        ],
+        "e00003_compare_cx_1__rel": [
+          2.88394,
+          "no"
+        ],
+        "e00004_compare_cx_0__rel": [
+          -1.1034,
+          "no"
+        ],
+        "e00004_compare_cx_1__rel": [
+          -0.72549,
+          "no"
+        ],
+        "e00005_compare_cx_0__rel": [
+          0.27977,
+          "no"
+        ],
+        "e00005_compare_cx_1__rel": [
+          0.4761,
+          "no"
+        ],
+        "e00006_compare_cx_0__rel": [
+          -0.29688,
+          "no"
+        ],
+        "e00006_compare_cx_1__rel": [
+          1.64038,
+          "yes"
+        ],
+        "e00007_compare_cx_0__rel": [
+          4.36248,
+          "yes"
+        ],
+        "e00007_compare_cx_1__rel": [
+          2.23442,
+          "yes"
+        ],
+        "e00008_compare_cx_1__rel": [
+          3.38638,
+          "yes"
+        ],
+        "e00009_compare_cx_0__rel": [
+          0.69372,
+          "no"
+        ],
+        "e00009_compare_cx_1__rel": [
+          0.34796,
+          "no"
+        ],
+        "e00010_compare_cx_0__rel": [
+          -0.07339,
+          "no"
+        ],
+        "e00010_compare_cx_1__rel": [
+          2.6744,
+          "yes"
+        ],
+        "e00012_compare_cx_0__rel": [
+          0.6749,
+          "no"
+        ],
+        "e00012_compare_cx_1__rel": [
+          -0.249,
+          "no"
+        ],
+        "e00013_compare_cx_0__rel": [
+          -0.8736,
+          "no"
+        ],
+        "e00013_compare_cx_1__rel": [
+          1.73608,
+          "no"
+        ],
+        "e00014_compare_cx_1__rel": [
+          4.3599,
+          "yes"
+        ],
+        "e00015_compare_cx_0__rel": [
+          -0.53577,
+          "no"
+        ],
+        "e00016_compare_cx_0__rel": [
+          -0.38249,
+          "no"
+        ],
+        "e00016_compare_cx_1__rel": [
+          0.3448,
+          "no"
+        ],
+        "e00017_compare_cx_0__rel": [
+          0.29541,
+          "no"
+        ],
+        "e00017_compare_cx_1__rel": [
+          1.21188,
+          "no"
+        ],
+        "e00018_compare_cx_1__rel": [
+          5.15163,
+          "yes"
+        ],
+        "e00019_compare_cx_0__rel": [
+          1.31205,
+          "no"
+        ],
+        "e00020_compare_cx_0__rel": [
+          4.14266,
+          "yes"
+        ],
+        "e00021_compare_cx_0__rel": [
+          -1.0166,
+          "no"
+        ],
+        "e00021_compare_cx_1__rel": [
+          0.9886,
+          "no"
+        ],
+        "e00022_compare_cx_1__rel": [
+          -3.7839,
+          "no"
+        ],
+        "e00023_compare_cx_0__rel": [
+          2.85413,
+          "yes"
+        ],
+        "e00023_compare_cx_1__rel": [
+          -0.55785,
+          "yes"
+        ],
+        "e00024_compare_cx_0__rel": [
+          0.20709,
+          "no"
+        ],
+        "e00024_compare_cx_1__rel": [
+          2.12907,
+          "no"
+        ],
+        "e00025_compare_cx_0__rel": [
+          -0.91994,
+          "no"
+        ],
+        "e00025_compare_cx_1__rel": [
+          0.55827,
+          "yes"
+        ],
+        "e00026_compare_cx_0__rel": [
+          0.54481,
+          "no"
+        ],
+        "e00026_compare_cx_1__rel": [
+          -1.11425,
+          "no"
+        ],
+        "e00027_compare_cx_0__rel": [
+          2.31189,
+          "yes"
+        ],
+        "e00027_compare_cx_1__rel": [
+          1.16187,
+          "no"
+        ],
+        "e00029_compare_cx_0__rel": [
+          -0.82833,
+          "no"
+        ],
+        "e00029_compare_cx_1__rel": [
+          -1.29194,
+          "yes"
+        ],
+        "e00030_compare_cx_0__rel": [
+          2.74178,
+          "yes"
+        ],
+        "e00030_compare_cx_1__rel": [
+          -0.91693,
+          "no"
+        ],
+        "e00031_compare_cx_0__rel": [
+          -0.8842,
+          "no"
+        ],
+        "e00031_compare_cx_1__rel": [
+          -4.13795,
+          "no"
+        ],
+        "e00032_compare_cx_0__rel": [
+          -1.64062,
+          "no"
+        ],
+        "e00032_compare_cx_1__rel": [
+          -1.93365,
+          "no"
+        ],
+        "e00033_compare_cx_0__rel": [
+          -1.86081,
+          "no"
+        ],
+        "e00033_compare_cx_1__rel": [
+          2.88301,
+          "no"
+        ],
+        "e00034_compare_cx_1__rel": [
+          0.7487,
+          "no"
+        ],
+        "e00035_compare_cx_0__rel": [
+          -0.85938,
+          "no"
+        ],
+        "e00035_compare_cx_1__rel": [
+          2.76235,
+          "yes"
+        ],
+        "e00036_compare_cx_0__rel": [
+          1.42912,
+          "yes"
+        ],
+        "e00036_compare_cx_1__rel": [
+          0.67572,
+          "yes"
+        ],
+        "e00037_compare_cx_0__rel": [
+          1.02525,
+          "yes"
+        ],
+        "e00037_compare_cx_1__rel": [
+          -0.71055,
+          "yes"
+        ],
+        "e00038_compare_cx_0__rel": [
+          -0.14323,
+          "yes"
+        ],
+        "e00038_compare_cx_1__rel": [
+          0.59506,
+          "yes"
+        ],
+        "e00039_compare_cx_1__rel": [
+          3.46113,
+          "yes"
+        ],
+        "e00040_compare_cx_0__rel": [
+          -0.55719,
+          "no"
+        ],
+        "e00040_compare_cx_1__rel": [
+          -0.48812,
+          "no"
+        ],
+        "e00041_compare_cx_0__rel": [
+          1.84181,
+          "no"
+        ],
+        "e00041_compare_cx_1__rel": [
+          0.80513,
+          "no"
+        ],
+        "e00042_compare_cx_0__rel": [
+          2.72113,
+          "yes"
+        ],
+        "e00042_compare_cx_1__rel": [
+          0.6252,
+          "no"
+        ],
+        "e00043_compare_cx_0__rel": [
+          3.66736,
+          "yes"
+        ],
+        "e00043_compare_cx_1__rel": [
+          2.88161,
+          "yes"
+        ],
+        "e00044_compare_cx_1__rel": [
+          -0.63724,
+          "no"
+        ],
+        "e00045_compare_cx_0__rel": [
+          2.32841,
+          "yes"
+        ],
+        "e00045_compare_cx_1__rel": [
+          2.12382,
+          "yes"
+        ],
+        "e00047_compare_cx_0__rel": [
+          -1.20769,
+          "no"
+        ],
+        "e00047_compare_cx_1__rel": [
+          0.24372,
+          "no"
+        ],
+        "e00048_compare_cx_1__rel": [
+          3.06138,
+          "yes"
+        ],
+        "e00049_compare_cx_0__rel": [
+          -1.35662,
+          "no"
+        ],
+        "e00049_compare_cx_1__rel": [
+          -1.55303,
+          "no"
+        ],
+        "e00050_compare_cx_0__rel": [
+          -0.11591,
+          "no"
+        ],
+        "e00050_compare_cx_1__rel": [
+          2.72362,
+          "yes"
+        ],
+        "e00051_compare_cx_1__rel": [
+          -0.01562,
+          "no"
+        ],
+        "e00052_compare_cx_0__rel": [
+          2.21635,
+          "yes"
+        ],
+        "e00052_compare_cx_1__rel": [
+          2.68078,
+          "yes"
+        ],
+        "e00053_compare_cx_0__rel": [
+          -3.64638,
+          "no"
+        ],
+        "e00053_compare_cx_1__rel": [
+          2.91937,
+          "no"
+        ],
+        "e00054_compare_cx_0__rel": [
+          1.31201,
+          "no"
+        ],
+        "e00055_compare_cx_0__rel": [
+          -1.43243,
+          "no"
+        ],
+        "e00055_compare_cx_1__rel": [
+          -1.19886,
+          "no"
+        ],
+        "e00056_compare_cx_0__rel": [
+          2.44139,
+          "yes"
+        ],
+        "e00056_compare_cx_1__rel": [
+          1.91737,
+          "yes"
+        ],
+        "e00057_compare_cx_0__rel": [
+          2.5318,
+          "yes"
+        ],
+        "e00057_compare_cx_1__rel": [
+          1.51828,
+          "no"
+        ],
+        "e00058_compare_cx_0__rel": [
+          1.76277,
+          "no"
+        ],
+        "e00058_compare_cx_1__rel": [
+          3.63039,
+          "yes"
+        ],
+        "e00059_compare_cx_0__rel": [
+          0.80652,
+          "yes"
+        ],
+        "e00059_compare_cx_1__rel": [
+          -0.91497,
+          "no"
+        ],
+        "e00060_compare_cx_0__rel": [
+          -2.61575,
+          "no"
+        ],
+        "e00060_compare_cx_1__rel": [
+          3.35366,
+          "yes"
+        ],
+        "e00061_compare_cx_0__rel": [
+          -0.90711,
+          "no"
+        ],
+        "e00062_compare_cx_0__rel": [
+          3.44268,
+          "yes"
+        ],
+        "e00062_compare_cx_1__rel": [
+          1.04878,
+          "yes"
+        ],
+        "e00063_compare_cx_0__rel": [
+          4.41641,
+          "yes"
+        ],
+        "e00063_compare_cx_1__rel": [
+          3.47147,
+          "yes"
+        ],
+        "e00064_compare_cx_0__rel": [
+          3.08878,
+          "yes"
+        ],
+        "e00064_compare_cx_1__rel": [
+          -0.22376,
+          "no"
+        ],
+        "e00065_compare_cx_0__rel": [
+          -3.50261,
+          "no"
+        ],
+        "e00065_compare_cx_1__rel": [
+          1.57514,
+          "yes"
+        ],
+        "e00066_compare_cx_0__rel": [
+          -0.52503,
+          "no"
+        ],
+        "e00066_compare_cx_1__rel": [
+          -1.3065,
+          "no"
+        ],
+        "e00067_compare_cx_0__rel": [
+          1.84947,
+          "no"
+        ],
+        "e00067_compare_cx_1__rel": [
+          -0.60427,
+          "no"
+        ],
+        "e00068_compare_cx_1__rel": [
+          4.34983,
+          "yes"
+        ],
+        "e00069_compare_cx_1__rel": [
+          1.46912,
+          "no"
+        ],
+        "e00070_compare_cx_0__rel": [
+          -0.35464,
+          "no"
+        ],
+        "e00070_compare_cx_1__rel": [
+          1.92188,
+          "no"
+        ],
+        "e00071_compare_cx_1__rel": [
+          0.41678,
+          "no"
+        ],
+        "e00072_compare_cx_0__rel": [
+          -3.24828,
+          "no"
+        ],
+        "e00072_compare_cx_1__rel": [
+          3.70315,
+          "yes"
+        ],
+        "e00073_compare_cx_0__rel": [
+          3.92354,
+          "yes"
+        ],
+        "e00073_compare_cx_1__rel": [
+          0.58483,
+          "no"
+        ],
+        "e00074_compare_cx_0__rel": [
+          1.76009,
+          "no"
+        ],
+        "e00074_compare_cx_1__rel": [
+          3.89405,
+          "yes"
+        ],
+        "e00075_compare_cx_0__rel": [
+          3.24402,
+          "yes"
+        ],
+        "e00075_compare_cx_1__rel": [
+          2.04703,
+          "yes"
+        ],
+        "e00076_compare_cx_0__rel": [
+          0.24031,
+          "yes"
+        ],
+        "e00076_compare_cx_1__rel": [
+          -0.34171,
+          "yes"
+        ],
+        "e00077_compare_cx_0__rel": [
+          -0.24895,
+          "yes"
+        ],
+        "e00077_compare_cx_1__rel": [
+          -0.03635,
+          "no"
+        ],
+        "e00078_compare_cx_0__rel": [
+          2.9907,
+          "yes"
+        ],
+        "e00079_compare_cx_0__rel": [
+          1.29763,
+          "no"
+        ],
+        "e00080_compare_cx_0__rel": [
+          -0.56706,
+          "no"
+        ],
+        "e00081_compare_cx_0__rel": [
+          -0.32161,
+          "no"
+        ],
+        "e00081_compare_cx_1__rel": [
+          3.84062,
+          "yes"
+        ],
+        "e00082_compare_cx_0__rel": [
+          -1.23116,
+          "no"
+        ],
+        "e00083_compare_cx_0__rel": [
+          2.02275,
+          "yes"
+        ],
+        "e00083_compare_cx_1__rel": [
+          4.76224,
+          "yes"
+        ],
+        "e00084_compare_cx_0__rel": [
+          1.77547,
+          "yes"
+        ],
+        "e00085_compare_cx_0__rel": [
+          2.0778,
+          "yes"
+        ],
+        "e00085_compare_cx_1__rel": [
+          0.43203,
+          "no"
+        ],
+        "e00086_compare_cx_1__rel": [
+          -0.74142,
+          "no"
+        ],
+        "e00087_compare_cx_0__rel": [
+          1.61858,
+          "no"
+        ],
+        "e00087_compare_cx_1__rel": [
+          0.58104,
+          "yes"
+        ],
+        "e00088_compare_cx_0__rel": [
+          3.39474,
+          "yes"
+        ],
+        "e00088_compare_cx_1__rel": [
+          -1.79185,
+          "yes"
+        ],
+        "e00089_compare_cx_0__rel": [
+          1.39601,
+          "yes"
+        ],
+        "e00089_compare_cx_1__rel": [
+          3.18988,
+          "yes"
+        ],
+        "e00090_compare_cx_0__rel": [
+          -0.09335,
+          "no"
+        ],
+        "e00090_compare_cx_1__rel": [
+          2.94953,
+          "yes"
+        ],
+        "e00091_compare_cx_0__rel": [
+          -1.39639,
+          "yes"
+        ],
+        "e00091_compare_cx_1__rel": [
+          -1.0744,
+          "no"
+        ],
+        "e00092_compare_cx_1__rel": [
+          1.38294,
+          "yes"
+        ],
+        "e00093_compare_cx_0__rel": [
+          0.79036,
+          "yes"
+        ],
+        "e00093_compare_cx_1__rel": [
+          2.36674,
+          "yes"
+        ],
+        "e00094_compare_cx_0__rel": [
+          -0.84052,
+          "no"
+        ],
+        "e00095_compare_cx_0__rel": [
+          3.38208,
+          "yes"
+        ],
+        "e00095_compare_cx_1__rel": [
+          0.04097,
+          "no"
+        ],
+        "e00096_compare_cx_0__rel": [
+          1.02224,
+          "no"
+        ],
+        "e00096_compare_cx_1__rel": [
+          1.51859,
+          "yes"
+        ],
+        "e00098_compare_cx_1__rel": [
+          3.91185,
+          "yes"
+        ],
+        "e00099_compare_cx_0__rel": [
+          0.87483,
+          "yes"
+        ],
+        "e00100_compare_cx_0__rel": [
+          2.41046,
+          "yes"
+        ],
+        "e00101_compare_cx_0__rel": [
+          1.41759,
+          "no"
+        ],
+        "e00101_compare_cx_1__rel": [
+          3.02056,
+          "yes"
+        ],
+        "e00102_compare_cx_1__rel": [
+          0.48588,
+          "no"
+        ],
+        "e00103_compare_cx_0__rel": [
+          1.19431,
+          "no"
+        ],
+        "e00103_compare_cx_1__rel": [
+          1.10178,
+          "yes"
+        ],
+        "e00104_compare_cx_0__rel": [
+          2.04688,
+          "yes"
+        ],
+        "e00104_compare_cx_1__rel": [
+          -4.38341,
+          "no"
+        ],
+        "e00105_compare_cx_0__rel": [
+          3.36201,
+          "yes"
+        ],
+        "e00105_compare_cx_1__rel": [
+          1.32958,
+          "no"
+        ],
+        "e00106_compare_cx_1__rel": [
+          -0.04514,
+          "no"
+        ],
+        "e00108_compare_cx_0__rel": [
+          1.40578,
+          "no"
+        ],
+        "e00108_compare_cx_1__rel": [
+          3.07716,
+          "yes"
+        ],
+        "e00109_compare_cx_0__rel": [
+          0.61174,
+          "yes"
+        ],
+        "e00109_compare_cx_1__rel": [
+          1.51977,
+          "yes"
+        ],
+        "e00110_compare_cx_0__rel": [
+          1.87262,
+          "no"
+        ],
+        "e00110_compare_cx_1__rel": [
+          4.04291,
+          "yes"
+        ],
+        "e00111_compare_cx_1__rel": [
+          2.61141,
+          "yes"
+        ],
+        "e00112_compare_cx_0__rel": [
+          -2.83435,
+          "no"
+        ],
+        "e00112_compare_cx_1__rel": [
+          -0.5827,
+          "no"
+        ],
+        "e00113_compare_cx_0__rel": [
+          2.9304,
+          "yes"
+        ],
+        "e00114_compare_cx_0__rel": [
+          -3.08971,
+          "no"
+        ],
+        "e00115_compare_cx_0__rel": [
+          3.91024,
+          "yes"
+        ],
+        "e00115_compare_cx_1__rel": [
+          1.99479,
+          "yes"
+        ],
+        "e00116_compare_cx_0__rel": [
+          -0.97815,
+          "no"
+        ],
+        "e00117_compare_cx_0__rel": [
+          0.33941,
+          "no"
+        ],
+        "e00117_compare_cx_1__rel": [
+          1.20176,
+          "no"
+        ],
+        "e00118_compare_cx_0__rel": [
+          0.33789,
+          "yes"
+        ],
+        "e00118_compare_cx_1__rel": [
+          3.18245,
+          "yes"
+        ],
+        "e00119_compare_cx_0__rel": [
+          -0.69266,
+          "yes"
+        ],
+        "e00119_compare_cx_1__rel": [
+          2.26505,
+          "yes"
+        ],
+        "e00120_compare_cx_0__rel": [
+          1.38625,
+          "no"
+        ],
+        "e00120_compare_cx_1__rel": [
+          1.42791,
+          "no"
+        ],
+        "e00121_compare_cx_0__rel": [
+          0.7447,
+          "no"
+        ],
+        "e00121_compare_cx_1__rel": [
+          0.29688,
+          "no"
+        ],
+        "e00122_compare_cx_0__rel": [
+          3.56711,
+          "yes"
+        ],
+        "e00122_compare_cx_1__rel": [
+          -0.45312,
+          "no"
+        ],
+        "e00123_compare_cx_0__rel": [
+          3.90937,
+          "yes"
+        ],
+        "e00123_compare_cx_1__rel": [
+          -0.56104,
+          "yes"
+        ],
+        "e00124_compare_cx_0__rel": [
+          -0.30378,
+          "no"
+        ],
+        "e00124_compare_cx_1__rel": [
+          4.33872,
+          "yes"
+        ],
+        "e00125_compare_cx_0__rel": [
+          4.63861,
+          "yes"
+        ],
+        "e00125_compare_cx_1__rel": [
+          2.06368,
+          "yes"
+        ],
+        "e00126_compare_cx_0__rel": [
+          -0.16902,
+          "no"
+        ],
+        "e00127_compare_cx_0__rel": [
+          1.1344,
+          "no"
+        ],
+        "e00127_compare_cx_1__rel": [
+          0.00711,
+          "no"
+        ],
+        "e00128_compare_cx_0__rel": [
+          2.49382,
+          "yes"
+        ],
+        "e00128_compare_cx_1__rel": [
+          1.65807,
+          "no"
+        ],
+        "e00129_compare_cx_0__rel": [
+          2.29264,
+          "yes"
+        ],
+        "e00129_compare_cx_1__rel": [
+          0.86178,
+          "no"
+        ],
+        "e00130_compare_cx_0__rel": [
+          -3.05321,
+          "no"
+        ],
+        "e00131_compare_cx_0__rel": [
+          -0.30194,
+          "no"
+        ],
+        "e00132_compare_cx_0__rel": [
+          0.97167,
+          "yes"
+        ],
+        "e00132_compare_cx_1__rel": [
+          1.83691,
+          "no"
+        ],
+        "e00133_compare_cx_1__rel": [
+          3.47534,
+          "yes"
+        ],
+        "e00135_compare_cx_1__rel": [
+          3.00084,
+          "yes"
+        ],
+        "e00136_compare_cx_0__rel": [
+          -1.03787,
+          "no"
+        ],
+        "e00136_compare_cx_1__rel": [
+          -1.3125,
+          "no"
+        ],
+        "e00138_compare_cx_0__rel": [
+          -0.90118,
+          "no"
+        ],
+        "e00138_compare_cx_1__rel": [
+          2.28256,
+          "yes"
+        ],
+        "e00139_compare_cx_1__rel": [
+          -2.39037,
+          "no"
+        ],
+        "e00140_compare_cx_0__rel": [
+          -1.83476,
+          "no"
+        ],
+        "e00140_compare_cx_1__rel": [
+          0.33958,
+          "no"
+        ],
+        "e00141_compare_cx_0__rel": [
+          -1.51563,
+          "no"
+        ],
+        "e00141_compare_cx_1__rel": [
+          2.63623,
+          "yes"
+        ],
+        "e00142_compare_cx_0__rel": [
+          0.98924,
+          "no"
+        ],
+        "e00143_compare_cx_1__rel": [
+          2.67759,
+          "yes"
+        ],
+        "e00144_compare_cx_1__rel": [
+          -1.9943,
+          "no"
+        ],
+        "e00145_compare_cx_0__rel": [
+          -5.62833,
+          "no"
+        ],
+        "e00145_compare_cx_1__rel": [
+          3.76286,
+          "yes"
+        ],
+        "e00146_compare_cx_0__rel": [
+          -1.27761,
+          "no"
+        ],
+        "e00147_compare_cx_0__rel": [
+          -0.31449,
+          "no"
+        ],
+        "e00147_compare_cx_1__rel": [
+          2.45296,
+          "no"
+        ],
+        "e00148_compare_cx_0__rel": [
+          0.79007,
+          "no"
+        ],
+        "e00148_compare_cx_1__rel": [
+          0.436,
+          "no"
+        ],
+        "e00149_compare_cx_0__rel": [
+          3.88622,
+          "no"
+        ],
+        "e00149_compare_cx_1__rel": [
+          1.90429,
+          "no"
+        ],
+        "e00150_compare_cx_0__rel": [
+          2.58849,
+          "no"
+        ],
+        "e00150_compare_cx_1__rel": [
+          0.93872,
+          "no"
+        ],
+        "e00151_compare_cx_1__rel": [
+          1.87744,
+          "no"
+        ],
+        "e00152_compare_cx_0__rel": [
+          2.68078,
+          "no"
+        ],
+        "e00152_compare_cx_1__rel": [
+          -0.50926,
+          "no"
+        ],
+        "e00153_compare_cx_1__rel": [
+          2.14525,
+          "yes"
+        ],
+        "e00154_compare_cx_0__rel": [
+          0.73543,
+          "no"
+        ],
+        "e00154_compare_cx_1__rel": [
+          -2.29266,
+          "no"
+        ],
+        "e00155_compare_cx_0__rel": [
+          1.98147,
+          "yes"
+        ],
+        "e00155_compare_cx_1__rel": [
+          0.85525,
+          "no"
+        ],
+        "e00156_compare_cx_0__rel": [
+          -0.4291,
+          "no"
+        ],
+        "e00156_compare_cx_1__rel": [
+          3.65769,
+          "yes"
+        ],
+        "e00157_compare_cx_0__rel": [
+          1.2099,
+          "yes"
+        ],
+        "e00157_compare_cx_1__rel": [
+          -1.38817,
+          "yes"
+        ],
+        "e00158_compare_cx_0__rel": [
+          2.98006,
+          "yes"
+        ],
+        "e00158_compare_cx_1__rel": [
+          1.91663,
+          "no"
+        ],
+        "e00159_compare_cx_0__rel": [
+          3.04322,
+          "yes"
+        ],
+        "e00159_compare_cx_1__rel": [
+          -0.72232,
+          "no"
+        ],
+        "e00160_compare_cx_1__rel": [
+          -0.1419,
+          "no"
+        ],
+        "e00161_compare_cx_0__rel": [
+          2.59734,
+          "yes"
+        ],
+        "e00161_compare_cx_1__rel": [
+          -0.47616,
+          "no"
+        ],
+        "e00162_compare_cx_1__rel": [
+          4.21362,
+          "yes"
+        ],
+        "e00163_compare_cx_0__rel": [
+          0.78466,
+          "no"
+        ],
+        "e00163_compare_cx_1__rel": [
+          1.48744,
+          "no"
+        ],
+        "e00164_compare_cx_0__rel": [
+          0.47905,
+          "no"
+        ],
+        "e00164_compare_cx_1__rel": [
+          -3.54504,
+          "no"
+        ],
+        "e00165_compare_cx_0__rel": [
+          0.69446,
+          "no"
+        ],
+        "e00165_compare_cx_1__rel": [
+          1.57301,
+          "no"
+        ],
+        "e00167_compare_cx_0__rel": [
+          -2.35739,
+          "no"
+        ],
+        "e00167_compare_cx_1__rel": [
+          -0.56201,
+          "no"
+        ],
+        "e00168_compare_cx_0__rel": [
+          -0.1883,
+          "no"
+        ],
+        "e00168_compare_cx_1__rel": [
+          0.04489,
+          "no"
+        ],
+        "e00169_compare_cx_0__rel": [
+          4.07163,
+          "yes"
+        ],
+        "e00169_compare_cx_1__rel": [
+          2.44899,
+          "yes"
+        ],
+        "e00170_compare_cx_0__rel": [
+          3.90459,
+          "yes"
+        ],
+        "e00171_compare_cx_0__rel": [
+          -3.4777,
+          "no"
+        ],
+        "e00171_compare_cx_1__rel": [
+          -0.82557,
+          "yes"
+        ],
+        "e00172_compare_cx_0__rel": [
+          3.89214,
+          "yes"
+        ],
+        "e00172_compare_cx_1__rel": [
+          3.9451,
+          "yes"
+        ],
+        "e00174_compare_cx_0__rel": [
+          3.64495,
+          "yes"
+        ],
+        "e00174_compare_cx_1__rel": [
+          3.59951,
+          "yes"
+        ],
+        "e00175_compare_cx_0__rel": [
+          -2.3298,
+          "no"
+        ],
+        "e00175_compare_cx_1__rel": [
+          1.31561,
+          "yes"
+        ],
+        "e00176_compare_cx_1__rel": [
+          1.17874,
+          "yes"
+        ],
+        "e00178_compare_cx_0__rel": [
+          0.3747,
+          "yes"
+        ],
+        "e00180_compare_cx_1__rel": [
+          3.73487,
+          "yes"
+        ],
+        "e00181_compare_cx_0__rel": [
+          2.23558,
+          "yes"
+        ],
+        "e00181_compare_cx_1__rel": [
+          0.58856,
+          "no"
+        ],
+        "e00182_compare_cx_0__rel": [
+          -3.02582,
+          "no"
+        ],
+        "e00182_compare_cx_1__rel": [
+          -3.71366,
+          "no"
+        ],
+        "e00183_compare_cx_0__rel": [
+          0.28768,
+          "no"
+        ],
+        "e00183_compare_cx_1__rel": [
+          -0.96875,
+          "no"
+        ],
+        "e00184_compare_cx_0__rel": [
+          0.47426,
+          "no"
+        ],
+        "e00184_compare_cx_1__rel": [
+          -1.33124,
+          "no"
+        ],
+        "e00185_compare_cx_0__rel": [
+          1.84535,
+          "yes"
+        ],
+        "e00185_compare_cx_1__rel": [
+          1.61008,
+          "yes"
+        ],
+        "e00186_compare_cx_0__rel": [
+          -3.20312,
+          "no"
+        ],
+        "e00186_compare_cx_1__rel": [
+          -0.76402,
+          "no"
+        ],
+        "e00187_compare_cx_0__rel": [
+          0.77102,
+          "no"
+        ],
+        "e00187_compare_cx_1__rel": [
+          4.08793,
+          "yes"
+        ],
+        "e00188_compare_cx_0__rel": [
+          3.22673,
+          "yes"
+        ],
+        "e00188_compare_cx_1__rel": [
+          -0.20043,
+          "no"
+        ],
+        "e00189_compare_cx_0__rel": [
+          3.076,
+          "yes"
+        ],
+        "e00189_compare_cx_1__rel": [
+          -1.02224,
+          "no"
+        ],
+        "e00190_compare_cx_0__rel": [
+          2.59123,
+          "yes"
+        ],
+        "e00190_compare_cx_1__rel": [
+          2.19052,
+          "yes"
+        ],
+        "e00191_compare_cx_0__rel": [
+          4.10433,
+          "yes"
+        ],
+        "e00192_compare_cx_1__rel": [
+          3.62182,
+          "yes"
+        ],
+        "e00193_compare_cx_0__rel": [
+          1.85952,
+          "yes"
+        ],
+        "e00193_compare_cx_1__rel": [
+          -1.87258,
+          "no"
+        ],
+        "e00194_compare_cx_0__rel": [
+          0.83309,
+          "yes"
+        ],
+        "e00194_compare_cx_1__rel": [
+          -0.38127,
+          "yes"
+        ],
+        "e00195_compare_cx_0__rel": [
+          1.61401,
+          "yes"
+        ],
+        "e00195_compare_cx_1__rel": [
+          0.25,
+          "no"
+        ],
+        "e00196_compare_cx_0__rel": [
+          0.32941,
+          "no"
+        ],
+        "e00197_compare_cx_0__rel": [
+          3.32804,
+          "yes"
+        ],
+        "e00198_compare_cx_0__rel": [
+          3.14062,
+          "yes"
+        ],
+        "e00199_compare_cx_0__rel": [
+          -0.81335,
+          "no"
+        ],
+        "e00199_compare_cx_1__rel": [
+          0.43202,
+          "no"
+        ],
+        "e00200_compare_cx_0__rel": [
+          -0.08859,
+          "no"
+        ],
+        "e00200_compare_cx_1__rel": [
+          -0.54489,
+          "yes"
+        ],
+        "e00201_compare_cx_0__rel": [
+          -0.95981,
+          "no"
+        ],
+        "e00201_compare_cx_1__rel": [
+          1.30447,
+          "yes"
+        ],
+        "e00202_compare_cx_0__rel": [
+          2.39229,
+          "yes"
+        ],
+        "e00203_compare_cx_0__rel": [
+          1.88307,
+          "yes"
+        ],
+        "e00203_compare_cx_1__rel": [
+          -1.58763,
+          "no"
+        ],
+        "e00204_compare_cx_0__rel": [
+          1.0319,
+          "yes"
+        ],
+        "e00204_compare_cx_1__rel": [
+          -2.47959,
+          "no"
+        ],
+        "e00205_compare_cx_0__rel": [
+          4.11776,
+          "yes"
+        ],
+        "e00205_compare_cx_1__rel": [
+          0.35503,
+          "yes"
+        ],
+        "e00206_compare_cx_1__rel": [
+          2.71766,
+          "yes"
+        ],
+        "e00208_compare_cx_0__rel": [
+          -0.12198,
+          "no"
+        ],
+        "e00208_compare_cx_1__rel": [
+          2.59806,
+          "yes"
+        ],
+        "e00209_compare_cx_0__rel": [
+          3.91049,
+          "yes"
+        ],
+        "e00209_compare_cx_1__rel": [
+          -0.20203,
+          "no"
+        ],
+        "e00210_compare_cx_0__rel": [
+          1.51223,
+          "yes"
+        ],
+        "e00210_compare_cx_1__rel": [
+          1.29266,
+          "no"
+        ],
+        "e00211_compare_cx_1__rel": [
+          -3.18382,
+          "no"
+        ],
+        "e00212_compare_cx_1__rel": [
+          -0.85775,
+          "no"
+        ],
+        "e00213_compare_cx_1__rel": [
+          4.42014,
+          "yes"
+        ],
+        "e00214_compare_cx_0__rel": [
+          3.89888,
+          "yes"
+        ],
+        "e00214_compare_cx_1__rel": [
+          4.22457,
+          "yes"
+        ],
+        "e00215_compare_cx_1__rel": [
+          -0.87498,
+          "no"
+        ],
+        "e00216_compare_cx_0__rel": [
+          4.599,
+          "yes"
+        ],
+        "e00217_compare_cx_0__rel": [
+          2.36105,
+          "no"
+        ],
+        "e00217_compare_cx_1__rel": [
+          2.42993,
+          "yes"
+        ],
+        "e00218_compare_cx_0__rel": [
+          -4.76688,
+          "no"
+        ],
+        "e00218_compare_cx_1__rel": [
+          2.13536,
+          "yes"
+        ],
+        "e00219_compare_cx_0__rel": [
+          -1.16767,
+          "no"
+        ],
+        "e00220_compare_cx_0__rel": [
+          -1.23324,
+          "no"
+        ],
+        "e00220_compare_cx_1__rel": [
+          3.62176,
+          "yes"
+        ],
+        "e00221_compare_cx_0__rel": [
+          -2.20045,
+          "no"
+        ],
+        "e00221_compare_cx_1__rel": [
+          -0.24646,
+          "no"
+        ],
+        "e00222_compare_cx_1__rel": [
+          1.41786,
+          "yes"
+        ],
+        "e00223_compare_cx_0__rel": [
+          3.1844,
+          "yes"
+        ],
+        "e00223_compare_cx_1__rel": [
+          -3.62355,
+          "no"
+        ],
+        "e00224_compare_cx_1__rel": [
+          0.14746,
+          "no"
+        ],
+        "e00225_compare_cx_0__rel": [
+          2.74887,
+          "yes"
+        ],
+        "e00225_compare_cx_1__rel": [
+          2.1384,
+          "yes"
+        ],
+        "e00226_compare_cx_0__rel": [
+          2.05113,
+          "yes"
+        ],
+        "e00226_compare_cx_1__rel": [
+          2.58936,
+          "yes"
+        ],
+        "e00227_compare_cx_0__rel": [
+          -1.54584,
+          "no"
+        ],
+        "e00228_compare_cx_0__rel": [
+          2.18969,
+          "yes"
+        ],
+        "e00228_compare_cx_1__rel": [
+          0.05938,
+          "no"
+        ],
+        "e00229_compare_cx_0__rel": [
+          3.63704,
+          "yes"
+        ],
+        "e00231_compare_cx_0__rel": [
+          3.56217,
+          "yes"
+        ],
+        "e00231_compare_cx_1__rel": [
+          0.62457,
+          "no"
+        ],
+        "e00232_compare_cx_0__rel": [
+          1.81727,
+          "yes"
+        ],
+        "e00232_compare_cx_1__rel": [
+          0.04955,
+          "no"
+        ],
+        "e00233_compare_cx_1__rel": [
+          -0.49174,
+          "yes"
+        ],
+        "e00234_compare_cx_0__rel": [
+          -0.90118,
+          "no"
+        ],
+        "e00234_compare_cx_1__rel": [
+          1.98452,
+          "yes"
+        ],
+        "e00235_compare_cx_1__rel": [
+          -0.40298,
+          "yes"
+        ],
+        "e00236_compare_cx_0__rel": [
+          3.6451,
+          "yes"
+        ],
+        "e00236_compare_cx_1__rel": [
+          3.32467,
+          "yes"
+        ],
+        "e00237_compare_cx_0__rel": [
+          -2.26281,
+          "no"
+        ],
+        "e00237_compare_cx_1__rel": [
+          2.11469,
+          "yes"
+        ],
+        "e00238_compare_cx_0__rel": [
+          -1.04688,
+          "no"
+        ],
+        "e00239_compare_cx_0__rel": [
+          -1.7329,
+          "no"
+        ],
+        "e00239_compare_cx_1__rel": [
+          -0.40352,
+          "no"
+        ],
+        "e00240_compare_cx_0__rel": [
+          4.39229,
+          "yes"
+        ],
+        "e00240_compare_cx_1__rel": [
+          3.74532,
+          "yes"
+        ],
+        "e00241_compare_cx_1__rel": [
+          -0.13092,
+          "no"
+        ],
+        "e00242_compare_cx_0__rel": [
+          0.98129,
+          "no"
+        ],
+        "e00242_compare_cx_1__rel": [
+          3.10836,
+          "no"
+        ],
+        "e00243_compare_cx_0__rel": [
+          3.69364,
+          "yes"
+        ],
+        "e00244_compare_cx_0__rel": [
+          2.16379,
+          "no"
+        ],
+        "e00244_compare_cx_1__rel": [
+          1.44597,
+          "no"
+        ],
+        "e00245_compare_cx_0__rel": [
+          -4.07385,
+          "no"
+        ],
+        "e00245_compare_cx_1__rel": [
+          0.60942,
+          "yes"
+        ],
+        "e00246_compare_cx_1__rel": [
+          0.29151,
+          "no"
+        ],
+        "e00247_compare_cx_0__rel": [
+          3.2108,
+          "yes"
+        ],
+        "e00248_compare_cx_0__rel": [
+          4.54803,
+          "yes"
+        ],
+        "e00248_compare_cx_1__rel": [
+          2.53223,
+          "no"
+        ],
+        "e00249_compare_cx_0__rel": [
+          3.2186,
+          "yes"
+        ],
+        "e00249_compare_cx_1__rel": [
+          0.85857,
+          "no"
+        ],
+        "e00250_compare_cx_0__rel": [
+          -0.77108,
+          "no"
+        ],
+        "e00251_compare_cx_0__rel": [
+          -0.03489,
+          "no"
+        ],
+        "e00251_compare_cx_1__rel": [
+          -1.90028,
+          "no"
+        ],
+        "e00252_compare_cx_1__rel": [
+          2.46777,
+          "yes"
+        ],
+        "e00253_compare_cx_0__rel": [
+          3.85738,
+          "yes"
+        ],
+        "e00253_compare_cx_1__rel": [
+          1.20605,
+          "no"
+        ],
+        "e00254_compare_cx_0__rel": [
+          -0.56949,
+          "no"
+        ],
+        "e00255_compare_cx_0__rel": [
+          -0.95798,
+          "no"
+        ],
+        "e00255_compare_cx_1__rel": [
+          -1.22604,
+          "no"
+        ],
+        "e00256_compare_cx_0__rel": [
+          0.34884,
+          "no"
+        ],
+        "e00256_compare_cx_1__rel": [
+          -1.31463,
+          "yes"
+        ],
+        "e00257_compare_cx_0__rel": [
+          4.13212,
+          "yes"
+        ],
+        "e00257_compare_cx_1__rel": [
+          0.48948,
+          "yes"
+        ],
+        "e00258_compare_cx_0__rel": [
+          0.42469,
+          "no"
+        ],
+        "e00259_compare_cx_0__rel": [
+          -3.78518,
+          "no"
+        ],
+        "e00259_compare_cx_1__rel": [
+          0.17648,
+          "no"
+        ],
+        "e00260_compare_cx_1__rel": [
+          -3.3738,
+          "no"
+        ],
+        "e00262_compare_cx_0__rel": [
+          -0.40289,
+          "no"
+        ],
+        "e00263_compare_cx_1__rel": [
+          -3.21547,
+          "no"
+        ],
+        "e00264_compare_cx_0__rel": [
+          0.22263,
+          "yes"
+        ],
+        "e00266_compare_cx_0__rel": [
+          4.08524,
+          "yes"
+        ],
+        "e00266_compare_cx_1__rel": [
+          1.46935,
+          "yes"
+        ],
+        "e00267_compare_cx_0__rel": [
+          1.47623,
+          "yes"
+        ],
+        "e00267_compare_cx_1__rel": [
+          2.8709,
+          "no"
+        ],
+        "e00268_compare_cx_0__rel": [
+          2.78211,
+          "yes"
+        ],
+        "e00268_compare_cx_1__rel": [
+          -1.61783,
+          "no"
+        ],
+        "e00269_compare_cx_0__rel": [
+          2.22523,
+          "yes"
+        ],
+        "e00269_compare_cx_1__rel": [
+          -0.88374,
+          "yes"
+        ],
+        "e00270_compare_cx_0__rel": [
+          1.48899,
+          "yes"
+        ],
+        "e00271_compare_cx_0__rel": [
+          0.37323,
+          "no"
+        ],
+        "e00271_compare_cx_1__rel": [
+          0.13339,
+          "no"
+        ],
+        "e00272_compare_cx_0__rel": [
+          -0.38432,
+          "no"
+        ],
+        "e00272_compare_cx_1__rel": [
+          1.68957,
+          "yes"
+        ],
+        "e00273_compare_cx_0__rel": [
+          -0.68996,
+          "yes"
+        ],
+        "e00273_compare_cx_1__rel": [
+          0.49276,
+          "yes"
+        ],
+        "e00274_compare_cx_0__rel": [
+          -1.34956,
+          "no"
+        ],
+        "e00274_compare_cx_1__rel": [
+          -2.35937,
+          "no"
+        ],
+        "e00275_compare_cx_0__rel": [
+          0.20043,
+          "yes"
+        ],
+        "e00275_compare_cx_1__rel": [
+          -1.98224,
+          "no"
+        ],
+        "e00276_compare_cx_0__rel": [
+          2.27771,
+          "yes"
+        ],
+        "e00276_compare_cx_1__rel": [
+          1.0883,
+          "no"
+        ],
+        "e00277_compare_cx_0__rel": [
+          0.46271,
+          "no"
+        ],
+        "e00277_compare_cx_1__rel": [
+          0.10864,
+          "no"
+        ],
+        "e00278_compare_cx_0__rel": [
+          3.61606,
+          "no"
+        ],
+        "e00278_compare_cx_1__rel": [
+          3.27378,
+          "no"
+        ],
+        "e00281_compare_cx_0__rel": [
+          2.73304,
+          "yes"
+        ],
+        "e00281_compare_cx_1__rel": [
+          3.39906,
+          "yes"
+        ],
+        "e00282_compare_cx_0__rel": [
+          -1.98802,
+          "no"
+        ],
+        "e00282_compare_cx_1__rel": [
+          4.64343,
+          "yes"
+        ],
+        "e00283_compare_cx_0__rel": [
+          0.48802,
+          "no"
+        ],
+        "e00283_compare_cx_1__rel": [
+          -1.65788,
+          "no"
+        ],
+        "e00284_compare_cx_0__rel": [
+          1.26782,
+          "no"
+        ],
+        "e00284_compare_cx_1__rel": [
+          2.06382,
+          "no"
+        ],
+        "e00285_compare_cx_0__rel": [
+          -1.11636,
+          "yes"
+        ],
+        "e00285_compare_cx_1__rel": [
+          -0.85409,
+          "yes"
+        ],
+        "e00286_compare_cx_0__rel": [
+          -1.90097,
+          "no"
+        ],
+        "e00286_compare_cx_1__rel": [
+          -1.40801,
+          "no"
+        ],
+        "e00287_compare_cx_0__rel": [
+          1.4264,
+          "no"
+        ],
+        "e00287_compare_cx_1__rel": [
+          1.75509,
+          "no"
+        ],
+        "e00288_compare_cx_0__rel": [
+          -2.51812,
+          "yes"
+        ],
+        "e00288_compare_cx_1__rel": [
+          3.90539,
+          "yes"
+        ],
+        "e00289_compare_cx_1__rel": [
+          0.39638,
+          "yes"
+        ],
+        "e00290_compare_cx_0__rel": [
+          1.19419,
+          "no"
+        ],
+        "e00290_compare_cx_1__rel": [
+          4.24162,
+          "yes"
+        ],
+        "e00291_compare_cx_0__rel": [
+          0.29141,
+          "no"
+        ],
+        "e00292_compare_cx_0__rel": [
+          -1.36363,
+          "no"
+        ],
+        "e00292_compare_cx_1__rel": [
+          0.91611,
+          "no"
+        ],
+        "e00293_compare_cx_1__rel": [
+          1.10158,
+          "no"
+        ],
+        "e00294_compare_cx_0__rel": [
+          0.60284,
+          "yes"
+        ],
+        "e00294_compare_cx_1__rel": [
+          1.88177,
+          "no"
+        ],
+        "e00295_compare_cx_0__rel": [
+          1.65275,
+          "yes"
+        ],
+        "e00295_compare_cx_1__rel": [
+          0.48235,
+          "no"
+        ],
+        "e00296_compare_cx_0__rel": [
+          1.12791,
+          "yes"
+        ],
+        "e00296_compare_cx_1__rel": [
+          -1.40072,
+          "no"
+        ],
+        "e00297_compare_cx_0__rel": [
+          -2.9481,
+          "no"
+        ],
+        "e00297_compare_cx_1__rel": [
+          1.4056,
+          "yes"
+        ],
+        "e00298_compare_cx_0__rel": [
+          -1.26774,
+          "no"
+        ],
+        "e00299_compare_cx_0__rel": [
+          1.04488,
+          "no"
+        ],
+        "e00299_compare_cx_1__rel": [
+          -0.92259,
+          "no"
+        ],
+        "e00300_compare_cx_0__rel": [
+          0.24745,
+          "no"
+        ],
+        "e00300_compare_cx_1__rel": [
+          -0.11389,
+          "no"
+        ],
+        "e00301_compare_cx_1__rel": [
+          3.02593,
+          "yes"
+        ],
+        "e00302_compare_cx_0__rel": [
+          4.10766,
+          "yes"
+        ],
+        "e00302_compare_cx_1__rel": [
+          1.97124,
+          "yes"
+        ],
+        "e00303_compare_cx_0__rel": [
+          0.02065,
+          "no"
+        ],
+        "e00303_compare_cx_1__rel": [
+          -2.30356,
+          "yes"
+        ],
+        "e00304_compare_cx_0__rel": [
+          -2.13202,
+          "no"
+        ],
+        "e00304_compare_cx_1__rel": [
+          2.62329,
+          "yes"
+        ],
+        "e00305_compare_cx_0__rel": [
+          2.82591,
+          "yes"
+        ],
+        "e00305_compare_cx_1__rel": [
+          2.98733,
+          "yes"
+        ],
+        "e00306_compare_cx_0__rel": [
+          -3.66372,
+          "no"
+        ],
+        "e00306_compare_cx_1__rel": [
+          -2.87195,
+          "no"
+        ],
+        "e00307_compare_cx_1__rel": [
+          -0.35234,
+          "no"
+        ],
+        "e00308_compare_cx_1__rel": [
+          0.68586,
+          "no"
+        ],
+        "e00309_compare_cx_0__rel": [
+          3.11488,
+          "yes"
+        ],
+        "e00309_compare_cx_1__rel": [
+          1.13248,
+          "no"
+        ],
+        "e00310_compare_cx_0__rel": [
+          -0.49549,
+          "no"
+        ],
+        "e00311_compare_cx_0__rel": [
+          -0.09378,
+          "yes"
+        ],
+        "e00311_compare_cx_1__rel": [
+          0.33749,
+          "no"
+        ],
+        "e00312_compare_cx_0__rel": [
+          -1.77937,
+          "no"
+        ],
+        "e00312_compare_cx_1__rel": [
+          -2.41834,
+          "yes"
+        ],
+        "e00313_compare_cx_0__rel": [
+          -1.0073,
+          "no"
+        ],
+        "e00313_compare_cx_1__rel": [
+          2.20227,
+          "no"
+        ],
+        "e00314_compare_cx_0__rel": [
+          2.08063,
+          "yes"
+        ],
+        "e00314_compare_cx_1__rel": [
+          0.7796,
+          "no"
+        ],
+        "e00315_compare_cx_0__rel": [
+          0.36517,
+          "no"
+        ],
+        "e00315_compare_cx_1__rel": [
+          -0.69967,
+          "no"
+        ],
+        "e00316_compare_cx_0__rel": [
+          4.76464,
+          "yes"
+        ],
+        "e00316_compare_cx_1__rel": [
+          2.14477,
+          "yes"
+        ],
+        "e00317_compare_cx_0__rel": [
+          -0.86175,
+          "no"
+        ],
+        "e00318_compare_cx_0__rel": [
+          0.54574,
+          "no"
+        ],
+        "e00318_compare_cx_1__rel": [
+          1.27849,
+          "no"
+        ],
+        "e00319_compare_cx_0__rel": [
+          3.29475,
+          "yes"
+        ],
+        "e00320_compare_cx_0__rel": [
+          -4.93994,
+          "no"
+        ],
+        "e00320_compare_cx_1__rel": [
+          3.93856,
+          "yes"
+        ],
+        "e00321_compare_cx_0__rel": [
+          0.42086,
+          "yes"
+        ],
+        "e00321_compare_cx_1__rel": [
+          -2.28317,
+          "no"
+        ],
+        "e00322_compare_cx_1__rel": [
+          4.03563,
+          "yes"
+        ],
+        "e00323_compare_cx_0__rel": [
+          -0.33894,
+          "no"
+        ],
+        "e00323_compare_cx_1__rel": [
+          -0.67267,
+          "no"
+        ],
+        "e00324_compare_cx_0__rel": [
+          -0.77138,
+          "yes"
+        ],
+        "e00324_compare_cx_1__rel": [
+          -0.7001,
+          "no"
+        ],
+        "e00325_compare_cx_0__rel": [
+          0.79266,
+          "yes"
+        ],
+        "e00325_compare_cx_1__rel": [
+          -1.54906,
+          "no"
+        ],
+        "e00326_compare_cx_0__rel": [
+          -0.8289,
+          "no"
+        ],
+        "e00326_compare_cx_1__rel": [
+          4.54968,
+          "yes"
+        ],
+        "e00327_compare_cx_0__rel": [
+          2.5552,
+          "yes"
+        ],
+        "e00327_compare_cx_1__rel": [
+          1.02581,
+          "yes"
+        ],
+        "e00328_compare_cx_0__rel": [
+          3.75899,
+          "yes"
+        ],
+        "e00328_compare_cx_1__rel": [
+          -0.76124,
+          "no"
+        ],
+        "e00329_compare_cx_0__rel": [
+          3.56184,
+          "yes"
+        ],
+        "e00329_compare_cx_1__rel": [
+          3.25387,
+          "yes"
+        ],
+        "e00330_compare_cx_0__rel": [
+          -0.07127,
+          "no"
+        ],
+        "e00330_compare_cx_1__rel": [
+          0.64691,
+          "yes"
+        ],
+        "e00331_compare_cx_0__rel": [
+          -0.25473,
+          "yes"
+        ],
+        "e00331_compare_cx_1__rel": [
+          -0.96384,
+          "no"
+        ],
+        "e00332_compare_cx_1__rel": [
+          2.15657,
+          "yes"
+        ],
+        "e00333_compare_cx_0__rel": [
+          0.91259,
+          "no"
+        ],
+        "e00334_compare_cx_0__rel": [
+          -0.11154,
+          "no"
+        ],
+        "e00334_compare_cx_1__rel": [
+          1.06335,
+          "no"
+        ],
+        "e00335_compare_cx_0__rel": [
+          0.07761,
+          "no"
+        ],
+        "e00335_compare_cx_1__rel": [
+          0.64736,
+          "no"
+        ],
+        "e00336_compare_cx_0__rel": [
+          2.53421,
+          "yes"
+        ],
+        "e00336_compare_cx_1__rel": [
+          -0.86783,
+          "no"
+        ],
+        "e00337_compare_cx_1__rel": [
+          1.53647,
+          "yes"
+        ],
+        "e00338_compare_cx_0__rel": [
+          -0.47672,
+          "no"
+        ],
+        "e00339_compare_cx_0__rel": [
+          1.28611,
+          "yes"
+        ],
+        "e00339_compare_cx_1__rel": [
+          2.25879,
+          "no"
+        ],
+        "e00340_compare_cx_0__rel": [
+          0.64401,
+          "no"
+        ],
+        "e00341_compare_cx_0__rel": [
+          3.32289,
+          "yes"
+        ],
+        "e00341_compare_cx_1__rel": [
+          2.94602,
+          "yes"
+        ],
+        "e00342_compare_cx_0__rel": [
+          2.72217,
+          "no"
+        ],
+        "e00342_compare_cx_1__rel": [
+          -0.12578,
+          "no"
+        ],
+        "e00343_compare_cx_1__rel": [
+          -0.69477,
+          "no"
+        ],
+        "e00344_compare_cx_0__rel": [
+          3.71897,
+          "yes"
+        ],
+        "e00345_compare_cx_0__rel": [
+          2.04727,
+          "yes"
+        ],
+        "e00345_compare_cx_1__rel": [
+          2.85487,
+          "yes"
+        ],
+        "e00346_compare_cx_0__rel": [
+          4.21444,
+          "yes"
+        ],
+        "e00346_compare_cx_1__rel": [
+          2.79118,
+          "yes"
+        ],
+        "e00347_compare_cx_0__rel": [
+          1.83494,
+          "yes"
+        ],
+        "e00347_compare_cx_1__rel": [
+          3.37776,
+          "yes"
+        ],
+        "e00348_compare_cx_0__rel": [
+          -0.69225,
+          "no"
+        ],
+        "e00348_compare_cx_1__rel": [
+          0.0847,
+          "yes"
+        ],
+        "e00349_compare_cx_1__rel": [
+          -0.52888,
+          "no"
+        ],
+        "e00350_compare_cx_0__rel": [
+          -0.56689,
+          "no"
+        ],
+        "e00351_compare_cx_0__rel": [
+          2.06239,
+          "yes"
+        ],
+        "e00351_compare_cx_1__rel": [
+          3.4264,
+          "yes"
+        ],
+        "e00352_compare_cx_0__rel": [
+          -1.24551,
+          "no"
+        ],
+        "e00352_compare_cx_1__rel": [
+          0.81592,
+          "no"
+        ],
+        "e00353_compare_cx_0__rel": [
+          1.11385,
+          "yes"
+        ],
+        "e00353_compare_cx_1__rel": [
+          1.42819,
+          "yes"
+        ],
+        "e00354_compare_cx_1__rel": [
+          2.30625,
+          "yes"
+        ],
+        "e00355_compare_cx_0__rel": [
+          0.16008,
+          "no"
+        ],
+        "e00356_compare_cx_0__rel": [
+          -1.54105,
+          "no"
+        ],
+        "e00356_compare_cx_1__rel": [
+          2.12912,
+          "no"
+        ],
+        "e00357_compare_cx_0__rel": [
+          -0.12374,
+          "yes"
+        ],
+        "e00357_compare_cx_1__rel": [
+          2.68761,
+          "yes"
+        ],
+        "e00358_compare_cx_0__rel": [
+          -1.30235,
+          "no"
+        ],
+        "e00358_compare_cx_1__rel": [
+          1.28588,
+          "yes"
+        ],
+        "e00359_compare_cx_0__rel": [
+          4.42194,
+          "yes"
+        ],
+        "e00359_compare_cx_1__rel": [
+          3.11283,
+          "no"
+        ],
+        "e00361_compare_cx_0__rel": [
+          1.90959,
+          "yes"
+        ],
+        "e00361_compare_cx_1__rel": [
+          -0.10938,
+          "no"
+        ],
+        "e00362_compare_cx_0__rel": [
+          1.7547,
+          "no"
+        ],
+        "e00363_compare_cx_0__rel": [
+          0.41023,
+          "no"
+        ],
+        "e00364_compare_cx_0__rel": [
+          3.38351,
+          "yes"
+        ],
+        "e00364_compare_cx_1__rel": [
+          -0.66889,
+          "no"
+        ],
+        "e00365_compare_cx_0__rel": [
+          2.47296,
+          "yes"
+        ],
+        "e00365_compare_cx_1__rel": [
+          1.39415,
+          "yes"
+        ],
+        "e00366_compare_cx_0__rel": [
+          -3.76121,
+          "no"
+        ],
+        "e00366_compare_cx_1__rel": [
+          4.05014,
+          "yes"
+        ],
+        "e00367_compare_cx_0__rel": [
+          -0.16357,
+          "no"
+        ],
+        "e00367_compare_cx_1__rel": [
+          -0.72606,
+          "no"
+        ],
+        "e00368_compare_cx_0__rel": [
+          3.64748,
+          "yes"
+        ],
+        "e00368_compare_cx_1__rel": [
+          -0.76655,
+          "yes"
+        ],
+        "e00369_compare_cx_0__rel": [
+          3.0876,
+          "yes"
+        ],
+        "e00369_compare_cx_1__rel": [
+          0.34678,
+          "yes"
+        ],
+        "e00370_compare_cx_0__rel": [
+          1.72697,
+          "yes"
+        ],
+        "e00370_compare_cx_1__rel": [
+          -0.73106,
+          "no"
+        ],
+        "e00371_compare_cx_0__rel": [
+          1.65979,
+          "yes"
+        ],
+        "e00371_compare_cx_1__rel": [
+          4.07648,
+          "no"
+        ],
+        "e00372_compare_cx_0__rel": [
+          -0.862,
+          "no"
+        ],
+        "e00372_compare_cx_1__rel": [
+          -0.80208,
+          "no"
+        ],
+        "e00373_compare_cx_0__rel": [
+          0.47343,
+          "no"
+        ],
+        "e00374_compare_cx_0__rel": [
+          4.02206,
+          "yes"
+        ],
+        "e00375_compare_cx_0__rel": [
+          0.90232,
+          "no"
+        ],
+        "e00375_compare_cx_1__rel": [
+          1.95758,
+          "yes"
+        ],
+        "e00376_compare_cx_0__rel": [
+          3.70698,
+          "yes"
+        ],
+        "e00376_compare_cx_1__rel": [
+          3.0168,
+          "yes"
+        ],
+        "e00377_compare_cx_0__rel": [
+          -0.67038,
+          "no"
+        ],
+        "e00377_compare_cx_1__rel": [
+          2.54839,
+          "yes"
+        ],
+        "e00378_compare_cx_0__rel": [
+          0.27826,
+          "yes"
+        ],
+        "e00378_compare_cx_1__rel": [
+          -0.57445,
+          "no"
+        ],
+        "e00379_compare_cx_0__rel": [
+          0.5718,
+          "no"
+        ],
+        "e00380_compare_cx_0__rel": [
+          -1.31556,
+          "no"
+        ],
+        "e00380_compare_cx_1__rel": [
+          3.3162,
+          "yes"
+        ],
+        "e00381_compare_cx_0__rel": [
+          4.03107,
+          "yes"
+        ],
+        "e00381_compare_cx_1__rel": [
+          4.63581,
+          "yes"
+        ],
+        "e00382_compare_cx_0__rel": [
+          0.99588,
+          "yes"
+        ],
+        "e00383_compare_cx_0__rel": [
+          2.82104,
+          "yes"
+        ],
+        "e00383_compare_cx_1__rel": [
+          -0.29617,
+          "yes"
+        ],
+        "e00384_compare_cx_1__rel": [
+          -1.15152,
+          "no"
+        ],
+        "e00385_compare_cx_1__rel": [
+          1.34925,
+          "yes"
+        ],
+        "e00387_compare_cx_0__rel": [
+          3.19385,
+          "yes"
+        ],
+        "e00388_compare_cx_0__rel": [
+          4.4772,
+          "yes"
+        ],
+        "e00388_compare_cx_1__rel": [
+          -0.32851,
+          "no"
+        ],
+        "e00389_compare_cx_0__rel": [
+          0.12756,
+          "no"
+        ],
+        "e00389_compare_cx_1__rel": [
+          -0.28223,
+          "no"
+        ],
+        "e00390_compare_cx_0__rel": [
+          -0.50213,
+          "yes"
+        ],
+        "e00390_compare_cx_1__rel": [
+          -2.79366,
+          "no"
+        ],
+        "e00391_compare_cx_0__rel": [
+          1.51604,
+          "no"
+        ],
+        "e00391_compare_cx_1__rel": [
+          1.66837,
+          "no"
+        ],
+        "e00393_compare_cx_0__rel": [
+          1.99914,
+          "yes"
+        ],
+        "e00393_compare_cx_1__rel": [
+          -5.45937,
+          "no"
+        ],
+        "e00394_compare_cx_0__rel": [
+          4.82288,
+          "yes"
+        ],
+        "e00394_compare_cx_1__rel": [
+          1.14483,
+          "yes"
+        ],
+        "e00395_compare_cx_0__rel": [
+          2.09026,
+          "yes"
+        ],
+        "e00395_compare_cx_1__rel": [
+          0.02926,
+          "no"
+        ],
+        "e00396_compare_cx_0__rel": [
+          -1.47789,
+          "no"
+        ],
+        "e00396_compare_cx_1__rel": [
+          -3.88127,
+          "no"
+        ],
+        "e00397_compare_cx_0__rel": [
+          0.73466,
+          "no"
+        ],
+        "e00397_compare_cx_1__rel": [
+          -1.32997,
+          "no"
+        ],
+        "e00398_compare_cx_0__rel": [
+          -0.14062,
+          "no"
+        ],
+        "e00398_compare_cx_1__rel": [
+          2.07325,
+          "yes"
+        ],
+        "e00399_compare_cx_0__rel": [
+          2.96122,
+          "yes"
+        ],
+        "e00399_compare_cx_1__rel": [
+          2.37176,
+          "yes"
+        ],
+        "e00400_compare_cx_0__rel": [
+          2.79369,
+          "yes"
+        ],
+        "e00400_compare_cx_1__rel": [
+          1.76753,
+          "yes"
+        ],
+        "e00401_compare_cx_0__rel": [
+          0.2721,
+          "no"
+        ],
+        "e00401_compare_cx_1__rel": [
+          -0.29172,
+          "yes"
+        ],
+        "e00402_compare_cx_0__rel": [
+          4.4001,
+          "yes"
+        ],
+        "e00402_compare_cx_1__rel": [
+          0.69807,
+          "no"
+        ],
+        "e00403_compare_cx_1__rel": [
+          0.70346,
+          "no"
+        ],
+        "e00404_compare_cx_1__rel": [
+          2.4907,
+          "yes"
+        ],
+        "e00405_compare_cx_0__rel": [
+          0.29214,
+          "no"
+        ],
+        "e00405_compare_cx_1__rel": [
+          -0.19945,
+          "no"
+        ],
+        "e00406_compare_cx_0__rel": [
+          0.96757,
+          "yes"
+        ],
+        "e00406_compare_cx_1__rel": [
+          2.29565,
+          "yes"
+        ],
+        "e00407_compare_cx_0__rel": [
+          4.166,
+          "yes"
+        ],
+        "e00408_compare_cx_1__rel": [
+          1.01888,
+          "no"
+        ],
+        "e00409_compare_cx_0__rel": [
+          4.54956,
+          "yes"
+        ],
+        "e00409_compare_cx_1__rel": [
+          3.03041,
+          "yes"
+        ],
+        "e00410_compare_cx_0__rel": [
+          3.792,
+          "no"
+        ],
+        "e00411_compare_cx_0__rel": [
+          -0.0694,
+          "no"
+        ],
+        "e00411_compare_cx_1__rel": [
+          1.15595,
+          "yes"
+        ],
+        "e00412_compare_cx_0__rel": [
+          1.43409,
+          "no"
+        ],
+        "e00412_compare_cx_1__rel": [
+          1.89107,
+          "yes"
+        ],
+        "e00413_compare_cx_0__rel": [
+          3.7361,
+          "yes"
+        ],
+        "e00413_compare_cx_1__rel": [
+          -1.97365,
+          "yes"
+        ],
+        "e00414_compare_cx_1__rel": [
+          -1.48667,
+          "no"
+        ],
+        "e00415_compare_cx_0__rel": [
+          2.5135,
+          "yes"
+        ],
+        "e00415_compare_cx_1__rel": [
+          1.65366,
+          "yes"
+        ],
+        "e00416_compare_cx_1__rel": [
+          -2.02905,
+          "no"
+        ],
+        "e00417_compare_cx_1__rel": [
+          1.045,
+          "yes"
+        ],
+        "e00418_compare_cx_0__rel": [
+          -2.06961,
+          "yes"
+        ],
+        "e00419_compare_cx_0__rel": [
+          -0.27242,
+          "no"
+        ],
+        "e00419_compare_cx_1__rel": [
+          -0.32917,
+          "no"
+        ],
+        "e00420_compare_cx_0__rel": [
+          4.28315,
+          "yes"
+        ],
+        "e00420_compare_cx_1__rel": [
+          2.77743,
+          "yes"
+        ],
+        "e00421_compare_cx_0__rel": [
+          -1.38118,
+          "no"
+        ],
+        "e00421_compare_cx_1__rel": [
+          3.11862,
+          "yes"
+        ],
+        "e00422_compare_cx_0__rel": [
+          -2.50498,
+          "yes"
+        ],
+        "e00423_compare_cx_0__rel": [
+          -1.14496,
+          "no"
+        ],
+        "e00424_compare_cx_0__rel": [
+          -0.28598,
+          "yes"
+        ],
+        "e00424_compare_cx_1__rel": [
+          3.2742,
+          "yes"
+        ],
+        "e00425_compare_cx_0__rel": [
+          -0.78067,
+          "no"
+        ],
+        "e00425_compare_cx_1__rel": [
+          0.07393,
+          "no"
+        ],
+        "e00426_compare_cx_0__rel": [
+          2.71454,
+          "yes"
+        ],
+        "e00428_compare_cx_0__rel": [
+          0.46903,
+          "no"
+        ],
+        "e00428_compare_cx_1__rel": [
+          1.428,
+          "no"
+        ],
+        "e00429_compare_cx_1__rel": [
+          3.69984,
+          "yes"
+        ],
+        "e00430_compare_cx_0__rel": [
+          0.29011,
+          "no"
+        ],
+        "e00430_compare_cx_1__rel": [
+          0.7435,
+          "no"
+        ],
+        "e00431_compare_cx_0__rel": [
+          3.42181,
+          "yes"
+        ],
+        "e00432_compare_cx_0__rel": [
+          3.97223,
+          "yes"
+        ],
+        "e00432_compare_cx_1__rel": [
+          0.40625,
+          "no"
+        ],
+        "e00433_compare_cx_0__rel": [
+          -0.72627,
+          "no"
+        ],
+        "e00433_compare_cx_1__rel": [
+          3.13697,
+          "yes"
+        ],
+        "e00434_compare_cx_0__rel": [
+          2.88514,
+          "yes"
+        ],
+        "e00434_compare_cx_1__rel": [
+          -0.07307,
+          "no"
+        ],
+        "e00435_compare_cx_0__rel": [
+          3.29999,
+          "yes"
+        ],
+        "e00435_compare_cx_1__rel": [
+          -1.10068,
+          "no"
+        ],
+        "e00436_compare_cx_0__rel": [
+          -2.46661,
+          "no"
+        ],
+        "e00436_compare_cx_1__rel": [
+          3.43028,
+          "yes"
+        ],
+        "e00437_compare_cx_0__rel": [
+          3.05517,
+          "yes"
+        ],
+        "e00437_compare_cx_1__rel": [
+          -0.18951,
+          "no"
+        ],
+        "e00438_compare_cx_1__rel": [
+          1.77133,
+          "no"
+        ],
+        "e00439_compare_cx_0__rel": [
+          -0.71243,
+          "no"
+        ],
+        "e00440_compare_cx_0__rel": [
+          0.58091,
+          "no"
+        ],
+        "e00440_compare_cx_1__rel": [
+          -1.95208,
+          "yes"
+        ],
+        "e00441_compare_cx_0__rel": [
+          0.84118,
+          "yes"
+        ],
+        "e00441_compare_cx_1__rel": [
+          -2.74494,
+          "no"
+        ],
+        "e00442_compare_cx_0__rel": [
+          -1.20923,
+          "no"
+        ],
+        "e00443_compare_cx_0__rel": [
+          4.72147,
+          "yes"
+        ],
+        "e00443_compare_cx_1__rel": [
+          2.44846,
+          "no"
+        ],
+        "e00444_compare_cx_0__rel": [
+          3.98744,
+          "yes"
+        ],
+        "e00444_compare_cx_1__rel": [
+          -0.28503,
+          "no"
+        ],
+        "e00445_compare_cx_0__rel": [
+          1.73039,
+          "no"
+        ],
+        "e00445_compare_cx_1__rel": [
+          3.4218,
+          "yes"
+        ],
+        "e00446_compare_cx_0__rel": [
+          2.82203,
+          "yes"
+        ],
+        "e00446_compare_cx_1__rel": [
+          0.50024,
+          "no"
+        ],
+        "e00447_compare_cx_0__rel": [
+          -0.88373,
+          "yes"
+        ],
+        "e00447_compare_cx_1__rel": [
+          0.92867,
+          "no"
+        ],
+        "e00448_compare_cx_0__rel": [
+          0.05879,
+          "no"
+        ],
+        "e00448_compare_cx_1__rel": [
+          4.53237,
+          "yes"
+        ],
+        "e00449_compare_cx_0__rel": [
+          1.64049,
+          "no"
+        ],
+        "e00450_compare_cx_0__rel": [
+          -1.36545,
+          "no"
+        ],
+        "e00450_compare_cx_1__rel": [
+          -0.59302,
+          "no"
+        ],
+        "e00451_compare_cx_0__rel": [
+          -1.66201,
+          "no"
+        ],
+        "e00451_compare_cx_1__rel": [
+          -0.95731,
+          "no"
+        ],
+        "e00452_compare_cx_0__rel": [
+          -0.44866,
+          "no"
+        ],
+        "e00452_compare_cx_1__rel": [
+          3.4073,
+          "yes"
+        ],
+        "e00453_compare_cx_0__rel": [
+          2.50433,
+          "yes"
+        ],
+        "e00453_compare_cx_1__rel": [
+          2.39957,
+          "yes"
+        ],
+        "e00455_compare_cx_0__rel": [
+          1.91251,
+          "no"
+        ],
+        "e00456_compare_cx_0__rel": [
+          1.65576,
+          "no"
+        ],
+        "e00456_compare_cx_1__rel": [
+          -1.36287,
+          "no"
+        ],
+        "e00457_compare_cx_1__rel": [
+          -0.89005,
+          "no"
+        ],
+        "e00458_compare_cx_0__rel": [
+          -0.82453,
+          "no"
+        ],
+        "e00458_compare_cx_1__rel": [
+          -0.33955,
+          "no"
+        ],
+        "e00459_compare_cx_0__rel": [
+          -0.57742,
+          "no"
+        ],
+        "e00459_compare_cx_1__rel": [
+          5.25821,
+          "yes"
+        ],
+        "e00460_compare_cx_0__rel": [
+          -1.68348,
+          "no"
+        ],
+        "e00460_compare_cx_1__rel": [
+          3.78729,
+          "yes"
+        ],
+        "e00461_compare_cx_0__rel": [
+          3.10482,
+          "yes"
+        ],
+        "e00461_compare_cx_1__rel": [
+          -0.811,
+          "no"
+        ],
+        "e00462_compare_cx_1__rel": [
+          3.55679,
+          "yes"
+        ],
+        "e00463_compare_cx_0__rel": [
+          0.69968,
+          "yes"
+        ],
+        "e00463_compare_cx_1__rel": [
+          2.73968,
+          "yes"
+        ],
+        "e00464_compare_cx_0__rel": [
+          2.4375,
+          "yes"
+        ],
+        "e00464_compare_cx_1__rel": [
+          -0.95416,
+          "no"
+        ],
+        "e00465_compare_cx_0__rel": [
+          4.72072,
+          "yes"
+        ],
+        "e00465_compare_cx_1__rel": [
+          4.7433,
+          "yes"
+        ],
+        "e00466_compare_cx_0__rel": [
+          4.68605,
+          "yes"
+        ],
+        "e00466_compare_cx_1__rel": [
+          -0.0873,
+          "no"
+        ],
+        "e00467_compare_cx_0__rel": [
+          -1.94593,
+          "no"
+        ],
+        "e00467_compare_cx_1__rel": [
+          2.08202,
+          "yes"
+        ],
+        "e00468_compare_cx_0__rel": [
+          1.4352,
+          "yes"
+        ],
+        "e00468_compare_cx_1__rel": [
+          -1.86631,
+          "no"
+        ],
+        "e00469_compare_cx_0__rel": [
+          3.55765,
+          "yes"
+        ],
+        "e00469_compare_cx_1__rel": [
+          3.62996,
+          "yes"
+        ],
+        "e00470_compare_cx_0__rel": [
+          0.94939,
+          "no"
+        ],
+        "e00470_compare_cx_1__rel": [
+          2.92615,
+          "yes"
+        ],
+        "e00471_compare_cx_0__rel": [
+          1.49882,
+          "yes"
+        ],
+        "e00471_compare_cx_1__rel": [
+          1.22283,
+          "no"
+        ],
+        "e00472_compare_cx_0__rel": [
+          3.62136,
+          "yes"
+        ],
+        "e00472_compare_cx_1__rel": [
+          1.64535,
+          "no"
+        ],
+        "e00473_compare_cx_0__rel": [
+          -1.21232,
+          "no"
+        ],
+        "e00474_compare_cx_0__rel": [
+          0.17681,
+          "no"
+        ],
+        "e00474_compare_cx_1__rel": [
+          4.69881,
+          "yes"
+        ],
+        "e00475_compare_cx_0__rel": [
+          0.30555,
+          "yes"
+        ],
+        "e00476_compare_cx_0__rel": [
+          0.75354,
+          "no"
+        ],
+        "e00476_compare_cx_1__rel": [
+          2.03232,
+          "yes"
+        ],
+        "e00477_compare_cx_0__rel": [
+          3.74608,
+          "yes"
+        ],
+        "e00477_compare_cx_1__rel": [
+          -0.25105,
+          "no"
+        ],
+        "e00478_compare_cx_1__rel": [
+          1.99143,
+          "no"
+        ],
+        "e00479_compare_cx_0__rel": [
+          0.17394,
+          "no"
+        ],
+        "e00479_compare_cx_1__rel": [
+          1.53492,
+          "no"
+        ],
+        "e00480_compare_cx_0__rel": [
+          -0.1539,
+          "yes"
+        ],
+        "e00481_compare_cx_0__rel": [
+          2.5026,
+          "yes"
+        ],
+        "e00481_compare_cx_1__rel": [
+          3.59341,
+          "yes"
+        ],
+        "e00482_compare_cx_1__rel": [
+          -1.04153,
+          "no"
+        ],
+        "e00483_compare_cx_0__rel": [
+          0.28971,
+          "yes"
+        ],
+        "e00483_compare_cx_1__rel": [
+          2.12931,
+          "yes"
+        ],
+        "e00484_compare_cx_0__rel": [
+          0.43421,
+          "no"
+        ],
+        "e00485_compare_cx_0__rel": [
+          3.28702,
+          "yes"
+        ],
+        "e00485_compare_cx_1__rel": [
+          1.29534,
+          "no"
+        ],
+        "e00486_compare_cx_0__rel": [
+          0.00255,
+          "no"
+        ],
+        "e00486_compare_cx_1__rel": [
+          2.98496,
+          "yes"
+        ],
+        "e00487_compare_cx_0__rel": [
+          -1.31833,
+          "no"
+        ],
+        "e00487_compare_cx_1__rel": [
+          -0.70901,
+          "no"
+        ],
+        "e00488_compare_cx_0__rel": [
+          2.75073,
+          "yes"
+        ],
+        "e00488_compare_cx_1__rel": [
+          -0.89062,
+          "no"
+        ],
+        "e00489_compare_cx_0__rel": [
+          2.05364,
+          "yes"
+        ],
+        "e00489_compare_cx_1__rel": [
+          0.8942,
+          "yes"
+        ],
+        "e00490_compare_cx_0__rel": [
+          -0.45875,
+          "no"
+        ],
+        "e00490_compare_cx_1__rel": [
+          2.35634,
+          "yes"
+        ],
+        "e00491_compare_cx_0__rel": [
+          3.23853,
+          "yes"
+        ],
+        "e00492_compare_cx_0__rel": [
+          -0.59301,
+          "no"
+        ],
+        "e00493_compare_cx_0__rel": [
+          0.36086,
+          "no"
+        ],
+        "e00493_compare_cx_1__rel": [
+          2.4999,
+          "yes"
+        ],
+        "e00494_compare_cx_0__rel": [
+          1.80116,
+          "no"
+        ],
+        "e00494_compare_cx_1__rel": [
+          0.0,
+          "no"
+        ],
+        "e00495_compare_cx_0__rel": [
+          4.27303,
+          "yes"
+        ],
+        "e00495_compare_cx_1__rel": [
+          3.73997,
+          "yes"
+        ],
+        "e00496_compare_cx_0__rel": [
+          0.80009,
+          "yes"
+        ],
+        "e00496_compare_cx_1__rel": [
+          1.22867,
+          "no"
+        ],
+        "e00497_compare_cx_0__rel": [
+          0.63589,
+          "no"
+        ],
+        "e00497_compare_cx_1__rel": [
+          2.95935,
+          "yes"
+        ],
+        "e00498_compare_cx_0__rel": [
+          0.87543,
+          "no"
+        ],
+        "e00499_compare_cx_0__rel": [
+          2.90093,
+          "yes"
+        ],
+        "e00499_compare_cx_1__rel": [
+          -0.77651,
+          "no"
+        ]
+      }
+    },
+    "count_conflict": {
+      "true_0_2": {
+        "n": 234,
+        "correct": 213,
+        "under": 3,
+        "over": 18,
+        "other": 0
+      },
+      "true_3_plus": {
+        "n": 69,
+        "correct": 42,
+        "under": 22,
+        "over": 5,
+        "other": 0
+      }
+    },
+    "original_auc": 0.9869075049374588
+  },
+  "held_out_conflict_items": {
+    "e00001_compare_cx_1": 1,
+    "e00006_compare_cx_1": 1,
+    "e00007_compare_cx_1": 0,
+    "e00008_compare_cx_1": 1,
+    "e00010_compare_cx_1": 1,
+    "e00018_compare_cx_1": 1,
+    "e00020_compare_cx_0": 0,
+    "e00027_compare_cx_0": 0,
+    "e00035_compare_cx_1": 0,
+    "e00036_compare_cx_0": 1,
+    "e00036_compare_cx_1": 1,
+    "e00037_compare_cx_0": 1,
+    "e00038_compare_cx_1": 1,
+    "e00039_compare_cx_1": 1,
+    "e00042_compare_cx_0": 1,
+    "e00043_compare_cx_0": 1,
+    "e00043_compare_cx_1": 1,
+    "e00045_compare_cx_0": 0,
+    "e00048_compare_cx_1": 0,
+    "e00052_compare_cx_1": 1,
+    "e00056_compare_cx_0": 1,
+    "e00056_compare_cx_1": 0,
+    "e00059_compare_cx_0": 0,
+    "e00060_compare_cx_1": 1,
+    "e00062_compare_cx_1": 1,
+    "e00068_compare_cx_1": 1,
+    "e00075_compare_cx_1": 0,
+    "e00077_compare_cx_0": 1,
+    "e00078_compare_cx_0": 0,
+    "e00081_compare_cx_1": 1,
+    "e00083_compare_cx_0": 0,
+    "e00084_compare_cx_0": 0,
+    "e00085_compare_cx_0": 0,
+    "e00087_compare_cx_1": 0,
+    "e00088_compare_cx_0": 1,
+    "e00089_compare_cx_0": 0,
+    "e00089_compare_cx_1": 1,
+    "e00090_compare_cx_1": 1,
+    "e00093_compare_cx_0": 1,
+    "e00093_compare_cx_1": 1,
+    "e00095_compare_cx_0": 0,
+    "e00096_compare_cx_1": 1,
+    "e00098_compare_cx_1": 0,
+    "e00099_compare_cx_0": 1,
+    "e00100_compare_cx_0": 1,
+    "e00101_compare_cx_1": 1,
+    "e00104_compare_cx_0": 0,
+    "e00105_compare_cx_0": 1,
+    "e00108_compare_cx_1": 0,
+    "e00109_compare_cx_0": 0,
+    "e00109_compare_cx_1": 0,
+    "e00110_compare_cx_1": 1,
+    "e00111_compare_cx_1": 0,
+    "e00113_compare_cx_0": 0,
+    "e00115_compare_cx_0": 0,
+    "e00115_compare_cx_1": 1,
+    "e00118_compare_cx_0": 1,
+    "e00118_compare_cx_1": 0,
+    "e00119_compare_cx_0": 1,
+    "e00119_compare_cx_1": 1,
+    "e00123_compare_cx_1": 1,
+    "e00125_compare_cx_1": 0,
+    "e00132_compare_cx_0": 1,
+    "e00133_compare_cx_1": 0,
+    "e00135_compare_cx_1": 0,
+    "e00141_compare_cx_1": 1,
+    "e00143_compare_cx_1": 0,
+    "e00156_compare_cx_1": 1,
+    "e00157_compare_cx_0": 1,
+    "e00161_compare_cx_0": 0,
+    "e00162_compare_cx_1": 0,
+    "e00169_compare_cx_1": 1,
+    "e00171_compare_cx_1": 1,
+    "e00172_compare_cx_0": 1,
+    "e00172_compare_cx_1": 1,
+    "e00174_compare_cx_1": 1,
+    "e00176_compare_cx_1": 0,
+    "e00178_compare_cx_0": 1,
+    "e00181_compare_cx_0": 1,
+    "e00185_compare_cx_0": 1,
+    "e00185_compare_cx_1": 1,
+    "e00187_compare_cx_1": 1,
+    "e00188_compare_cx_0": 1,
+    "e00189_compare_cx_0": 0,
+    "e00190_compare_cx_1": 1,
+    "e00191_compare_cx_0": 1,
+    "e00192_compare_cx_1": 0,
+    "e00194_compare_cx_0": 1,
+    "e00194_compare_cx_1": 0,
+    "e00197_compare_cx_0": 1,
+    "e00198_compare_cx_0": 0,
+    "e00201_compare_cx_1": 1,
+    "e00203_compare_cx_0": 1,
+    "e00204_compare_cx_0": 0,
+    "e00205_compare_cx_0": 1,
+    "e00206_compare_cx_1": 0,
+    "e00208_compare_cx_1": 0,
+    "e00213_compare_cx_1": 1,
+    "e00214_compare_cx_0": 1,
+    "e00214_compare_cx_1": 1,
+    "e00217_compare_cx_1": 1,
+    "e00218_compare_cx_1": 1,
+    "e00223_compare_cx_0": 1,
+    "e00225_compare_cx_0": 1,
+    "e00226_compare_cx_0": 1,
+    "e00226_compare_cx_1": 0,
+    "e00228_compare_cx_0": 1,
+    "e00229_compare_cx_0": 1,
+    "e00230_compare_cx_0": 1,
+    "e00231_compare_cx_0": 1,
+    "e00233_compare_cx_1": 1,
+    "e00234_compare_cx_1": 0,
+    "e00236_compare_cx_0": 1,
+    "e00237_compare_cx_1": 1,
+    "e00240_compare_cx_0": 1,
+    "e00245_compare_cx_1": 1,
+    "e00249_compare_cx_0": 1,
+    "e00256_compare_cx_1": 1,
+    "e00267_compare_cx_0": 1,
+    "e00268_compare_cx_0": 1,
+    "e00269_compare_cx_1": 1,
+    "e00270_compare_cx_0": 1,
+    "e00272_compare_cx_1": 1,
+    "e00273_compare_cx_1": 1,
+    "e00281_compare_cx_0": 0,
+    "e00281_compare_cx_1": 1,
+    "e00288_compare_cx_0": 1,
+    "e00288_compare_cx_1": 0,
+    "e00294_compare_cx_0": 1,
+    "e00295_compare_cx_0": 1,
+    "e00301_compare_cx_1": 1,
+    "e00302_compare_cx_1": 1,
+    "e00304_compare_cx_1": 1,
+    "e00305_compare_cx_0": 1,
+    "e00309_compare_cx_0": 1,
+    "e00311_compare_cx_0": 1,
+    "e00312_compare_cx_1": 1,
+    "e00319_compare_cx_0": 1,
+    "e00320_compare_cx_1": 0,
+    "e00321_compare_cx_0": 1,
+    "e00322_compare_cx_1": 1,
+    "e00325_compare_cx_0": 1,
+    "e00326_compare_cx_1": 0,
+    "e00327_compare_cx_0": 1,
+    "e00328_compare_cx_0": 1,
+    "e00329_compare_cx_0": 1,
+    "e00329_compare_cx_1": 1,
+    "e00330_compare_cx_1": 1,
+    "e00336_compare_cx_0": 0,
+    "e00337_compare_cx_1": 0,
+    "e00339_compare_cx_0": 1,
+    "e00341_compare_cx_0": 1,
+    "e00344_compare_cx_0": 1,
+    "e00346_compare_cx_1": 0,
+    "e00347_compare_cx_0": 1,
+    "e00353_compare_cx_0": 1,
+    "e00354_compare_cx_1": 1,
+    "e00357_compare_cx_0": 1,
+    "e00358_compare_cx_1": 0,
+    "e00361_compare_cx_0": 1,
+    "e00366_compare_cx_1": 1,
+    "e00369_compare_cx_0": 0,
+    "e00370_compare_cx_0": 0,
+    "e00371_compare_cx_0": 0,
+    "e00375_compare_cx_1": 1,
+    "e00376_compare_cx_1": 0,
+    "e00377_compare_cx_1": 1,
+    "e00380_compare_cx_1": 1,
+    "e00381_compare_cx_0": 0,
+    "e00382_compare_cx_0": 1,
+    "e00383_compare_cx_1": 1,
+    "e00390_compare_cx_0": 1,
+    "e00394_compare_cx_0": 0,
+    "e00394_compare_cx_1": 1,
+    "e00395_compare_cx_0": 0,
+    "e00398_compare_cx_1": 1,
+    "e00399_compare_cx_1": 1,
+    "e00400_compare_cx_0": 0,
+    "e00406_compare_cx_1": 1,
+    "e00407_compare_cx_0": 1,
+    "e00407_compare_cx_1": 1,
+    "e00409_compare_cx_0": 1,
+    "e00409_compare_cx_1": 1,
+    "e00413_compare_cx_0": 0,
+    "e00415_compare_cx_0": 1,
+    "e00417_compare_cx_1": 1,
+    "e00418_compare_cx_0": 1,
+    "e00421_compare_cx_1": 0,
+    "e00424_compare_cx_0": 0,
+    "e00424_compare_cx_1": 1,
+    "e00431_compare_cx_0": 1,
+    "e00432_compare_cx_0": 0,
+    "e00433_compare_cx_1": 1,
+    "e00434_compare_cx_0": 1,
+    "e00436_compare_cx_1": 1,
+    "e00437_compare_cx_0": 1,
+    "e00440_compare_cx_1": 1,
+    "e00441_compare_cx_0": 0,
+    "e00445_compare_cx_1": 0,
+    "e00452_compare_cx_1": 0,
+    "e00453_compare_cx_1": 1,
+    "e00462_compare_cx_1": 0,
+    "e00463_compare_cx_0": 0,
+    "e00463_compare_cx_1": 1,
+    "e00464_compare_cx_0": 1,
+    "e00467_compare_cx_1": 1,
+    "e00468_compare_cx_0": 1,
+    "e00469_compare_cx_0": 1,
+    "e00469_compare_cx_1": 1,
+    "e00470_compare_cx_1": 1,
+    "e00474_compare_cx_1": 0,
+    "e00475_compare_cx_0": 1,
+    "e00476_compare_cx_1": 0,
+    "e00477_compare_cx_0": 0,
+    "e00481_compare_cx_0": 0,
+    "e00483_compare_cx_0": 1,
+    "e00484_compare_cx_1": 1,
+    "e00485_compare_cx_0": 1,
+    "e00486_compare_cx_1": 0,
+    "e00488_compare_cx_0": 0,
+    "e00489_compare_cx_1": 1,
+    "e00490_compare_cx_1": 1,
+    "e00491_compare_cx_0": 0,
+    "e00493_compare_cx_1": 1,
+    "e00495_compare_cx_1": 1,
+    "e00497_compare_cx_1": 1
+  },
+  "sec_per_eval_item": 0.0679,
+  "n_eval_items": 4104,
+  "wall_seconds": 352.7,
+  "complete": true
+}

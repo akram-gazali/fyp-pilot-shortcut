@@ -1,0 +1,968 @@
+{
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS",
+  "baseline": "matched_random",
+  "arms": [
+    "matched_random",
+    "sa_d030",
+    "shortcut_aware"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "config": {
+    "epochs": 1,
+    "batch_size": 4,
+    "lr": 5e-05
+  },
+  "per_arm": {
+    "primary_heldout_conflict": {
+      "matched_random": {
+        "per_seed": [
+          84.51,
+          74.34,
+          96.46,
+          76.55,
+          67.7
+        ],
+        "mean": 79.912,
+        "sd": 11.028
+      },
+      "sa_d030": {
+        "per_seed": [
+          95.13,
+          86.28,
+          94.69,
+          77.43,
+          84.96
+        ],
+        "mean": 87.698,
+        "sd": 7.4
+      },
+      "shortcut_aware": {
+        "per_seed": [
+          96.9,
+          86.73,
+          93.81,
+          79.2,
+          90.71
+        ],
+        "mean": 89.47,
+        "sd": 6.866
+      }
+    },
+    "joint_heldout": {
+      "matched_random": {
+        "per_seed": [
+          62.18,
+          67.0,
+          74.04,
+          66.75,
+          73.18
+        ],
+        "mean": 68.63,
+        "sd": 4.944
+      },
+      "sa_d030": {
+        "per_seed": [
+          71.82,
+          69.96,
+          71.32,
+          70.7,
+          79.73
+        ],
+        "mean": 72.706,
+        "sd": 3.988
+      },
+      "shortcut_aware": {
+        "per_seed": [
+          72.19,
+          70.33,
+          67.12,
+          73.79,
+          86.53
+        ],
+        "mean": 73.992,
+        "sd": 7.435
+      }
+    },
+    "conflict_overall": {
+      "matched_random": {
+        "per_seed": [
+          89.29,
+          93.57,
+          94.52,
+          92.38,
+          89.29
+        ],
+        "mean": 91.81,
+        "sd": 2.422
+      },
+      "sa_d030": {
+        "per_seed": [
+          94.29,
+          92.38,
+          95.0,
+          94.05,
+          94.76
+        ],
+        "mean": 94.096,
+        "sd": 1.03
+      },
+      "shortcut_aware": {
+        "per_seed": [
+          95.95,
+          93.81,
+          95.95,
+          95.48,
+          92.86
+        ],
+        "mean": 94.81,
+        "sd": 1.401
+      }
+    },
+    "plain_heldout": {
+      "matched_random": {
+        "per_seed": [
+          96.25,
+          93.91,
+          99.09,
+          94.42,
+          92.09
+        ],
+        "mean": 95.152,
+        "sd": 2.654
+      },
+      "sa_d030": {
+        "per_seed": [
+          98.78,
+          96.55,
+          98.68,
+          94.73,
+          96.25
+        ],
+        "mean": 96.998,
+        "sd": 1.725
+      },
+      "shortcut_aware": {
+        "per_seed": [
+          99.19,
+          96.86,
+          98.48,
+          95.03,
+          97.57
+        ],
+        "mean": 97.426,
+        "sd": 1.605
+      }
+    },
+    "plain_seen": {
+      "matched_random": {
+        "per_seed": [
+          96.27,
+          97.2,
+          97.47,
+          96.93,
+          95.73
+        ],
+        "mean": 96.72,
+        "sd": 0.711
+      },
+      "sa_d030": {
+        "per_seed": [
+          97.4,
+          96.67,
+          97.8,
+          97.8,
+          97.87
+        ],
+        "mean": 97.508,
+        "sd": 0.504
+      },
+      "shortcut_aware": {
+        "per_seed": [
+          97.93,
+          96.53,
+          98.13,
+          98.0,
+          96.93
+        ],
+        "mean": 97.504,
+        "sd": 0.724
+      }
+    },
+    "non_conflict_yes": {
+      "matched_random": {
+        "per_seed": [
+          99.59,
+          99.59,
+          99.8,
+          99.59,
+          98.98
+        ],
+        "mean": 99.51,
+        "sd": 0.31
+      },
+      "sa_d030": {
+        "per_seed": [
+          99.8,
+          99.39,
+          99.8,
+          99.8,
+          99.39
+        ],
+        "mean": 99.636,
+        "sd": 0.225
+      },
+      "shortcut_aware": {
+        "per_seed": [
+          99.8,
+          99.8,
+          99.8,
+          99.8,
+          99.39
+        ],
+        "mean": 99.718,
+        "sd": 0.183
+      }
+    },
+    "non_conflict_no": {
+      "matched_random": {
+        "per_seed": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "sa_d030": {
+        "per_seed": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "shortcut_aware": {
+        "per_seed": [
+          100.0,
+          100.0,
+          100.0,
+          99.63,
+          100.0
+        ],
+        "mean": 99.926,
+        "sd": 0.165
+      }
+    }
+  },
+  "minus_baseline": {
+    "sa_d030": {
+      "primary_heldout_conflict": {
+        "per_seed": [
+          10.62,
+          11.94,
+          -1.77,
+          0.88,
+          17.26
+        ],
+        "mean": 7.786,
+        "sd": 7.97,
+        "ci95": [
+          -2.108,
+          17.68
+        ],
+        "df": 4,
+        "signs": {
+          "positive": 4,
+          "zero": 0,
+          "negative": 1,
+          "sign_test_p": 0.375
+        }
+      },
+      "joint_heldout": {
+        "per_seed": [
+          9.64,
+          2.96,
+          -2.72,
+          3.95,
+          6.55
+        ],
+        "mean": 4.076,
+        "sd": 4.597,
+        "ci95": [
+          -1.631,
+          9.783
+        ],
+        "df": 4,
+        "signs": {
+          "positive": 4,
+          "zero": 0,
+          "negative": 1,
+          "sign_test_p": 0.375
+        }
+      },
+      "conflict_overall": {
+        "per_seed": [
+          5.0,
+          -1.19,
+          0.48,
+          1.67,
+          5.47
+        ],
+        "mean": 2.286,
+        "sd": 2.882,
+        "ci95": [
+          -1.292,
+          5.864
+        ],
+        "df": 4,
+        "signs": {
+          "positive": 4,
+          "zero": 0,
+          "negative": 1,
+          "sign_test_p": 0.375
+        }
+      },
+      "plain_heldout": {
+        "per_seed": [
+          2.53,
+          2.64,
+          -0.41,
+          0.31,
+          4.16
+        ],
+        "mean": 1.846,
+        "sd": 1.864,
+        "ci95": [
+          -0.468,
+          4.16
+        ],
+        "df": 4,
+        "signs": {
+          "positive": 4,
+          "zero": 0,
+          "negative": 1,
+          "sign_test_p": 0.375
+        }
+      },
+      "plain_seen": {
+        "per_seed": [
+          1.13,
+          -0.53,
+          0.33,
+          0.87,
+          2.14
+        ],
+        "mean": 0.788,
+        "sd": 0.987,
+        "ci95": [
+          -0.438,
+          2.014
+        ],
+        "df": 4,
+        "signs": {
+          "positive": 4,
+          "zero": 0,
+          "negative": 1,
+          "sign_test_p": 0.375
+        }
+      },
+      "non_conflict_yes": {
+        "per_seed": [
+          0.21,
+          -0.2,
+          0.0,
+          0.21,
+          0.41
+        ],
+        "mean": 0.126,
+        "sd": 0.233,
+        "ci95": [
+          -0.163,
+          0.415
+        ],
+        "df": 4,
+        "signs": {
+          "positive": 3,
+          "zero": 1,
+          "negative": 1,
+          "sign_test_p": 0.625
+        }
+      },
+      "non_conflict_no": {
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "df": 4,
+        "signs": {
+          "positive": 0,
+          "zero": 5,
+          "negative": 0,
+          "sign_test_p": null
+        }
+      }
+    },
+    "shortcut_aware": {
+      "primary_heldout_conflict": {
+        "per_seed": [
+          12.39,
+          12.39,
+          -2.65,
+          2.65,
+          23.01
+        ],
+        "mean": 9.558,
+        "sd": 9.922,
+        "ci95": [
+          -2.759,
+          21.875
+        ],
+        "df": 4,
+        "signs": {
+          "positive": 4,
+          "zero": 0,
+          "negative": 1,
+          "sign_test_p": 0.375
+        }
+      },
+      "joint_heldout": {
+        "per_seed": [
+          10.01,
+          3.33,
+          -6.92,
+          7.04,
+          13.35
+        ],
+        "mean": 5.362,
+        "sd": 7.798,
+        "ci95": [
+          -4.318,
+          15.042
+        ],
+        "df": 4,
+        "signs": {
+          "positive": 4,
+          "zero": 0,
+          "negative": 1,
+          "sign_test_p": 0.375
+        }
+      },
+      "conflict_overall": {
+        "per_seed": [
+          6.66,
+          0.24,
+          1.43,
+          3.1,
+          3.57
+        ],
+        "mean": 3.0,
+        "sd": 2.44,
+        "ci95": [
+          -0.029,
+          6.029
+        ],
+        "df": 4,
+        "signs": {
+          "positive": 5,
+          "zero": 0,
+          "negative": 0,
+          "sign_test_p": 0.0625
+        }
+      },
+      "plain_heldout": {
+        "per_seed": [
+          2.94,
+          2.95,
+          -0.61,
+          0.61,
+          5.48
+        ],
+        "mean": 2.274,
+        "sd": 2.359,
+        "ci95": [
+          -0.655,
+          5.203
+        ],
+        "df": 4,
+        "signs": {
+          "positive": 4,
+          "zero": 0,
+          "negative": 1,
+          "sign_test_p": 0.375
+        }
+      },
+      "plain_seen": {
+        "per_seed": [
+          1.66,
+          -0.67,
+          0.66,
+          1.07,
+          1.2
+        ],
+        "mean": 0.784,
+        "sd": 0.888,
+        "ci95": [
+          -0.318,
+          1.886
+        ],
+        "df": 4,
+        "signs": {
+          "positive": 4,
+          "zero": 0,
+          "negative": 1,
+          "sign_test_p": 0.375
+        }
+      },
+      "non_conflict_yes": {
+        "per_seed": [
+          0.21,
+          0.21,
+          0.0,
+          0.21,
+          0.41
+        ],
+        "mean": 0.208,
+        "sd": 0.145,
+        "ci95": [
+          0.028,
+          0.388
+        ],
+        "df": 4,
+        "signs": {
+          "positive": 4,
+          "zero": 1,
+          "negative": 0,
+          "sign_test_p": 0.125
+        }
+      },
+      "non_conflict_no": {
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          -0.37,
+          0.0
+        ],
+        "mean": -0.074,
+        "sd": 0.165,
+        "ci95": [
+          -0.279,
+          0.131
+        ],
+        "df": 4,
+        "signs": {
+          "positive": 0,
+          "zero": 4,
+          "negative": 1,
+          "sign_test_p": 1.0
+        }
+      }
+    }
+  },
+  "primary_paired": {
+    "sa_d030": {
+      "per_seed_difference": [
+        10.62,
+        11.94,
+        -1.77,
+        0.88,
+        17.26
+      ],
+      "mean_difference": 7.786,
+      "sd_paired_difference": 7.97,
+      "sd_paired_ci95": [
+        4.775,
+        22.911
+      ],
+      "sd_independent_pooled": 9.391,
+      "equivalent_sigma_if_paired": 5.635,
+      "seed_correlation_arm_vs_baseline": 0.691,
+      "psi_item_discordance": 0.1168,
+      "signs": {
+        "positive": 4,
+        "zero": 0,
+        "negative": 1,
+        "sign_test_p": 0.375
+      },
+      "mdd_points": {
+        "dev_n=226": {
+          "k=5": {
+            "paired_sd_point": 11.64,
+            "paired_sd_upper95": null,
+            "independent_sd_point": null
+          },
+          "k=8": {
+            "paired_sd_point": 9.97,
+            "paired_sd_upper95": null,
+            "independent_sd_point": null
+          }
+        },
+        "test_n=119 (what-if rate, ASSUMED)": {
+          "k=5": {
+            "paired_sd_point": null,
+            "paired_sd_upper95": null,
+            "independent_sd_point": null
+          },
+          "k=8": {
+            "paired_sd_point": 11.43,
+            "paired_sd_upper95": null,
+            "independent_sd_point": null
+          }
+        }
+      },
+      "items_for_3_point_margin": {
+        "k=5": {
+          "paired_sd_point": {
+            "items": null,
+            "scenes": null
+          },
+          "paired_sd_upper95": {
+            "items": null,
+            "scenes": null
+          },
+          "independent_sd_point": {
+            "items": null,
+            "scenes": null
+          }
+        },
+        "k=8": {
+          "paired_sd_point": {
+            "items": null,
+            "scenes": null
+          },
+          "paired_sd_upper95": {
+            "items": null,
+            "scenes": null
+          },
+          "independent_sd_point": {
+            "items": null,
+            "scenes": null
+          }
+        }
+      }
+    },
+    "shortcut_aware": {
+      "per_seed_difference": [
+        12.39,
+        12.39,
+        -2.65,
+        2.65,
+        23.01
+      ],
+      "mean_difference": 9.558,
+      "sd_paired_difference": 9.922,
+      "sd_paired_ci95": [
+        5.944,
+        28.523
+      ],
+      "sd_independent_pooled": 9.186,
+      "equivalent_sigma_if_paired": 7.016,
+      "seed_correlation_arm_vs_baseline": 0.464,
+      "psi_item_discordance": 0.1363,
+      "signs": {
+        "positive": 4,
+        "zero": 0,
+        "negative": 1,
+        "sign_test_p": 0.375
+      },
+      "mdd_points": {
+        "dev_n=226": {
+          "k=5": {
+            "paired_sd_point": null,
+            "paired_sd_upper95": null,
+            "independent_sd_point": null
+          },
+          "k=8": {
+            "paired_sd_point": 11.79,
+            "paired_sd_upper95": null,
+            "independent_sd_point": null
+          }
+        },
+        "test_n=119 (what-if rate, ASSUMED)": {
+          "k=5": {
+            "paired_sd_point": null,
+            "paired_sd_upper95": null,
+            "independent_sd_point": null
+          },
+          "k=8": {
+            "paired_sd_point": 13.23,
+            "paired_sd_upper95": null,
+            "independent_sd_point": null
+          }
+        }
+      },
+      "items_for_3_point_margin": {
+        "k=5": {
+          "paired_sd_point": {
+            "items": null,
+            "scenes": null
+          },
+          "paired_sd_upper95": {
+            "items": null,
+            "scenes": null
+          },
+          "independent_sd_point": {
+            "items": null,
+            "scenes": null
+          }
+        },
+        "k=8": {
+          "paired_sd_point": {
+            "items": null,
+            "scenes": null
+          },
+          "paired_sd_upper95": {
+            "items": null,
+            "scenes": null
+          },
+          "independent_sd_point": {
+            "items": null,
+            "scenes": null
+          }
+        }
+      }
+    }
+  },
+  "reading_rule": {
+    "sa_d030": {
+      "primary_mean_at_least_margin": true,
+      "primary_interval_excludes_zero": false,
+      "seen_guard_passed": true,
+      "non_conflict_yes_guard_passed": true,
+      "supported_on_dev": false
+    },
+    "shortcut_aware": {
+      "primary_mean_at_least_margin": true,
+      "primary_interval_excludes_zero": false,
+      "seen_guard_passed": true,
+      "non_conflict_yes_guard_passed": true,
+      "supported_on_dev": false
+    }
+  },
+  "frozen_model_on_dev": {
+    "primary_heldout_conflict": 67.7,
+    "joint_heldout": 60.2,
+    "conflict_overall": 88.33,
+    "plain_heldout": 91.68,
+    "plain_seen": 93.67,
+    "non_conflict_yes": 98.16,
+    "non_conflict_no": 100.0
+  },
+  "training": {
+    "matched_random": {
+      "realised_d1_pct_shortcut_applicable": [
+        6.25,
+        8.44,
+        5.62,
+        7.5,
+        5.94
+      ],
+      "loss_last10": [
+        0.0025,
+        0.0647,
+        0.0282,
+        0.002,
+        0.0217
+      ]
+    },
+    "sa_d030": {
+      "realised_d1_pct_shortcut_applicable": [
+        22.5,
+        22.5,
+        22.5,
+        22.5,
+        22.5
+      ],
+      "loss_last10": [
+        0.0084,
+        0.0356,
+        0.0191,
+        0.008,
+        0.0343
+      ]
+    },
+    "shortcut_aware": {
+      "realised_d1_pct_shortcut_applicable": [
+        75.0,
+        75.0,
+        75.0,
+        75.0,
+        75.0
+      ],
+      "loss_last10": [
+        0.0177,
+        0.0154,
+        0.0205,
+        0.0132,
+        0.0183
+      ]
+    }
+  },
+  "diagnostics_descriptive": {
+    "matched_random": {
+      "relevant_edit_auc_yes_vs_no": [
+        0.94763,
+        0.97795,
+        0.98856,
+        0.9714,
+        0.97115
+      ],
+      "original_auc_yes_vs_no": [
+        0.9989878209348255,
+        0.9987409479921001,
+        0.999814845292956,
+        0.9986257406188281,
+        0.9955315997366688
+      ],
+      "conflict_items_correct": [
+        84.51,
+        74.34,
+        96.46,
+        76.55,
+        67.7
+      ]
+    },
+    "sa_d030": {
+      "relevant_edit_auc_yes_vs_no": [
+        0.9745,
+        0.96191,
+        0.97246,
+        0.97769,
+        0.97754
+      ],
+      "original_auc_yes_vs_no": [
+        0.9996173469387755,
+        0.9991894338380514,
+        0.9998107307439105,
+        0.9990742264647795,
+        0.9988767281105991
+      ],
+      "conflict_items_correct": [
+        95.13,
+        86.28,
+        94.69,
+        77.43,
+        84.96
+      ]
+    },
+    "shortcut_aware": {
+      "relevant_edit_auc_yes_vs_no": [
+        0.9816,
+        0.97863,
+        0.97792,
+        0.98301,
+        0.9877
+      ],
+      "original_auc_yes_vs_no": [
+        0.9998271889400921,
+        0.999563857801185,
+        0.9999135944700461,
+        0.9989219881500987,
+        0.9987779789335088
+      ],
+      "conflict_items_correct": [
+        96.9,
+        86.73,
+        93.81,
+        79.2,
+        90.71
+      ]
+    }
+  },
+  "repeatability_vs_stage6b": {
+    "per_run": {
+      "matched_random_seed0": {
+        "plain_seen_difference": -0.06,
+        "conflict_overall_difference": -0.23
+      },
+      "matched_random_seed1": {
+        "plain_seen_difference": 0.0,
+        "conflict_overall_difference": 0.0
+      },
+      "matched_random_seed2": {
+        "plain_seen_difference": -0.06,
+        "conflict_overall_difference": -0.24
+      },
+      "matched_random_seed3": {
+        "plain_seen_difference": 0.06,
+        "conflict_overall_difference": 0.0
+      },
+      "matched_random_seed4": {
+        "plain_seen_difference": 0.0,
+        "conflict_overall_difference": 0.0
+      },
+      "sa_d030_seed0": {
+        "plain_seen_difference": -0.07,
+        "conflict_overall_difference": 0.0
+      },
+      "sa_d030_seed1": {
+        "plain_seen_difference": -0.06,
+        "conflict_overall_difference": 0.0
+      },
+      "sa_d030_seed2": {
+        "plain_seen_difference": 0.0,
+        "conflict_overall_difference": 0.0
+      },
+      "sa_d030_seed3": {
+        "plain_seen_difference": 0.0,
+        "conflict_overall_difference": 0.0
+      },
+      "sa_d030_seed4": {
+        "plain_seen_difference": 0.0,
+        "conflict_overall_difference": 0.0
+      },
+      "shortcut_aware_seed0": {
+        "plain_seen_difference": 0.06,
+        "conflict_overall_difference": 0.24
+      },
+      "shortcut_aware_seed1": {
+        "plain_seen_difference": 0.0,
+        "conflict_overall_difference": 0.0
+      },
+      "shortcut_aware_seed2": {
+        "plain_seen_difference": 0.06,
+        "conflict_overall_difference": 0.0
+      },
+      "shortcut_aware_seed3": {
+        "plain_seen_difference": 0.0,
+        "conflict_overall_difference": 0.0
+      },
+      "shortcut_aware_seed4": {
+        "plain_seen_difference": 0.0,
+        "conflict_overall_difference": 0.0
+      }
+    },
+    "mean_abs_difference": 0.038,
+    "n_identical": 20,
+    "n_values": 30
+  },
+  "test_items_per_scene_used": 0.23870000000000002,
+  "caveats": [
+    "5 seeds per arm: the paired sd has 4 df (interval about 0.6x to 2.9x); read intervals",
+    "conflict items are all intended 'no': a bias toward 'no' would look like a gain (see the non-conflict yes guard)",
+    "test items per scene is the what-if rate measured on dev-scene compare_cs questions; the test file was not read",
+    "dev held-out compare_cx has the structure of compare_cs, not its signature; transfer to compare_cs is assumed",
+    "two compare_cx questions per eval scene: items on one scene are not independent"
+  ],
+  "dry_run": false
+}

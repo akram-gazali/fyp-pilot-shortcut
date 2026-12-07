@@ -1,0 +1,129 @@
+{
+ "BANNER": "DEV / PILOT ONLY - NOT RESULTS (planning numbers from the dev check)",
+ "paired_sd_sa_d030": 7.97,
+ "paired_sd_ci95": [
+  4.775,
+  22.911
+ ],
+ "psi": 0.1168,
+ "test_conflict_items_per_scene": 0.23870000000000002,
+ "timing": {
+  "sec_per_step": 1.188,
+  "sec_per_eval_item": 0.086,
+  "overhead_sec": 7.3939
+ },
+ "mdd": {
+  "point|500": {
+   "conflict_items": 119,
+   "k=12": 10.55,
+   "k=16": 10.07,
+   "k=20": 9.78
+  },
+  "point|1000": {
+   "conflict_items": 239,
+   "k=12": 8.8,
+   "k=16": 8.2,
+   "k=20": 7.83
+  },
+  "point|1500": {
+   "conflict_items": 358,
+   "k=12": 8.11,
+   "k=16": 7.45,
+   "k=20": 7.03
+  },
+  "point|2000": {
+   "conflict_items": 477,
+   "k=12": 7.73,
+   "k=16": 7.04,
+   "k=20": 6.59
+  },
+  "upper95|500": {
+   "conflict_items": 119,
+   "k=12": null,
+   "k=16": null,
+   "k=20": null
+  },
+  "upper95|1000": {
+   "conflict_items": 239,
+   "k=12": null,
+   "k=16": null,
+   "k=20": null
+  },
+  "upper95|1500": {
+   "conflict_items": 358,
+   "k=12": null,
+   "k=16": null,
+   "k=20": null
+  },
+  "upper95|2000": {
+   "conflict_items": 477,
+   "k=12": null,
+   "k=16": null,
+   "k=20": null
+  }
+ },
+ "seed_noise_floor": {
+  "point": {
+   "12": 6.45,
+   "16": 5.58,
+   "20": 4.99
+  },
+  "upper95": {
+   "12": 18.53,
+   "16": 16.05,
+   "20": 14.35
+  }
+ },
+ "k_for_mdd_8": {
+  "point|500": null,
+  "point|1000": 18,
+  "point|1500": 13,
+  "point|2000": 11,
+  "upper95|500": null,
+  "upper95|1000": 149,
+  "upper95|1500": 104,
+  "upper95|2000": 90
+ },
+ "gpu": {
+  "500": {
+   "eval_items_per_run_ASSUMED": 2838,
+   "hours_per_run": 0.103,
+   "k=12_3arms": 4.3,
+   "k=16_3arms": 5.5,
+   "k=20_3arms": 6.8,
+   "k=12_2arms": 3.1,
+   "k=16_2arms": 3.9,
+   "k=20_2arms": 4.7
+  },
+  "1000": {
+   "eval_items_per_run_ASSUMED": 5676,
+   "hours_per_run": 0.171,
+   "k=12_3arms": 6.8,
+   "k=16_3arms": 8.9,
+   "k=20_3arms": 10.9,
+   "k=12_2arms": 4.8,
+   "k=16_2arms": 6.1,
+   "k=20_2arms": 7.5
+  },
+  "1500": {
+   "eval_items_per_run_ASSUMED": 8514,
+   "hours_per_run": 0.238,
+   "k=12_3arms": 9.3,
+   "k=16_3arms": 12.2,
+   "k=20_3arms": 15.0,
+   "k=12_2arms": 6.5,
+   "k=16_2arms": 8.4,
+   "k=20_2arms": 10.3
+  },
+  "2000": {
+   "eval_items_per_run_ASSUMED": 11352,
+   "hours_per_run": 0.306,
+   "k=12_3arms": 11.8,
+   "k=16_3arms": 15.5,
+   "k=20_3arms": 19.2,
+   "k=12_2arms": 8.2,
+   "k=16_2arms": 10.6,
+   "k=20_2arms": 13.1
+  }
+ }
+}

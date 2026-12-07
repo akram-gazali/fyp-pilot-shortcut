@@ -1,0 +1,29 @@
+# Test study plan (primary: sa_d030 minus matched_random, held-out conflict accuracy on compare_cs)
+
+**DEV / PILOT ONLY - NOT RESULTS (planning numbers from the dev check)**
+
+Paired sd of the primary on dev (5 seeds, 4 df): 7.97 points, 95% interval [4.775, 22.911]; psi 0.1168; test conflict items per scene 0.23870000000000002 (what-if rate on dev-scene compare_cs, ASSUMED to carry to test).
+
+## Paired MDD in points (80% power, alpha 0.05; None = unreachable)
+
+| paired sd | test scenes | conflict items | k=12 | k=16 | k=20 | seeds for MDD 8 |
+|---|---|---|---|---|---|---|
+| point | 500 | 119 | 10.55 | 10.07 | 9.78 | None |
+| point | 1000 | 239 | 8.8 | 8.2 | 7.83 | 18 |
+| point | 1500 | 358 | 8.11 | 7.45 | 7.03 | 13 |
+| point | 2000 | 477 | 7.73 | 7.04 | 6.59 | 11 |
+| upper95 | 500 | 119 | None | None | None | None |
+| upper95 | 1000 | 239 | None | None | None | 149 |
+| upper95 | 1500 | 358 | None | None | None | 104 |
+| upper95 | 2000 | 477 | None | None | None | 90 |
+
+Seed-noise floor (infinitely many test items), points: {"point": {"12": 6.45, "16": 5.58, "20": 4.99}, "upper95": {"12": 18.53, "16": 16.05, "20": 14.35}}
+
+## GPU hours (timings measured on Stage 6c; eval item counts and 0.5 h setup ASSUMED)
+
+| test scenes | hours per run | k=12 3 arms | k=16 3 arms | k=20 3 arms | k=16 2 arms |
+|---|---|---|---|---|---|
+| 500 | 0.103 | 4.3 | 5.5 | 6.8 | 3.9 |
+| 1000 | 0.171 | 6.8 | 8.9 | 10.9 | 6.1 |
+| 1500 | 0.238 | 9.3 | 12.2 | 15.0 | 8.4 |
+| 2000 | 0.306 | 11.8 | 15.5 | 19.2 | 10.6 |
