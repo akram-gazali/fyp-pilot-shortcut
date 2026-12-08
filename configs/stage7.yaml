@@ -1,0 +1,16 @@
+# TEST STUDY (PROTOCOL.md versions 4.1 and 4.2). Training sets, doses and settings are those of Stage 6b/6c (biased dev pool, rate 0.95);
+# evaluation is on the 2000 test scenes (500 existing + 1500 in the test_ext namespace).
+held_out_template: compare_cs
+study_rate: 0.95
+baseline: matched_random
+arms: [matched_random, sa_d030]
+doses: {sa_d030: 0.3}
+seeds: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]   # fresh seeds (version 4.2): 0-4 are the training sets that chose the dose
+sessions: [[5, 12], [13, 20]]          # inclusive seed ranges, one Kaggle session each; the frozen run goes with the session that has seed 0
+epochs: 1
+batch_size: 4
+lr: 0.00005
+seen_guard_points: 2.0
+yes_guard_points: 1.0                # non-conflict held-out "yes" items (tightened from 2.0 in version 4)
+margin_points: 3.0
+n_test_scenes: 2000

@@ -20,11 +20,11 @@ BANNER = "DEV / PILOT ONLY - NOT RESULTS"
 MARGIN, GUARD = 0.03, 2.0
 KS = (3, 5, 8)
 # two-sided 95% Student t, by degrees of freedom
-T975 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 14: 2.145, 15: 2.131}
+T975 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262, 10: 2.228, 11: 2.201, 12: 2.179, 13: 2.160, 14: 2.145, 15: 2.131}
 # chi-square (2.5% and 97.5% points), by degrees of freedom
 CHI2 = {1: (0.000982, 5.024), 2: (0.0506, 7.378), 3: (0.216, 9.348), 4: (0.484, 11.143),
         6: (1.237, 14.449), 8: (2.180, 17.535), 14: (5.629, 26.119),
-        15: (6.262, 27.488), 16: (6.908, 28.845)}
+        10: (3.247, 20.483), 15: (6.262, 27.488), 16: (6.908, 28.845), 30: (16.791, 46.979)}
 METRICS = {"joint_heldout": "joint score, held-out (primary analogue)", "plain_heldout": "plain accuracy, held-out",
            "plain_seen": "plain accuracy, seen (guard)", "joint_seen": "joint score, seen",
            "conflict": "accuracy on conflict items (count, exists)", "consistent": "accuracy on consistent items (count, exists)"}

@@ -1,0 +1,73 @@
+{
+  "stage": "7-test-study",
+  "BANNER": "TEST STUDY - PROTOCOL v4.1 - training selections only, nothing scored",
+  "stage6_manifest_sha256": "fb1371131177e1baaca4c7090d36cd1a0f7533520ecb7335af968c285b23c8a0",
+  "config_sha256": {
+    "stage7": "96f3a72feac7cdff8e96ed087efb30ab0363438e38865cc72de514750ab4c047",
+    "selection": "374a9284d955c3dfb63027cb4b3b845b3c8c4cf13c46cd48a136d24f495cebc6"
+  },
+  "files_sha256": {
+    "selection_seed10": "1edebe8c169a99d64918240243ee364f5f5ca6cdd17722abdd23aeb7c54712ba",
+    "selection_seed11": "fe5ea0ef31110f388f47fbc84331896f83031c2dfe4fa8e978b2c4779e25f841",
+    "selection_seed12": "a67be86cd9bdbdf433da9aacbdae09be38ad153a3d817af5e0eb9e978662b5fc",
+    "selection_seed13": "3e8817a1e6a70728bde725c5a8f966b5e2bfe2352e98cdd807f7365ac2e3b2d6",
+    "selection_seed14": "754267d53cfda78cb42b4d82a0b2140e7cbfba8945806b09e41e82d0df127ef5",
+    "selection_seed15": "fef7675c14b09e7a112ebadfcd784caa78ab128d0e277e13e8d8ac189f22b094",
+    "selection_seed16": "5728f65cf661ac605e948285bb8c4a7e072c66fb03d73ebe813d02841cd1fe4f",
+    "selection_seed17": "1c4433aa08d8bd29a30b11b80e97823e09b1d6890752892726743300d6835268",
+    "selection_seed18": "0cb363d0c8e0ffdad9784b66afa04bc64a0738ec29b7a8bbe7ec841002c43786",
+    "selection_seed19": "e723570e2614eebd6a189acd48e73278ba953d6544132b235be30bc0971ece92",
+    "selection_seed20": "ffadc9de94d645a2ca96dd5b288dfe6ffee5754bcc8fc390428955f763c81fea",
+    "selection_seed5": "ffeb19748984ff0e246fdc68b431aaa45954454fee1bfa51c287f6f93428c186",
+    "selection_seed6": "c7bc6d95c9206b9cfe7c57ed987de2412f8048695e7c7f95cf46bcba32e4751e",
+    "selection_seed7": "36e58b3c3a266271627c7552a2373d80857224980a3852936648333a15a0bd1c",
+    "selection_seed8": "3921daa5a8dd5c899acbe30e79c75f08752dfc0ec62587f2ede59ee920b183b5",
+    "selection_seed9": "1f50958bea591476589a0e53e3044565deaa2a7f44778bfe8a7703584768849e"
+  },
+  "d1_supply": {
+    "count_cs": {
+      "d1_available": 480,
+      "d1_needed_by_shortcut_aware": 160,
+      "multiple": 3.0
+    },
+    "exists_cs": {
+      "d1_available": 240,
+      "d1_needed_by_shortcut_aware": 80,
+      "multiple": 3.0
+    }
+  },
+  "d1_overlap_between_seeds": {
+    "matched_random": {
+      "mean_pairwise_share_of_d1_examples": 0.041,
+      "mean_pairwise_share_of_all_examples": 0.043,
+      "n_distinct_d1_examples_used": 271,
+      "d1_per_set": [
+        14,
+        16,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        29,
+        30
+      ]
+    },
+    "sa_d030": {
+      "mean_pairwise_share_of_d1_examples": 0.097,
+      "mean_pairwise_share_of_all_examples": 0.051,
+      "n_distinct_d1_examples_used": 594,
+      "d1_per_set": [
+        72
+      ]
+    }
+  },
+  "counts": {
+    "selected_questions": 7200,
+    "training_scenes": 5803,
+    "label_audit_mismatches": 0
+  }
+}
