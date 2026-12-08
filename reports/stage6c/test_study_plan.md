@@ -27,3 +27,9 @@ Seed-noise floor (infinitely many test items), points: {"point": {"12": 6.45, "1
 | 1000 | 0.171 | 6.8 | 8.9 | 10.9 | 6.1 |
 | 1500 | 0.238 | 9.3 | 12.2 | 15.0 | 8.4 |
 | 2000 | 0.306 | 11.8 | 15.5 | 19.2 | 10.6 |
+
+## PROTOCOL v4.1 (2000 test scenes, matched_random and sa_d030, k = 16)
+
+Conflict items 477 (ASSUMED from the dev rate). Paired MDD: point sd 7.04, upper95 sd None, lower95 sd 5.47 points.
+Power at a true effect of 7.8 points: {'point': 0.875, 'lower95': 0.981, 'upper95': 0.26}.
+GPU hours: 0.306 per run (11352 eval items per run, ASSUMED); session 1 (seeds 5-12, frozen model) 6.2 h, session 2 (seeds 13-20) 5.9 h, total 12.1 h, each including 1.0 h CPU preparation (ASSUMED).

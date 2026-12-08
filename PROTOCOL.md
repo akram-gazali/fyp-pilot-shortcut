@@ -119,3 +119,18 @@ Unchanged: `configs/shortcuts.yaml` (frozen), format `choice` at 224 px, the 500
 | Analysis | As version 4, with the 95% t interval at df 15 (2.131). Primary: `sa_d030` minus `matched_random`, success rule unchanged. |
 | GPU estimate | About 12.1 GPU-hours in all (0.306 h per run, 11352 eval items per run ASSUMED): session 1 about 6.2 h, session 2 about 5.9 h, each including 1.0 h of CPU preparation (ASSUMED). |
 | Expected power | Conflict items about 477 (ASSUMED from the dev rate 0.2387 per scene). Paired MDD 7.04 points at the point estimate of the paired sd (7.97), 5.47 at its lower 95% bound, and not reachable at its upper bound (22.9). Power at a true effect of 7.8 points: 0.875 (point sd), 0.981 (lower bound), 0.26 (upper bound). The sd has only 4 df, so these are planning numbers, not guarantees. |
+
+---
+
+# Version 4.2 (2026-12-07; amends version 4.1 before any test-study run, GPU run, or scoring of any test scene)
+**Reason: independence from the dose choice.** The dose (`sa_d030`) was chosen on dev from the Stage 6b training sets of seeds 0 to 4. To avoid reusing those training sets in the test study, the primary uses fresh seeds.
+
+| Item | Version 4.2 |
+|---|---|
+| Seeds | k = 16, **seeds 5 to 20** (selection and training seed). Seeds 0 to 4 are not run in the test study. Version 4.1's "seeds 0 to 15" and its separate seeds 5-15 report are void; all 16 seeds are the primary. |
+| Sessions | Session 1: seeds 5 to 12 plus the frozen-model run. Session 2: seeds 13 to 20. Seed order, "all runs kept, none re-run" and the rule that a crashed run is resumed, never re-seeded, are unchanged. |
+| Supply check (re-run for seeds 5-20) | Passed with no shortfall: d=1 available 480 for 160 needed (count_cs) and 240 for 80 (exists_cs), multiple 3.0 (required 2.0). Built by the same selection code; selections hashed in `data/manifests/stage7_manifest.json`. |
+| **Limitation: d=1 overlap between seeds** | All seeds draw their 400 training examples from one dev pool that has only 720 d=1 examples (480 count_cs, 240 exists_cs), so the seeds' training sets are not independent. Measured on seeds 5-20 (`d1_overlap_between_seeds` in the manifest): `sa_d030` uses 72 d=1 examples per seed; two seeds share on average 9.7% of their d=1 examples and 5.1% of all their examples; 594 of the 720 d=1 examples are used by at least one seed. `matched_random` seeds share 4.1% of their d=1 examples and 4.3% of all examples (271 distinct d=1 examples). Because of this overlap the 16 seeds are not fully independent draws; the paired t interval treats them as independent and may be slightly too narrow. Reported as a limitation; no change to the analysis. |
+| Not changed | Primary, success rule, guards, arms (matched_random, sa_d030), 2000 test scenes, training settings, GPU estimate (about 12.1 GPU-h in two sessions). |
+
+**Test extension as built (2026-12-08, before any run).** 1500 new scenes `x00000`-`x01499` (namespace `test_ext`): 6000 questions, 4752 with a paired edit, 11004 images, label audit 0 mismatches; 332 compare_cs conflict items (all intended "no"), 303 with a pair. The first 500 scenes are byte-identical to the earlier 500-scene build. The planning figure of 477 conflict items over 2000 scenes (rate 0.2387 per scene, from dev) is ASSUMED; the new scenes give 0.2213 per scene, so the realised total is expected nearer 440-450, and the power figures in the plan are slightly optimistic. The existing 500 test scenes are not read to count them; the realised count is reported by the analysis. Nothing else changes.

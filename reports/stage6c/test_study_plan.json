@@ -125,5 +125,26 @@
    "k=16_2arms": 10.6,
    "k=20_2arms": 13.1
   }
+ },
+ "v4_1": {
+  "scenes": 2000,
+  "conflict_items_ASSUMED": 477,
+  "k": 16,
+  "arms": 2,
+  "true_effect_points": 7.8,
+  "mdd_point": 7.04,
+  "mdd_upper95": null,
+  "mdd_lower95": 5.47,
+  "power_at_true_effect": {
+   "point": 0.875,
+   "lower95": 0.981,
+   "upper95": 0.26
+  },
+  "eval_items_per_run_ASSUMED": 11352,
+  "hours_per_run": 0.306,
+  "gpu_hours_session1": 6.2,
+  "gpu_hours_session2": 5.9,
+  "gpu_hours_total": 12.1,
+  "prep_hours_per_session_ASSUMED": 1.0
  }
 }

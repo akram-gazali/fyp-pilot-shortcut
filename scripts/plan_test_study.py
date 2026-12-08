@@ -74,8 +74,8 @@ def main():
     L += ["", "## PROTOCOL v4.1 (2000 test scenes, matched_random and sa_d030, k = 16)", "",
           f"Conflict items {v['conflict_items_ASSUMED']} (ASSUMED from the dev rate). Paired MDD: point sd {v['mdd_point']}, upper95 sd {v['mdd_upper95']}, lower95 sd {v['mdd_lower95']} points.",
           f"Power at a true effect of {v['true_effect_points']} points: {v['power_at_true_effect']}.",
-          f"GPU hours: {v['hours_per_run']} per run ({v['eval_items_per_run_ASSUMED']} eval items per run, ASSUMED); session 1 (seeds 0-7, frozen model) {v['gpu_hours_session1']} h, "
-          f"session 2 (seeds 8-15) {v['gpu_hours_session2']} h, total {v['gpu_hours_total']} h, each including {v['prep_hours_per_session_ASSUMED']} h CPU preparation (ASSUMED)."]
+          f"GPU hours: {v['hours_per_run']} per run ({v['eval_items_per_run_ASSUMED']} eval items per run, ASSUMED); session 1 (seeds 5-12, frozen model) {v['gpu_hours_session1']} h, "
+          f"session 2 (seeds 13-20) {v['gpu_hours_session2']} h, total {v['gpu_hours_total']} h, each including {v['prep_hours_per_session_ASSUMED']} h CPU preparation (ASSUMED)."]
     (R / "test_study_plan.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
