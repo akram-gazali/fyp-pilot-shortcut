@@ -1,6 +1,6 @@
-# Test extension (PROTOCOL.md version 4 ACTIVE): 500 NEW test scenes from the frozen generator, own seed namespace.
+# Test extension (PROTOCOL.md version 4.1): 1500 NEW test scenes (the first 500 are the version 4 extension, same seeds), own seed namespace.
 # The 500 existing test scenes are untouched and never read here.
 seed_namespace: test_ext
-n_scenes: 500
+n_scenes: 1500
 questions_per_template_per_scene: 1
 held_out_template: compare_cs

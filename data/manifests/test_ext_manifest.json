@@ -6,31 +6,31 @@
   "n_main_hashes": 4000,
   "duplicate_scenes_skipped": 0,
   "config_sha256": {
-    "test_ext": "a78880753f8c0c9bef6e95d2f76740ddef7a35b8f9cf318e354246e8b3fe8d98",
+    "test_ext": "6f8b354f34654aa8636c731b50769d304a015162e6284568b0a551a23add23ed",
     "generator": "372ed56b10ce753513b2587ec0b718796ac8e14b51df6ce002c1b2f6c9957456",
     "shortcuts": "052409a14a9f708afd9588082c4a7a4e349096cf455b80e7c3d56c0d5944cb79",
     "eval_shortcuts": "26878fe7655673d22d009da3037f4b8bf7559310f05914ae3e5774350ab4b739"
   },
   "files_sha256": {
-    "edits": "14141d6e5ea72ef8fee9d0fbe93f7e32ee03c2859b9f6443cf88ba728b058f35",
-    "questions": "d5d2799fca6ffa758d2c44d39b7512e3cd0903b1d98f3a6a963d0616ba75d2b2"
+    "edits": "393894684b60df639f4ccc526791e8821b961f2a4cff5a4dba43085dd1e71fc2",
+    "questions": "66a3f4c68fc715df182463e64ebbc2b941113a02e871fe4c1f67c2e45f6a23c9"
   },
   "counts": {
-    "scenes": 500,
-    "questions": 2000,
-    "paired": 1591,
-    "images": 3682,
-    "heldout_questions": 500,
-    "heldout_conflict_items": 115,
-    "heldout_conflict_items_with_pair": 107,
+    "scenes": 1500,
+    "questions": 6000,
+    "paired": 4752,
+    "images": 11004,
+    "heldout_questions": 1500,
+    "heldout_conflict_items": 332,
+    "heldout_conflict_items_with_pair": 303,
     "conflict_intended_answers": {
-      "no": 115
+      "no": 332
     },
     "no_valid_pair": {
-      "compare_shape": 163,
-      "exists_cs": 91,
-      "compare_cs": 147,
-      "count_cs": 8
+      "compare_shape": 494,
+      "exists_cs": 264,
+      "compare_cs": 462,
+      "count_cs": 28
     },
     "label_audit_mismatches": 0
   }

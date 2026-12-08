@@ -13,8 +13,8 @@ def test_extension_builder_never_opens_a_test_file():
 def test_extension_manifest_is_consistent():
     m = json.loads((ROOT / "data" / "manifests" / "test_ext_manifest.json").read_text())
     c = m["counts"]
-    assert m["namespace"] == "test_ext" and c["scenes"] == 500 and c["questions"] == 2000
-    assert c["heldout_questions"] == 500 and c["label_audit_mismatches"] == 0
+    assert m["namespace"] == "test_ext" and c["scenes"] == 1500 and c["questions"] == 6000
+    assert c["heldout_questions"] == 1500 and c["label_audit_mismatches"] == 0
     assert c["heldout_conflict_items"] == sum(c["conflict_intended_answers"].values())
     assert set(c["conflict_intended_answers"]) <= {"no", "yes"}
 
