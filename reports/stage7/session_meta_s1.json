@@ -1,0 +1,108 @@
+{
+  "BANNER": "TEST STUDY - PROTOCOL v4.1/4.2 - RESULTS (read with the success rule in PROTOCOL.md)",
+  "config": {
+    "args": {
+      "batch_size": "16",
+      "cmd": "all",
+      "dry_run": "False",
+      "dtype": "auto",
+      "load_4bit": "False",
+      "lora_r": "16",
+      "out": "/kaggle/working/stage7_results_s1",
+      "seeds": "5-12",
+      "skip_version_check": "False"
+    },
+    "dev": {
+      "arms": [
+        "matched_random",
+        "shortcut_aware"
+      ],
+      "batch_size": 4,
+      "consistency_rates": [
+        0.9,
+        0.95
+      ],
+      "epochs": 3,
+      "exists_yes_share": 0.5,
+      "held_out_template": "compare_cc",
+      "lr": 0.0001,
+      "method": "choice",
+      "min_d1_supply_multiple": 2.0,
+      "n_eval_scenes": 500,
+      "n_pool_scenes": 14000,
+      "pool_size": {
+        "compare_shape": 1000,
+        "count_cs": 9600,
+        "exists_cs": 4800
+      },
+      "questions_per_pool_scene": {
+        "compare_shape": 1,
+        "count_cs": 3,
+        "exists_cs": 2
+      },
+      "resolution": 224,
+      "seed_namespace": "dev",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "study_rate": 0.95
+    },
+    "stage7": {
+      "arms": [
+        "matched_random",
+        "sa_d030"
+      ],
+      "baseline": "matched_random",
+      "batch_size": 4,
+      "doses": {
+        "sa_d030": 0.3
+      },
+      "epochs": 1,
+      "held_out_template": "compare_cs",
+      "lr": 5e-05,
+      "margin_points": 3.0,
+      "n_test_scenes": 2000,
+      "seeds": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "seen_guard_points": 2.0,
+      "sessions": [
+        [
+          5,
+          12
+        ],
+        [
+          13,
+          20
+        ]
+      ],
+      "study_rate": 0.95,
+      "yes_guard_points": 1.0
+    }
+  },
+  "fingerprint": "5ee1e4ebec07691a",
+  "git": {
+    "commit": "13e435644dbdc6683999d2ebab4f4f5c0065c551",
+    "dirty": true
+  },
+  "python": "3.13.16",
+  "stage": "7-test-study",
+  "written_utc": "2026-12-08T11:32:53+00:00"
+}

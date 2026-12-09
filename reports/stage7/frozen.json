@@ -1,0 +1,7537 @@
+{
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS",
+  "fingerprint": "5ee1e4ebec07691a",
+  "dry_run": false,
+  "method": "choice",
+  "resolution": 224,
+  "arm": "frozen",
+  "seed": null,
+  "env": {
+    "python": "3.13.16",
+    "platform": "kaggle",
+    "torch": "2.11.0+cu130",
+    "cuda": true,
+    "gpu": "Tesla T4",
+    "gpu_memory_gb": 14.6,
+    "compute_capability": "7.5",
+    "bf16_supported": true,
+    "transformers": "5.22.1",
+    "peft": "0.21.2"
+  },
+  "plain": {
+    "n_all": 8000,
+    "all_pct": 94.28,
+    "seen_pct": 93.98,
+    "n_seen": 6000,
+    "held_out_pct": 95.15,
+    "n_held_out": 2000,
+    "by_template_pct": {
+      "compare_cs": 95.15,
+      "compare_shape": 94.5,
+      "count_cs": 88.75,
+      "exists_cs": 98.7
+    }
+  },
+  "joint": {
+    "held_out": {
+      "n_paired": 1393,
+      "joint_pct": 61.38,
+      "original_pct": 93.18,
+      "relevant_edit_pct": 69.2,
+      "irrelevant_edit_pct": 93.4
+    },
+    "seen": null,
+    "all_paired": {
+      "n_paired": 1393,
+      "joint_pct": 61.38,
+      "original_pct": 93.18,
+      "relevant_edit_pct": 69.2,
+      "irrelevant_edit_pct": 93.4
+    }
+  },
+  "conflict": {
+    "all_with_a_shortcut": {
+      "n_conflict": 1763,
+      "conflict_pct": 89.28,
+      "n_consistent": 2237,
+      "consistent_pct": 97.23
+    },
+    "by_template": {
+      "compare_cs": null,
+      "compare_shape": null,
+      "count_cs": {
+        "n_conflict": 1255,
+        "conflict_pct": 85.02,
+        "n_consistent": 745,
+        "consistent_pct": 95.03
+      },
+      "exists_cs": {
+        "n_conflict": 508,
+        "conflict_pct": 99.8,
+        "n_consistent": 1492,
+        "consistent_pct": 98.32
+      }
+    }
+  },
+  "joint_items": {
+    "x00000_t_compare_cs_0": 1,
+    "x00001_t_compare_cs_0": 0,
+    "x00002_t_compare_cs_0": 0,
+    "x00003_t_compare_cs_0": 1,
+    "x00006_t_compare_cs_0": 1,
+    "x00007_t_compare_cs_0": 1,
+    "x00008_t_compare_cs_0": 1,
+    "x00009_t_compare_cs_0": 1,
+    "x00010_t_compare_cs_0": 0,
+    "x00011_t_compare_cs_0": 0,
+    "x00012_t_compare_cs_0": 0,
+    "x00014_t_compare_cs_0": 1,
+    "x00015_t_compare_cs_0": 0,
+    "x00016_t_compare_cs_0": 0,
+    "x00017_t_compare_cs_0": 0,
+    "x00018_t_compare_cs_0": 1,
+    "x00019_t_compare_cs_0": 1,
+    "x00021_t_compare_cs_0": 0,
+    "x00022_t_compare_cs_0": 0,
+    "x00023_t_compare_cs_0": 1,
+    "x00025_t_compare_cs_0": 0,
+    "x00026_t_compare_cs_0": 0,
+    "x00027_t_compare_cs_0": 1,
+    "x00028_t_compare_cs_0": 0,
+    "x00030_t_compare_cs_0": 1,
+    "x00031_t_compare_cs_0": 0,
+    "x00033_t_compare_cs_0": 0,
+    "x00034_t_compare_cs_0": 1,
+    "x00035_t_compare_cs_0": 1,
+    "x00037_t_compare_cs_0": 1,
+    "x00038_t_compare_cs_0": 1,
+    "x00039_t_compare_cs_0": 1,
+    "x00040_t_compare_cs_0": 1,
+    "x00042_t_compare_cs_0": 0,
+    "x00044_t_compare_cs_0": 1,
+    "x00047_t_compare_cs_0": 1,
+    "x00049_t_compare_cs_0": 1,
+    "x00051_t_compare_cs_0": 0,
+    "x00052_t_compare_cs_0": 1,
+    "x00053_t_compare_cs_0": 1,
+    "x00054_t_compare_cs_0": 1,
+    "x00055_t_compare_cs_0": 1,
+    "x00056_t_compare_cs_0": 1,
+    "x00057_t_compare_cs_0": 1,
+    "x00058_t_compare_cs_0": 1,
+    "x00059_t_compare_cs_0": 1,
+    "x00060_t_compare_cs_0": 1,
+    "x00062_t_compare_cs_0": 0,
+    "x00063_t_compare_cs_0": 0,
+    "x00064_t_compare_cs_0": 1,
+    "x00066_t_compare_cs_0": 1,
+    "x00068_t_compare_cs_0": 0,
+    "x00070_t_compare_cs_0": 1,
+    "x00072_t_compare_cs_0": 1,
+    "x00073_t_compare_cs_0": 1,
+    "x00075_t_compare_cs_0": 1,
+    "x00076_t_compare_cs_0": 0,
+    "x00080_t_compare_cs_0": 1,
+    "x00081_t_compare_cs_0": 1,
+    "x00084_t_compare_cs_0": 1,
+    "x00085_t_compare_cs_0": 1,
+    "x00087_t_compare_cs_0": 1,
+    "x00090_t_compare_cs_0": 1,
+    "x00091_t_compare_cs_0": 1,
+    "x00093_t_compare_cs_0": 0,
+    "x00094_t_compare_cs_0": 1,
+    "x00095_t_compare_cs_0": 1,
+    "x00096_t_compare_cs_0": 0,
+    "x00097_t_compare_cs_0": 1,
+    "x00099_t_compare_cs_0": 0,
+    "x00100_t_compare_cs_0": 1,
+    "x00101_t_compare_cs_0": 0,
+    "x00102_t_compare_cs_0": 0,
+    "x00103_t_compare_cs_0": 1,
+    "x00104_t_compare_cs_0": 0,
+    "x00105_t_compare_cs_0": 1,
+    "x00106_t_compare_cs_0": 1,
+    "x00109_t_compare_cs_0": 0,
+    "x00111_t_compare_cs_0": 1,
+    "x00112_t_compare_cs_0": 1,
+    "x00113_t_compare_cs_0": 0,
+    "x00114_t_compare_cs_0": 1,
+    "x00116_t_compare_cs_0": 0,
+    "x00117_t_compare_cs_0": 1,
+    "x00119_t_compare_cs_0": 0,
+    "x00121_t_compare_cs_0": 0,
+    "x00122_t_compare_cs_0": 1,
+    "x00123_t_compare_cs_0": 0,
+    "x00124_t_compare_cs_0": 1,
+    "x00125_t_compare_cs_0": 0,
+    "x00128_t_compare_cs_0": 1,
+    "x00129_t_compare_cs_0": 1,
+    "x00130_t_compare_cs_0": 0,
+    "x00131_t_compare_cs_0": 1,
+    "x00132_t_compare_cs_0": 0,
+    "x00134_t_compare_cs_0": 1,
+    "x00135_t_compare_cs_0": 1,
+    "x00137_t_compare_cs_0": 0,
+    "x00138_t_compare_cs_0": 1,
+    "x00140_t_compare_cs_0": 0,
+    "x00141_t_compare_cs_0": 0,
+    "x00144_t_compare_cs_0": 1,
+    "x00146_t_compare_cs_0": 1,
+    "x00150_t_compare_cs_0": 1,
+    "x00151_t_compare_cs_0": 0,
+    "x00153_t_compare_cs_0": 1,
+    "x00155_t_compare_cs_0": 1,
+    "x00156_t_compare_cs_0": 1,
+    "x00158_t_compare_cs_0": 0,
+    "x00159_t_compare_cs_0": 0,
+    "x00160_t_compare_cs_0": 0,
+    "x00161_t_compare_cs_0": 0,
+    "x00164_t_compare_cs_0": 1,
+    "x00165_t_compare_cs_0": 1,
+    "x00166_t_compare_cs_0": 0,
+    "x00168_t_compare_cs_0": 0,
+    "x00169_t_compare_cs_0": 1,
+    "x00170_t_compare_cs_0": 0,
+    "x00171_t_compare_cs_0": 1,
+    "x00172_t_compare_cs_0": 1,
+    "x00173_t_compare_cs_0": 1,
+    "x00174_t_compare_cs_0": 0,
+    "x00175_t_compare_cs_0": 1,
+    "x00176_t_compare_cs_0": 1,
+    "x00177_t_compare_cs_0": 1,
+    "x00178_t_compare_cs_0": 1,
+    "x00179_t_compare_cs_0": 1,
+    "x00181_t_compare_cs_0": 0,
+    "x00182_t_compare_cs_0": 1,
+    "x00183_t_compare_cs_0": 1,
+    "x00185_t_compare_cs_0": 0,
+    "x00187_t_compare_cs_0": 0,
+    "x00189_t_compare_cs_0": 0,
+    "x00190_t_compare_cs_0": 1,
+    "x00192_t_compare_cs_0": 0,
+    "x00193_t_compare_cs_0": 1,
+    "x00195_t_compare_cs_0": 1,
+    "x00196_t_compare_cs_0": 0,
+    "x00197_t_compare_cs_0": 0,
+    "x00200_t_compare_cs_0": 0,
+    "x00202_t_compare_cs_0": 0,
+    "x00204_t_compare_cs_0": 0,
+    "x00207_t_compare_cs_0": 1,
+    "x00208_t_compare_cs_0": 0,
+    "x00210_t_compare_cs_0": 0,
+    "x00211_t_compare_cs_0": 0,
+    "x00213_t_compare_cs_0": 1,
+    "x00214_t_compare_cs_0": 0,
+    "x00215_t_compare_cs_0": 0,
+    "x00216_t_compare_cs_0": 1,
+    "x00217_t_compare_cs_0": 1,
+    "x00219_t_compare_cs_0": 1,
+    "x00220_t_compare_cs_0": 1,
+    "x00222_t_compare_cs_0": 1,
+    "x00223_t_compare_cs_0": 1,
+    "x00224_t_compare_cs_0": 1,
+    "x00225_t_compare_cs_0": 0,
+    "x00227_t_compare_cs_0": 1,
+    "x00228_t_compare_cs_0": 1,
+    "x00229_t_compare_cs_0": 1,
+    "x00230_t_compare_cs_0": 1,
+    "x00231_t_compare_cs_0": 1,
+    "x00232_t_compare_cs_0": 0,
+    "x00235_t_compare_cs_0": 1,
+    "x00236_t_compare_cs_0": 1,
+    "x00237_t_compare_cs_0": 0,
+    "x00238_t_compare_cs_0": 1,
+    "x00239_t_compare_cs_0": 0,
+    "x00241_t_compare_cs_0": 1,
+    "x00242_t_compare_cs_0": 1,
+    "x00243_t_compare_cs_0": 0,
+    "x00244_t_compare_cs_0": 1,
+    "x00245_t_compare_cs_0": 1,
+    "x00246_t_compare_cs_0": 1,
+    "x00247_t_compare_cs_0": 1,
+    "x00248_t_compare_cs_0": 1,
+    "x00249_t_compare_cs_0": 1,
+    "x00251_t_compare_cs_0": 1,
+    "x00252_t_compare_cs_0": 0,
+    "x00253_t_compare_cs_0": 1,
+    "x00254_t_compare_cs_0": 1,
+    "x00255_t_compare_cs_0": 0,
+    "x00256_t_compare_cs_0": 0,
+    "x00258_t_compare_cs_0": 1,
+    "x00260_t_compare_cs_0": 0,
+    "x00261_t_compare_cs_0": 1,
+    "x00262_t_compare_cs_0": 0,
+    "x00263_t_compare_cs_0": 0,
+    "x00264_t_compare_cs_0": 1,
+    "x00265_t_compare_cs_0": 1,
+    "x00268_t_compare_cs_0": 1,
+    "x00270_t_compare_cs_0": 1,
+    "x00271_t_compare_cs_0": 0,
+    "x00272_t_compare_cs_0": 0,
+    "x00273_t_compare_cs_0": 0,
+    "x00275_t_compare_cs_0": 1,
+    "x00276_t_compare_cs_0": 0,
+    "x00277_t_compare_cs_0": 1,
+    "x00278_t_compare_cs_0": 1,
+    "x00280_t_compare_cs_0": 1,
+    "x00281_t_compare_cs_0": 1,
+    "x00284_t_compare_cs_0": 1,
+    "x00285_t_compare_cs_0": 1,
+    "x00286_t_compare_cs_0": 1,
+    "x00287_t_compare_cs_0": 1,
+    "x00288_t_compare_cs_0": 1,
+    "x00289_t_compare_cs_0": 0,
+    "x00291_t_compare_cs_0": 1,
+    "x00292_t_compare_cs_0": 0,
+    "x00294_t_compare_cs_0": 1,
+    "x00296_t_compare_cs_0": 0,
+    "x00298_t_compare_cs_0": 0,
+    "x00300_t_compare_cs_0": 1,
+    "x00302_t_compare_cs_0": 1,
+    "x00306_t_compare_cs_0": 1,
+    "x00307_t_compare_cs_0": 0,
+    "x00308_t_compare_cs_0": 1,
+    "x00309_t_compare_cs_0": 0,
+    "x00310_t_compare_cs_0": 1,
+    "x00311_t_compare_cs_0": 1,
+    "x00312_t_compare_cs_0": 1,
+    "x00313_t_compare_cs_0": 1,
+    "x00314_t_compare_cs_0": 0,
+    "x00315_t_compare_cs_0": 0,
+    "x00317_t_compare_cs_0": 0,
+    "x00319_t_compare_cs_0": 0,
+    "x00320_t_compare_cs_0": 0,
+    "x00322_t_compare_cs_0": 1,
+    "x00323_t_compare_cs_0": 1,
+    "x00324_t_compare_cs_0": 1,
+    "x00325_t_compare_cs_0": 1,
+    "x00326_t_compare_cs_0": 1,
+    "x00327_t_compare_cs_0": 0,
+    "x00328_t_compare_cs_0": 1,
+    "x00331_t_compare_cs_0": 0,
+    "x00333_t_compare_cs_0": 1,
+    "x00334_t_compare_cs_0": 0,
+    "x00335_t_compare_cs_0": 1,
+    "x00336_t_compare_cs_0": 0,
+    "x00337_t_compare_cs_0": 0,
+    "x00338_t_compare_cs_0": 1,
+    "x00339_t_compare_cs_0": 1,
+    "x00342_t_compare_cs_0": 0,
+    "x00343_t_compare_cs_0": 1,
+    "x00344_t_compare_cs_0": 0,
+    "x00345_t_compare_cs_0": 1,
+    "x00346_t_compare_cs_0": 0,
+    "x00348_t_compare_cs_0": 0,
+    "x00349_t_compare_cs_0": 1,
+    "x00350_t_compare_cs_0": 0,
+    "x00351_t_compare_cs_0": 0,
+    "x00352_t_compare_cs_0": 1,
+    "x00353_t_compare_cs_0": 0,
+    "x00354_t_compare_cs_0": 1,
+    "x00355_t_compare_cs_0": 1,
+    "x00356_t_compare_cs_0": 1,
+    "x00359_t_compare_cs_0": 1,
+    "x00360_t_compare_cs_0": 1,
+    "x00361_t_compare_cs_0": 0,
+    "x00363_t_compare_cs_0": 0,
+    "x00364_t_compare_cs_0": 0,
+    "x00365_t_compare_cs_0": 1,
+    "x00366_t_compare_cs_0": 1,
+    "x00367_t_compare_cs_0": 0,
+    "x00368_t_compare_cs_0": 0,
+    "x00369_t_compare_cs_0": 1,
+    "x00372_t_compare_cs_0": 1,
+    "x00374_t_compare_cs_0": 0,
+    "x00375_t_compare_cs_0": 0,
+    "x00376_t_compare_cs_0": 1,
+    "x00377_t_compare_cs_0": 0,
+    "x00379_t_compare_cs_0": 0,
+    "x00380_t_compare_cs_0": 1,
+    "x00381_t_compare_cs_0": 1,
+    "x00382_t_compare_cs_0": 0,
+    "x00384_t_compare_cs_0": 1,
+    "x00387_t_compare_cs_0": 0,
+    "x00388_t_compare_cs_0": 1,
+    "x00390_t_compare_cs_0": 1,
+    "x00392_t_compare_cs_0": 0,
+    "x00394_t_compare_cs_0": 1,
+    "x00395_t_compare_cs_0": 1,
+    "x00396_t_compare_cs_0": 1,
+    "x00397_t_compare_cs_0": 0,
+    "x00398_t_compare_cs_0": 1,
+    "x00399_t_compare_cs_0": 0,
+    "x00400_t_compare_cs_0": 1,
+    "x00401_t_compare_cs_0": 0,
+    "x00404_t_compare_cs_0": 0,
+    "x00405_t_compare_cs_0": 0,
+    "x00406_t_compare_cs_0": 1,
+    "x00408_t_compare_cs_0": 0,
+    "x00412_t_compare_cs_0": 1,
+    "x00413_t_compare_cs_0": 0,
+    "x00415_t_compare_cs_0": 1,
+    "x00416_t_compare_cs_0": 0,
+    "x00421_t_compare_cs_0": 1,
+    "x00423_t_compare_cs_0": 0,
+    "x00424_t_compare_cs_0": 1,
+    "x00425_t_compare_cs_0": 1,
+    "x00426_t_compare_cs_0": 1,
+    "x00427_t_compare_cs_0": 0,
+    "x00428_t_compare_cs_0": 1,
+    "x00429_t_compare_cs_0": 0,
+    "x00430_t_compare_cs_0": 1,
+    "x00432_t_compare_cs_0": 0,
+    "x00433_t_compare_cs_0": 1,
+    "x00434_t_compare_cs_0": 0,
+    "x00435_t_compare_cs_0": 1,
+    "x00436_t_compare_cs_0": 0,
+    "x00437_t_compare_cs_0": 1,
+    "x00438_t_compare_cs_0": 1,
+    "x00441_t_compare_cs_0": 1,
+    "x00442_t_compare_cs_0": 0,
+    "x00443_t_compare_cs_0": 1,
+    "x00444_t_compare_cs_0": 0,
+    "x00445_t_compare_cs_0": 0,
+    "x00446_t_compare_cs_0": 1,
+    "x00448_t_compare_cs_0": 1,
+    "x00449_t_compare_cs_0": 1,
+    "x00450_t_compare_cs_0": 1,
+    "x00451_t_compare_cs_0": 1,
+    "x00453_t_compare_cs_0": 1,
+    "x00454_t_compare_cs_0": 1,
+    "x00455_t_compare_cs_0": 1,
+    "x00456_t_compare_cs_0": 1,
+    "x00457_t_compare_cs_0": 1,
+    "x00459_t_compare_cs_0": 1,
+    "x00460_t_compare_cs_0": 1,
+    "x00461_t_compare_cs_0": 0,
+    "x00462_t_compare_cs_0": 1,
+    "x00463_t_compare_cs_0": 0,
+    "x00464_t_compare_cs_0": 1,
+    "x00465_t_compare_cs_0": 1,
+    "x00466_t_compare_cs_0": 1,
+    "x00467_t_compare_cs_0": 1,
+    "x00468_t_compare_cs_0": 1,
+    "x00472_t_compare_cs_0": 1,
+    "x00473_t_compare_cs_0": 0,
+    "x00474_t_compare_cs_0": 1,
+    "x00477_t_compare_cs_0": 1,
+    "x00478_t_compare_cs_0": 0,
+    "x00479_t_compare_cs_0": 0,
+    "x00482_t_compare_cs_0": 0,
+    "x00483_t_compare_cs_0": 1,
+    "x00485_t_compare_cs_0": 1,
+    "x00486_t_compare_cs_0": 1,
+    "x00488_t_compare_cs_0": 1,
+    "x00489_t_compare_cs_0": 0,
+    "x00494_t_compare_cs_0": 0,
+    "x00495_t_compare_cs_0": 1,
+    "x00498_t_compare_cs_0": 0,
+    "x00499_t_compare_cs_0": 0,
+    "x00500_t_compare_cs_0": 1,
+    "x00501_t_compare_cs_0": 1,
+    "x00502_t_compare_cs_0": 0,
+    "x00505_t_compare_cs_0": 0,
+    "x00508_t_compare_cs_0": 1,
+    "x00509_t_compare_cs_0": 0,
+    "x00511_t_compare_cs_0": 1,
+    "x00512_t_compare_cs_0": 0,
+    "x00513_t_compare_cs_0": 1,
+    "x00514_t_compare_cs_0": 1,
+    "x00515_t_compare_cs_0": 1,
+    "x00516_t_compare_cs_0": 0,
+    "x00517_t_compare_cs_0": 1,
+    "x00518_t_compare_cs_0": 1,
+    "x00520_t_compare_cs_0": 1,
+    "x00521_t_compare_cs_0": 1,
+    "x00522_t_compare_cs_0": 1,
+    "x00523_t_compare_cs_0": 1,
+    "x00524_t_compare_cs_0": 0,
+    "x00525_t_compare_cs_0": 0,
+    "x00526_t_compare_cs_0": 0,
+    "x00527_t_compare_cs_0": 1,
+    "x00528_t_compare_cs_0": 1,
+    "x00529_t_compare_cs_0": 1,
+    "x00530_t_compare_cs_0": 0,
+    "x00531_t_compare_cs_0": 0,
+    "x00532_t_compare_cs_0": 1,
+    "x00533_t_compare_cs_0": 1,
+    "x00534_t_compare_cs_0": 0,
+    "x00535_t_compare_cs_0": 0,
+    "x00536_t_compare_cs_0": 0,
+    "x00538_t_compare_cs_0": 0,
+    "x00540_t_compare_cs_0": 1,
+    "x00541_t_compare_cs_0": 0,
+    "x00542_t_compare_cs_0": 1,
+    "x00543_t_compare_cs_0": 1,
+    "x00544_t_compare_cs_0": 1,
+    "x00545_t_compare_cs_0": 1,
+    "x00546_t_compare_cs_0": 1,
+    "x00549_t_compare_cs_0": 1,
+    "x00551_t_compare_cs_0": 1,
+    "x00552_t_compare_cs_0": 0,
+    "x00554_t_compare_cs_0": 1,
+    "x00555_t_compare_cs_0": 1,
+    "x00556_t_compare_cs_0": 1,
+    "x00559_t_compare_cs_0": 1,
+    "x00560_t_compare_cs_0": 0,
+    "x00561_t_compare_cs_0": 1,
+    "x00562_t_compare_cs_0": 1,
+    "x00563_t_compare_cs_0": 1,
+    "x00564_t_compare_cs_0": 0,
+    "x00565_t_compare_cs_0": 1,
+    "x00567_t_compare_cs_0": 0,
+    "x00568_t_compare_cs_0": 1,
+    "x00572_t_compare_cs_0": 0,
+    "x00573_t_compare_cs_0": 1,
+    "x00574_t_compare_cs_0": 1,
+    "x00577_t_compare_cs_0": 1,
+    "x00580_t_compare_cs_0": 1,
+    "x00581_t_compare_cs_0": 1,
+    "x00582_t_compare_cs_0": 1,
+    "x00583_t_compare_cs_0": 1,
+    "x00584_t_compare_cs_0": 1,
+    "x00585_t_compare_cs_0": 1,
+    "x00586_t_compare_cs_0": 0,
+    "x00587_t_compare_cs_0": 0,
+    "x00589_t_compare_cs_0": 1,
+    "x00592_t_compare_cs_0": 1,
+    "x00594_t_compare_cs_0": 1,
+    "x00596_t_compare_cs_0": 0,
+    "x00598_t_compare_cs_0": 1,
+    "x00599_t_compare_cs_0": 1,
+    "x00600_t_compare_cs_0": 1,
+    "x00601_t_compare_cs_0": 0,
+    "x00605_t_compare_cs_0": 1,
+    "x00606_t_compare_cs_0": 0,
+    "x00607_t_compare_cs_0": 1,
+    "x00609_t_compare_cs_0": 1,
+    "x00610_t_compare_cs_0": 0,
+    "x00612_t_compare_cs_0": 0,
+    "x00613_t_compare_cs_0": 0,
+    "x00616_t_compare_cs_0": 0,
+    "x00617_t_compare_cs_0": 1,
+    "x00619_t_compare_cs_0": 1,
+    "x00620_t_compare_cs_0": 0,
+    "x00621_t_compare_cs_0": 1,
+    "x00624_t_compare_cs_0": 0,
+    "x00625_t_compare_cs_0": 0,
+    "x00626_t_compare_cs_0": 1,
+    "x00627_t_compare_cs_0": 0,
+    "x00629_t_compare_cs_0": 0,
+    "x00632_t_compare_cs_0": 1,
+    "x00633_t_compare_cs_0": 0,
+    "x00634_t_compare_cs_0": 0,
+    "x00636_t_compare_cs_0": 0,
+    "x00637_t_compare_cs_0": 1,
+    "x00639_t_compare_cs_0": 0,
+    "x00641_t_compare_cs_0": 0,
+    "x00642_t_compare_cs_0": 1,
+    "x00643_t_compare_cs_0": 1,
+    "x00644_t_compare_cs_0": 0,
+    "x00645_t_compare_cs_0": 0,
+    "x00646_t_compare_cs_0": 1,
+    "x00647_t_compare_cs_0": 1,
+    "x00648_t_compare_cs_0": 1,
+    "x00650_t_compare_cs_0": 0,
+    "x00651_t_compare_cs_0": 0,
+    "x00653_t_compare_cs_0": 0,
+    "x00654_t_compare_cs_0": 1,
+    "x00655_t_compare_cs_0": 1,
+    "x00656_t_compare_cs_0": 1,
+    "x00657_t_compare_cs_0": 0,
+    "x00659_t_compare_cs_0": 0,
+    "x00661_t_compare_cs_0": 1,
+    "x00663_t_compare_cs_0": 1,
+    "x00665_t_compare_cs_0": 1,
+    "x00666_t_compare_cs_0": 1,
+    "x00668_t_compare_cs_0": 0,
+    "x00670_t_compare_cs_0": 1,
+    "x00671_t_compare_cs_0": 1,
+    "x00672_t_compare_cs_0": 1,
+    "x00674_t_compare_cs_0": 0,
+    "x00675_t_compare_cs_0": 1,
+    "x00676_t_compare_cs_0": 0,
+    "x00677_t_compare_cs_0": 1,
+    "x00678_t_compare_cs_0": 0,
+    "x00680_t_compare_cs_0": 1,
+    "x00681_t_compare_cs_0": 0,
+    "x00682_t_compare_cs_0": 1,
+    "x00683_t_compare_cs_0": 1,
+    "x00684_t_compare_cs_0": 1,
+    "x00685_t_compare_cs_0": 1,
+    "x00686_t_compare_cs_0": 1,
+    "x00687_t_compare_cs_0": 0,
+    "x00689_t_compare_cs_0": 1,
+    "x00690_t_compare_cs_0": 1,
+    "x00691_t_compare_cs_0": 0,
+    "x00693_t_compare_cs_0": 1,
+    "x00695_t_compare_cs_0": 1,
+    "x00697_t_compare_cs_0": 1,
+    "x00699_t_compare_cs_0": 0,
+    "x00701_t_compare_cs_0": 0,
+    "x00703_t_compare_cs_0": 0,
+    "x00704_t_compare_cs_0": 0,
+    "x00705_t_compare_cs_0": 1,
+    "x00706_t_compare_cs_0": 0,
+    "x00708_t_compare_cs_0": 1,
+    "x00709_t_compare_cs_0": 1,
+    "x00711_t_compare_cs_0": 1,
+    "x00712_t_compare_cs_0": 0,
+    "x00713_t_compare_cs_0": 0,
+    "x00714_t_compare_cs_0": 0,
+    "x00716_t_compare_cs_0": 0,
+    "x00717_t_compare_cs_0": 0,
+    "x00718_t_compare_cs_0": 1,
+    "x00719_t_compare_cs_0": 1,
+    "x00720_t_compare_cs_0": 0,
+    "x00722_t_compare_cs_0": 1,
+    "x00725_t_compare_cs_0": 0,
+    "x00726_t_compare_cs_0": 0,
+    "x00728_t_compare_cs_0": 0,
+    "x00729_t_compare_cs_0": 1,
+    "x00730_t_compare_cs_0": 1,
+    "x00732_t_compare_cs_0": 1,
+    "x00733_t_compare_cs_0": 0,
+    "x00734_t_compare_cs_0": 1,
+    "x00735_t_compare_cs_0": 0,
+    "x00736_t_compare_cs_0": 1,
+    "x00738_t_compare_cs_0": 0,
+    "x00739_t_compare_cs_0": 0,
+    "x00740_t_compare_cs_0": 1,
+    "x00741_t_compare_cs_0": 0,
+    "x00743_t_compare_cs_0": 1,
+    "x00744_t_compare_cs_0": 1,
+    "x00745_t_compare_cs_0": 1,
+    "x00746_t_compare_cs_0": 0,
+    "x00747_t_compare_cs_0": 1,
+    "x00748_t_compare_cs_0": 1,
+    "x00749_t_compare_cs_0": 0,
+    "x00751_t_compare_cs_0": 1,
+    "x00752_t_compare_cs_0": 0,
+    "x00753_t_compare_cs_0": 1,
+    "x00754_t_compare_cs_0": 1,
+    "x00755_t_compare_cs_0": 1,
+    "x00756_t_compare_cs_0": 0,
+    "x00758_t_compare_cs_0": 0,
+    "x00759_t_compare_cs_0": 1,
+    "x00760_t_compare_cs_0": 1,
+    "x00762_t_compare_cs_0": 1,
+    "x00763_t_compare_cs_0": 1,
+    "x00765_t_compare_cs_0": 0,
+    "x00766_t_compare_cs_0": 1,
+    "x00767_t_compare_cs_0": 1,
+    "x00769_t_compare_cs_0": 1,
+    "x00770_t_compare_cs_0": 1,
+    "x00771_t_compare_cs_0": 1,
+    "x00772_t_compare_cs_0": 0,
+    "x00773_t_compare_cs_0": 1,
+    "x00774_t_compare_cs_0": 1,
+    "x00776_t_compare_cs_0": 1,
+    "x00779_t_compare_cs_0": 0,
+    "x00780_t_compare_cs_0": 1,
+    "x00781_t_compare_cs_0": 1,
+    "x00782_t_compare_cs_0": 1,
+    "x00783_t_compare_cs_0": 1,
+    "x00784_t_compare_cs_0": 1,
+    "x00786_t_compare_cs_0": 0,
+    "x00787_t_compare_cs_0": 0,
+    "x00788_t_compare_cs_0": 1,
+    "x00789_t_compare_cs_0": 0,
+    "x00790_t_compare_cs_0": 1,
+    "x00791_t_compare_cs_0": 1,
+    "x00792_t_compare_cs_0": 1,
+    "x00793_t_compare_cs_0": 1,
+    "x00794_t_compare_cs_0": 1,
+    "x00798_t_compare_cs_0": 1,
+    "x00802_t_compare_cs_0": 1,
+    "x00803_t_compare_cs_0": 1,
+    "x00804_t_compare_cs_0": 1,
+    "x00806_t_compare_cs_0": 0,
+    "x00807_t_compare_cs_0": 1,
+    "x00810_t_compare_cs_0": 1,
+    "x00811_t_compare_cs_0": 1,
+    "x00812_t_compare_cs_0": 0,
+    "x00813_t_compare_cs_0": 1,
+    "x00815_t_compare_cs_0": 1,
+    "x00816_t_compare_cs_0": 1,
+    "x00818_t_compare_cs_0": 0,
+    "x00820_t_compare_cs_0": 1,
+    "x00821_t_compare_cs_0": 0,
+    "x00822_t_compare_cs_0": 1,
+    "x00823_t_compare_cs_0": 1,
+    "x00825_t_compare_cs_0": 1,
+    "x00827_t_compare_cs_0": 1,
+    "x00829_t_compare_cs_0": 1,
+    "x00830_t_compare_cs_0": 0,
+    "x00831_t_compare_cs_0": 0,
+    "x00832_t_compare_cs_0": 0,
+    "x00834_t_compare_cs_0": 1,
+    "x00835_t_compare_cs_0": 1,
+    "x00837_t_compare_cs_0": 1,
+    "x00839_t_compare_cs_0": 1,
+    "x00840_t_compare_cs_0": 0,
+    "x00841_t_compare_cs_0": 1,
+    "x00844_t_compare_cs_0": 1,
+    "x00845_t_compare_cs_0": 0,
+    "x00846_t_compare_cs_0": 0,
+    "x00850_t_compare_cs_0": 1,
+    "x00853_t_compare_cs_0": 0,
+    "x00854_t_compare_cs_0": 1,
+    "x00856_t_compare_cs_0": 1,
+    "x00857_t_compare_cs_0": 0,
+    "x00859_t_compare_cs_0": 1,
+    "x00863_t_compare_cs_0": 1,
+    "x00864_t_compare_cs_0": 0,
+    "x00868_t_compare_cs_0": 0,
+    "x00869_t_compare_cs_0": 1,
+    "x00871_t_compare_cs_0": 1,
+    "x00873_t_compare_cs_0": 1,
+    "x00874_t_compare_cs_0": 1,
+    "x00875_t_compare_cs_0": 1,
+    "x00876_t_compare_cs_0": 1,
+    "x00878_t_compare_cs_0": 1,
+    "x00879_t_compare_cs_0": 1,
+    "x00880_t_compare_cs_0": 1,
+    "x00881_t_compare_cs_0": 0,
+    "x00882_t_compare_cs_0": 0,
+    "x00883_t_compare_cs_0": 1,
+    "x00885_t_compare_cs_0": 0,
+    "x00886_t_compare_cs_0": 1,
+    "x00887_t_compare_cs_0": 0,
+    "x00888_t_compare_cs_0": 0,
+    "x00889_t_compare_cs_0": 1,
+    "x00891_t_compare_cs_0": 1,
+    "x00892_t_compare_cs_0": 0,
+    "x00894_t_compare_cs_0": 1,
+    "x00895_t_compare_cs_0": 1,
+    "x00896_t_compare_cs_0": 1,
+    "x00897_t_compare_cs_0": 1,
+    "x00898_t_compare_cs_0": 1,
+    "x00900_t_compare_cs_0": 1,
+    "x00901_t_compare_cs_0": 1,
+    "x00902_t_compare_cs_0": 0,
+    "x00903_t_compare_cs_0": 0,
+    "x00905_t_compare_cs_0": 1,
+    "x00906_t_compare_cs_0": 0,
+    "x00908_t_compare_cs_0": 1,
+    "x00910_t_compare_cs_0": 1,
+    "x00911_t_compare_cs_0": 1,
+    "x00912_t_compare_cs_0": 1,
+    "x00913_t_compare_cs_0": 0,
+    "x00914_t_compare_cs_0": 0,
+    "x00916_t_compare_cs_0": 1,
+    "x00917_t_compare_cs_0": 1,
+    "x00918_t_compare_cs_0": 1,
+    "x00920_t_compare_cs_0": 0,
+    "x00924_t_compare_cs_0": 1,
+    "x00925_t_compare_cs_0": 0,
+    "x00926_t_compare_cs_0": 1,
+    "x00928_t_compare_cs_0": 0,
+    "x00929_t_compare_cs_0": 1,
+    "x00931_t_compare_cs_0": 0,
+    "x00932_t_compare_cs_0": 1,
+    "x00933_t_compare_cs_0": 0,
+    "x00934_t_compare_cs_0": 1,
+    "x00935_t_compare_cs_0": 1,
+    "x00936_t_compare_cs_0": 1,
+    "x00937_t_compare_cs_0": 0,
+    "x00939_t_compare_cs_0": 1,
+    "x00940_t_compare_cs_0": 0,
+    "x00942_t_compare_cs_0": 1,
+    "x00946_t_compare_cs_0": 1,
+    "x00949_t_compare_cs_0": 0,
+    "x00950_t_compare_cs_0": 0,
+    "x00951_t_compare_cs_0": 1,
+    "x00952_t_compare_cs_0": 0,
+    "x00953_t_compare_cs_0": 1,
+    "x00954_t_compare_cs_0": 1,
+    "x00955_t_compare_cs_0": 1,
+    "x00956_t_compare_cs_0": 0,
+    "x00958_t_compare_cs_0": 1,
+    "x00962_t_compare_cs_0": 1,
+    "x00965_t_compare_cs_0": 0,
+    "x00969_t_compare_cs_0": 1,
+    "x00970_t_compare_cs_0": 1,
+    "x00971_t_compare_cs_0": 0,
+    "x00972_t_compare_cs_0": 1,
+    "x00974_t_compare_cs_0": 1,
+    "x00975_t_compare_cs_0": 1,
+    "x00976_t_compare_cs_0": 1,
+    "x00977_t_compare_cs_0": 0,
+    "x00978_t_compare_cs_0": 1,
+    "x00979_t_compare_cs_0": 1,
+    "x00980_t_compare_cs_0": 0,
+    "x00981_t_compare_cs_0": 1,
+    "x00982_t_compare_cs_0": 1,
+    "x00986_t_compare_cs_0": 1,
+    "x00987_t_compare_cs_0": 1,
+    "x00988_t_compare_cs_0": 1,
+    "x00989_t_compare_cs_0": 0,
+    "x00990_t_compare_cs_0": 0,
+    "x00993_t_compare_cs_0": 1,
+    "x00994_t_compare_cs_0": 1,
+    "x00995_t_compare_cs_0": 0,
+    "x00996_t_compare_cs_0": 1,
+    "x00997_t_compare_cs_0": 0,
+    "x00998_t_compare_cs_0": 1,
+    "x01000_t_compare_cs_0": 0,
+    "x01001_t_compare_cs_0": 1,
+    "x01003_t_compare_cs_0": 1,
+    "x01005_t_compare_cs_0": 0,
+    "x01007_t_compare_cs_0": 0,
+    "x01008_t_compare_cs_0": 0,
+    "x01010_t_compare_cs_0": 1,
+    "x01011_t_compare_cs_0": 1,
+    "x01012_t_compare_cs_0": 0,
+    "x01013_t_compare_cs_0": 1,
+    "x01014_t_compare_cs_0": 1,
+    "x01015_t_compare_cs_0": 0,
+    "x01016_t_compare_cs_0": 0,
+    "x01018_t_compare_cs_0": 0,
+    "x01021_t_compare_cs_0": 0,
+    "x01022_t_compare_cs_0": 1,
+    "x01024_t_compare_cs_0": 1,
+    "x01026_t_compare_cs_0": 0,
+    "x01027_t_compare_cs_0": 1,
+    "x01029_t_compare_cs_0": 1,
+    "x01030_t_compare_cs_0": 1,
+    "x01031_t_compare_cs_0": 0,
+    "x01032_t_compare_cs_0": 1,
+    "x01033_t_compare_cs_0": 0,
+    "x01035_t_compare_cs_0": 1,
+    "x01039_t_compare_cs_0": 1,
+    "x01041_t_compare_cs_0": 1,
+    "x01042_t_compare_cs_0": 1,
+    "x01043_t_compare_cs_0": 0,
+    "x01045_t_compare_cs_0": 1,
+    "x01047_t_compare_cs_0": 0,
+    "x01048_t_compare_cs_0": 0,
+    "x01049_t_compare_cs_0": 1,
+    "x01052_t_compare_cs_0": 1,
+    "x01054_t_compare_cs_0": 1,
+    "x01056_t_compare_cs_0": 0,
+    "x01057_t_compare_cs_0": 1,
+    "x01058_t_compare_cs_0": 0,
+    "x01060_t_compare_cs_0": 1,
+    "x01061_t_compare_cs_0": 1,
+    "x01062_t_compare_cs_0": 0,
+    "x01064_t_compare_cs_0": 1,
+    "x01066_t_compare_cs_0": 0,
+    "x01067_t_compare_cs_0": 0,
+    "x01068_t_compare_cs_0": 0,
+    "x01069_t_compare_cs_0": 1,
+    "x01071_t_compare_cs_0": 1,
+    "x01072_t_compare_cs_0": 1,
+    "x01080_t_compare_cs_0": 1,
+    "x01081_t_compare_cs_0": 1,
+    "x01082_t_compare_cs_0": 1,
+    "x01085_t_compare_cs_0": 1,
+    "x01088_t_compare_cs_0": 0,
+    "x01089_t_compare_cs_0": 0,
+    "x01091_t_compare_cs_0": 1,
+    "x01095_t_compare_cs_0": 1,
+    "x01096_t_compare_cs_0": 1,
+    "x01098_t_compare_cs_0": 1,
+    "x01099_t_compare_cs_0": 1,
+    "x01100_t_compare_cs_0": 0,
+    "x01101_t_compare_cs_0": 1,
+    "x01102_t_compare_cs_0": 1,
+    "x01104_t_compare_cs_0": 1,
+    "x01105_t_compare_cs_0": 1,
+    "x01109_t_compare_cs_0": 1,
+    "x01110_t_compare_cs_0": 0,
+    "x01111_t_compare_cs_0": 1,
+    "x01112_t_compare_cs_0": 0,
+    "x01113_t_compare_cs_0": 1,
+    "x01114_t_compare_cs_0": 0,
+    "x01117_t_compare_cs_0": 0,
+    "x01119_t_compare_cs_0": 0,
+    "x01120_t_compare_cs_0": 0,
+    "x01122_t_compare_cs_0": 1,
+    "x01125_t_compare_cs_0": 1,
+    "x01126_t_compare_cs_0": 1,
+    "x01127_t_compare_cs_0": 1,
+    "x01128_t_compare_cs_0": 1,
+    "x01129_t_compare_cs_0": 0,
+    "x01130_t_compare_cs_0": 1,
+    "x01131_t_compare_cs_0": 1,
+    "x01132_t_compare_cs_0": 1,
+    "x01133_t_compare_cs_0": 0,
+    "x01135_t_compare_cs_0": 1,
+    "x01136_t_compare_cs_0": 1,
+    "x01137_t_compare_cs_0": 0,
+    "x01138_t_compare_cs_0": 0,
+    "x01139_t_compare_cs_0": 1,
+    "x01140_t_compare_cs_0": 1,
+    "x01141_t_compare_cs_0": 1,
+    "x01143_t_compare_cs_0": 1,
+    "x01144_t_compare_cs_0": 0,
+    "x01145_t_compare_cs_0": 1,
+    "x01146_t_compare_cs_0": 1,
+    "x01149_t_compare_cs_0": 1,
+    "x01150_t_compare_cs_0": 1,
+    "x01151_t_compare_cs_0": 1,
+    "x01152_t_compare_cs_0": 1,
+    "x01153_t_compare_cs_0": 0,
+    "x01154_t_compare_cs_0": 0,
+    "x01155_t_compare_cs_0": 0,
+    "x01157_t_compare_cs_0": 1,
+    "x01158_t_compare_cs_0": 1,
+    "x01159_t_compare_cs_0": 1,
+    "x01160_t_compare_cs_0": 1,
+    "x01161_t_compare_cs_0": 1,
+    "x01163_t_compare_cs_0": 1,
+    "x01164_t_compare_cs_0": 0,
+    "x01165_t_compare_cs_0": 0,
+    "x01167_t_compare_cs_0": 0,
+    "x01168_t_compare_cs_0": 1,
+    "x01169_t_compare_cs_0": 1,
+    "x01171_t_compare_cs_0": 1,
+    "x01172_t_compare_cs_0": 1,
+    "x01173_t_compare_cs_0": 1,
+    "x01175_t_compare_cs_0": 0,
+    "x01176_t_compare_cs_0": 0,
+    "x01178_t_compare_cs_0": 0,
+    "x01179_t_compare_cs_0": 0,
+    "x01180_t_compare_cs_0": 1,
+    "x01181_t_compare_cs_0": 1,
+    "x01182_t_compare_cs_0": 0,
+    "x01183_t_compare_cs_0": 1,
+    "x01184_t_compare_cs_0": 1,
+    "x01185_t_compare_cs_0": 0,
+    "x01187_t_compare_cs_0": 0,
+    "x01189_t_compare_cs_0": 0,
+    "x01190_t_compare_cs_0": 0,
+    "x01192_t_compare_cs_0": 0,
+    "x01195_t_compare_cs_0": 1,
+    "x01198_t_compare_cs_0": 1,
+    "x01199_t_compare_cs_0": 0,
+    "x01200_t_compare_cs_0": 0,
+    "x01202_t_compare_cs_0": 0,
+    "x01205_t_compare_cs_0": 1,
+    "x01211_t_compare_cs_0": 0,
+    "x01212_t_compare_cs_0": 1,
+    "x01213_t_compare_cs_0": 0,
+    "x01214_t_compare_cs_0": 0,
+    "x01215_t_compare_cs_0": 0,
+    "x01216_t_compare_cs_0": 0,
+    "x01217_t_compare_cs_0": 1,
+    "x01218_t_compare_cs_0": 1,
+    "x01219_t_compare_cs_0": 0,
+    "x01221_t_compare_cs_0": 1,
+    "x01222_t_compare_cs_0": 1,
+    "x01223_t_compare_cs_0": 1,
+    "x01224_t_compare_cs_0": 1,
+    "x01226_t_compare_cs_0": 0,
+    "x01227_t_compare_cs_0": 1,
+    "x01228_t_compare_cs_0": 0,
+    "x01229_t_compare_cs_0": 1,
+    "x01231_t_compare_cs_0": 1,
+    "x01232_t_compare_cs_0": 0,
+    "x01233_t_compare_cs_0": 0,
+    "x01234_t_compare_cs_0": 1,
+    "x01235_t_compare_cs_0": 1,
+    "x01236_t_compare_cs_0": 0,
+    "x01237_t_compare_cs_0": 0,
+    "x01240_t_compare_cs_0": 1,
+    "x01241_t_compare_cs_0": 1,
+    "x01242_t_compare_cs_0": 1,
+    "x01243_t_compare_cs_0": 1,
+    "x01244_t_compare_cs_0": 1,
+    "x01245_t_compare_cs_0": 0,
+    "x01246_t_compare_cs_0": 1,
+    "x01248_t_compare_cs_0": 1,
+    "x01249_t_compare_cs_0": 1,
+    "x01251_t_compare_cs_0": 0,
+    "x01252_t_compare_cs_0": 1,
+    "x01253_t_compare_cs_0": 0,
+    "x01255_t_compare_cs_0": 1,
+    "x01257_t_compare_cs_0": 0,
+    "x01259_t_compare_cs_0": 1,
+    "x01260_t_compare_cs_0": 0,
+    "x01261_t_compare_cs_0": 0,
+    "x01264_t_compare_cs_0": 1,
+    "x01265_t_compare_cs_0": 0,
+    "x01266_t_compare_cs_0": 1,
+    "x01268_t_compare_cs_0": 1,
+    "x01270_t_compare_cs_0": 0,
+    "x01271_t_compare_cs_0": 0,
+    "x01272_t_compare_cs_0": 1,
+    "x01273_t_compare_cs_0": 1,
+    "x01277_t_compare_cs_0": 0,
+    "x01278_t_compare_cs_0": 1,
+    "x01281_t_compare_cs_0": 1,
+    "x01282_t_compare_cs_0": 1,
+    "x01283_t_compare_cs_0": 1,
+    "x01285_t_compare_cs_0": 0,
+    "x01286_t_compare_cs_0": 1,
+    "x01288_t_compare_cs_0": 0,
+    "x01290_t_compare_cs_0": 1,
+    "x01291_t_compare_cs_0": 1,
+    "x01292_t_compare_cs_0": 1,
+    "x01296_t_compare_cs_0": 1,
+    "x01299_t_compare_cs_0": 1,
+    "x01301_t_compare_cs_0": 1,
+    "x01302_t_compare_cs_0": 0,
+    "x01303_t_compare_cs_0": 0,
+    "x01307_t_compare_cs_0": 1,
+    "x01308_t_compare_cs_0": 1,
+    "x01309_t_compare_cs_0": 0,
+    "x01310_t_compare_cs_0": 1,
+    "x01312_t_compare_cs_0": 0,
+    "x01313_t_compare_cs_0": 1,
+    "x01314_t_compare_cs_0": 0,
+    "x01315_t_compare_cs_0": 1,
+    "x01316_t_compare_cs_0": 1,
+    "x01317_t_compare_cs_0": 1,
+    "x01320_t_compare_cs_0": 0,
+    "x01321_t_compare_cs_0": 0,
+    "x01322_t_compare_cs_0": 1,
+    "x01323_t_compare_cs_0": 0,
+    "x01325_t_compare_cs_0": 1,
+    "x01328_t_compare_cs_0": 1,
+    "x01329_t_compare_cs_0": 0,
+    "x01332_t_compare_cs_0": 0,
+    "x01333_t_compare_cs_0": 1,
+    "x01334_t_compare_cs_0": 1,
+    "x01338_t_compare_cs_0": 0,
+    "x01339_t_compare_cs_0": 0,
+    "x01340_t_compare_cs_0": 1,
+    "x01342_t_compare_cs_0": 1,
+    "x01343_t_compare_cs_0": 0,
+    "x01344_t_compare_cs_0": 1,
+    "x01345_t_compare_cs_0": 1,
+    "x01346_t_compare_cs_0": 0,
+    "x01347_t_compare_cs_0": 1,
+    "x01349_t_compare_cs_0": 0,
+    "x01350_t_compare_cs_0": 1,
+    "x01351_t_compare_cs_0": 1,
+    "x01352_t_compare_cs_0": 0,
+    "x01353_t_compare_cs_0": 1,
+    "x01356_t_compare_cs_0": 1,
+    "x01358_t_compare_cs_0": 1,
+    "x01359_t_compare_cs_0": 1,
+    "x01361_t_compare_cs_0": 1,
+    "x01362_t_compare_cs_0": 1,
+    "x01363_t_compare_cs_0": 1,
+    "x01364_t_compare_cs_0": 0,
+    "x01365_t_compare_cs_0": 1,
+    "x01368_t_compare_cs_0": 0,
+    "x01369_t_compare_cs_0": 1,
+    "x01370_t_compare_cs_0": 1,
+    "x01372_t_compare_cs_0": 0,
+    "x01374_t_compare_cs_0": 0,
+    "x01375_t_compare_cs_0": 1,
+    "x01376_t_compare_cs_0": 1,
+    "x01377_t_compare_cs_0": 0,
+    "x01380_t_compare_cs_0": 1,
+    "x01381_t_compare_cs_0": 1,
+    "x01382_t_compare_cs_0": 0,
+    "x01385_t_compare_cs_0": 1,
+    "x01386_t_compare_cs_0": 1,
+    "x01387_t_compare_cs_0": 1,
+    "x01388_t_compare_cs_0": 0,
+    "x01390_t_compare_cs_0": 1,
+    "x01391_t_compare_cs_0": 1,
+    "x01393_t_compare_cs_0": 1,
+    "x01394_t_compare_cs_0": 1,
+    "x01395_t_compare_cs_0": 0,
+    "x01396_t_compare_cs_0": 0,
+    "x01397_t_compare_cs_0": 1,
+    "x01398_t_compare_cs_0": 1,
+    "x01401_t_compare_cs_0": 1,
+    "x01402_t_compare_cs_0": 1,
+    "x01403_t_compare_cs_0": 1,
+    "x01404_t_compare_cs_0": 0,
+    "x01405_t_compare_cs_0": 0,
+    "x01406_t_compare_cs_0": 1,
+    "x01407_t_compare_cs_0": 1,
+    "x01408_t_compare_cs_0": 1,
+    "x01409_t_compare_cs_0": 0,
+    "x01410_t_compare_cs_0": 1,
+    "x01412_t_compare_cs_0": 1,
+    "x01413_t_compare_cs_0": 1,
+    "x01414_t_compare_cs_0": 0,
+    "x01415_t_compare_cs_0": 0,
+    "x01416_t_compare_cs_0": 1,
+    "x01417_t_compare_cs_0": 1,
+    "x01418_t_compare_cs_0": 0,
+    "x01419_t_compare_cs_0": 1,
+    "x01420_t_compare_cs_0": 1,
+    "x01421_t_compare_cs_0": 0,
+    "x01423_t_compare_cs_0": 1,
+    "x01427_t_compare_cs_0": 1,
+    "x01428_t_compare_cs_0": 1,
+    "x01430_t_compare_cs_0": 0,
+    "x01434_t_compare_cs_0": 0,
+    "x01435_t_compare_cs_0": 1,
+    "x01437_t_compare_cs_0": 0,
+    "x01438_t_compare_cs_0": 0,
+    "x01441_t_compare_cs_0": 1,
+    "x01442_t_compare_cs_0": 1,
+    "x01444_t_compare_cs_0": 1,
+    "x01445_t_compare_cs_0": 1,
+    "x01446_t_compare_cs_0": 1,
+    "x01447_t_compare_cs_0": 0,
+    "x01448_t_compare_cs_0": 1,
+    "x01449_t_compare_cs_0": 1,
+    "x01450_t_compare_cs_0": 0,
+    "x01452_t_compare_cs_0": 0,
+    "x01455_t_compare_cs_0": 1,
+    "x01457_t_compare_cs_0": 1,
+    "x01458_t_compare_cs_0": 1,
+    "x01459_t_compare_cs_0": 1,
+    "x01460_t_compare_cs_0": 1,
+    "x01461_t_compare_cs_0": 0,
+    "x01462_t_compare_cs_0": 1,
+    "x01463_t_compare_cs_0": 1,
+    "x01464_t_compare_cs_0": 1,
+    "x01465_t_compare_cs_0": 0,
+    "x01466_t_compare_cs_0": 1,
+    "x01468_t_compare_cs_0": 1,
+    "x01469_t_compare_cs_0": 1,
+    "x01472_t_compare_cs_0": 0,
+    "x01473_t_compare_cs_0": 1,
+    "x01474_t_compare_cs_0": 1,
+    "x01476_t_compare_cs_0": 1,
+    "x01478_t_compare_cs_0": 1,
+    "x01479_t_compare_cs_0": 0,
+    "x01480_t_compare_cs_0": 1,
+    "x01481_t_compare_cs_0": 0,
+    "x01482_t_compare_cs_0": 1,
+    "x01483_t_compare_cs_0": 0,
+    "x01484_t_compare_cs_0": 1,
+    "x01485_t_compare_cs_0": 0,
+    "x01486_t_compare_cs_0": 1,
+    "x01487_t_compare_cs_0": 0,
+    "x01488_t_compare_cs_0": 0,
+    "x01489_t_compare_cs_0": 1,
+    "x01490_t_compare_cs_0": 0,
+    "x01491_t_compare_cs_0": 1,
+    "x01492_t_compare_cs_0": 0,
+    "x01495_t_compare_cs_0": 0,
+    "x01497_t_compare_cs_0": 1,
+    "x01498_t_compare_cs_0": 0,
+    "s00010_t_compare_cs_0": 0,
+    "s00021_t_compare_cs_0": 1,
+    "s00036_t_compare_cs_0": 1,
+    "s00040_t_compare_cs_0": 1,
+    "s00046_t_compare_cs_0": 0,
+    "s00073_t_compare_cs_0": 1,
+    "s00077_t_compare_cs_0": 1,
+    "s00080_t_compare_cs_0": 0,
+    "s00101_t_compare_cs_0": 1,
+    "s00114_t_compare_cs_0": 0,
+    "s00137_t_compare_cs_0": 1,
+    "s00152_t_compare_cs_0": 0,
+    "s00155_t_compare_cs_0": 1,
+    "s00157_t_compare_cs_0": 1,
+    "s00168_t_compare_cs_0": 1,
+    "s00170_t_compare_cs_0": 1,
+    "s00172_t_compare_cs_0": 0,
+    "s00189_t_compare_cs_0": 0,
+    "s00191_t_compare_cs_0": 0,
+    "s00221_t_compare_cs_0": 0,
+    "s00222_t_compare_cs_0": 1,
+    "s00231_t_compare_cs_0": 1,
+    "s00235_t_compare_cs_0": 1,
+    "s00248_t_compare_cs_0": 1,
+    "s00249_t_compare_cs_0": 0,
+    "s00255_t_compare_cs_0": 1,
+    "s00266_t_compare_cs_0": 0,
+    "s00276_t_compare_cs_0": 1,
+    "s00307_t_compare_cs_0": 1,
+    "s00313_t_compare_cs_0": 1,
+    "s00328_t_compare_cs_0": 1,
+    "s00343_t_compare_cs_0": 1,
+    "s00359_t_compare_cs_0": 0,
+    "s00361_t_compare_cs_0": 1,
+    "s00362_t_compare_cs_0": 1,
+    "s00370_t_compare_cs_0": 1,
+    "s00371_t_compare_cs_0": 0,
+    "s00385_t_compare_cs_0": 0,
+    "s00414_t_compare_cs_0": 0,
+    "s00428_t_compare_cs_0": 0,
+    "s00486_t_compare_cs_0": 1,
+    "s00493_t_compare_cs_0": 1,
+    "s00507_t_compare_cs_0": 0,
+    "s00510_t_compare_cs_0": 0,
+    "s00514_t_compare_cs_0": 1,
+    "s00518_t_compare_cs_0": 0,
+    "s00522_t_compare_cs_0": 1,
+    "s00525_t_compare_cs_0": 1,
+    "s00544_t_compare_cs_0": 1,
+    "s00570_t_compare_cs_0": 0,
+    "s00585_t_compare_cs_0": 1,
+    "s00598_t_compare_cs_0": 1,
+    "s00599_t_compare_cs_0": 0,
+    "s00617_t_compare_cs_0": 0,
+    "s00620_t_compare_cs_0": 0,
+    "s00624_t_compare_cs_0": 1,
+    "s00641_t_compare_cs_0": 1,
+    "s00670_t_compare_cs_0": 0,
+    "s00674_t_compare_cs_0": 1,
+    "s00690_t_compare_cs_0": 0,
+    "s00736_t_compare_cs_0": 1,
+    "s00779_t_compare_cs_0": 1,
+    "s00782_t_compare_cs_0": 1,
+    "s00790_t_compare_cs_0": 0,
+    "s00793_t_compare_cs_0": 1,
+    "s00818_t_compare_cs_0": 0,
+    "s00826_t_compare_cs_0": 1,
+    "s00848_t_compare_cs_0": 1,
+    "s00849_t_compare_cs_0": 0,
+    "s00864_t_compare_cs_0": 0,
+    "s00883_t_compare_cs_0": 1,
+    "s00916_t_compare_cs_0": 0,
+    "s00919_t_compare_cs_0": 0,
+    "s00926_t_compare_cs_0": 1,
+    "s00932_t_compare_cs_0": 1,
+    "s00943_t_compare_cs_0": 1,
+    "s00946_t_compare_cs_0": 1,
+    "s00962_t_compare_cs_0": 1,
+    "s00983_t_compare_cs_0": 0,
+    "s00993_t_compare_cs_0": 0,
+    "s00999_t_compare_cs_0": 1,
+    "s01007_t_compare_cs_0": 1,
+    "s01014_t_compare_cs_0": 1,
+    "s01038_t_compare_cs_0": 1,
+    "s01058_t_compare_cs_0": 0,
+    "s01066_t_compare_cs_0": 1,
+    "s01078_t_compare_cs_0": 0,
+    "s01085_t_compare_cs_0": 1,
+    "s01094_t_compare_cs_0": 0,
+    "s01098_t_compare_cs_0": 0,
+    "s01100_t_compare_cs_0": 1,
+    "s01108_t_compare_cs_0": 0,
+    "s01122_t_compare_cs_0": 1,
+    "s01124_t_compare_cs_0": 1,
+    "s01129_t_compare_cs_0": 1,
+    "s01136_t_compare_cs_0": 1,
+    "s01154_t_compare_cs_0": 0,
+    "s01156_t_compare_cs_0": 1,
+    "s01165_t_compare_cs_0": 1,
+    "s01171_t_compare_cs_0": 0,
+    "s01179_t_compare_cs_0": 0,
+    "s01224_t_compare_cs_0": 0,
+    "s01238_t_compare_cs_0": 0,
+    "s01246_t_compare_cs_0": 1,
+    "s01264_t_compare_cs_0": 1,
+    "s01286_t_compare_cs_0": 0,
+    "s01293_t_compare_cs_0": 0,
+    "s01307_t_compare_cs_0": 1,
+    "s01309_t_compare_cs_0": 1,
+    "s01315_t_compare_cs_0": 1,
+    "s01322_t_compare_cs_0": 0,
+    "s01325_t_compare_cs_0": 1,
+    "s01336_t_compare_cs_0": 0,
+    "s01360_t_compare_cs_0": 1,
+    "s01387_t_compare_cs_0": 1,
+    "s01390_t_compare_cs_0": 1,
+    "s01400_t_compare_cs_0": 1,
+    "s01409_t_compare_cs_0": 1,
+    "s01411_t_compare_cs_0": 1,
+    "s01419_t_compare_cs_0": 1,
+    "s01424_t_compare_cs_0": 1,
+    "s01439_t_compare_cs_0": 1,
+    "s01451_t_compare_cs_0": 1,
+    "s01454_t_compare_cs_0": 1,
+    "s01461_t_compare_cs_0": 0,
+    "s01469_t_compare_cs_0": 1,
+    "s01475_t_compare_cs_0": 1,
+    "s01480_t_compare_cs_0": 1,
+    "s01482_t_compare_cs_0": 0,
+    "s01487_t_compare_cs_0": 1,
+    "s01489_t_compare_cs_0": 0,
+    "s01495_t_compare_cs_0": 1,
+    "s01521_t_compare_cs_0": 1,
+    "s01523_t_compare_cs_0": 0,
+    "s01546_t_compare_cs_0": 1,
+    "s01557_t_compare_cs_0": 0,
+    "s01581_t_compare_cs_0": 0,
+    "s01588_t_compare_cs_0": 0,
+    "s01590_t_compare_cs_0": 1,
+    "s01592_t_compare_cs_0": 0,
+    "s01611_t_compare_cs_0": 1,
+    "s01617_t_compare_cs_0": 1,
+    "s01653_t_compare_cs_0": 1,
+    "s01666_t_compare_cs_0": 1,
+    "s01697_t_compare_cs_0": 1,
+    "s01699_t_compare_cs_0": 0,
+    "s01704_t_compare_cs_0": 1,
+    "s01711_t_compare_cs_0": 1,
+    "s01719_t_compare_cs_0": 1,
+    "s01731_t_compare_cs_0": 0,
+    "s01740_t_compare_cs_0": 0,
+    "s01742_t_compare_cs_0": 0,
+    "s01751_t_compare_cs_0": 1,
+    "s01777_t_compare_cs_0": 0,
+    "s01803_t_compare_cs_0": 1,
+    "s01807_t_compare_cs_0": 1,
+    "s01828_t_compare_cs_0": 1,
+    "s01832_t_compare_cs_0": 1,
+    "s01837_t_compare_cs_0": 0,
+    "s01845_t_compare_cs_0": 1,
+    "s01855_t_compare_cs_0": 1,
+    "s01887_t_compare_cs_0": 1,
+    "s01890_t_compare_cs_0": 1,
+    "s01893_t_compare_cs_0": 1,
+    "s01894_t_compare_cs_0": 1,
+    "s01897_t_compare_cs_0": 0,
+    "s01902_t_compare_cs_0": 1,
+    "s01905_t_compare_cs_0": 0,
+    "s01911_t_compare_cs_0": 0,
+    "s01937_t_compare_cs_0": 0,
+    "s01955_t_compare_cs_0": 1,
+    "s01965_t_compare_cs_0": 0,
+    "s01976_t_compare_cs_0": 1,
+    "s01978_t_compare_cs_0": 1,
+    "s01982_t_compare_cs_0": 1,
+    "s01992_t_compare_cs_0": 1,
+    "s02004_t_compare_cs_0": 1,
+    "s02019_t_compare_cs_0": 1,
+    "s02028_t_compare_cs_0": 0,
+    "s02036_t_compare_cs_0": 0,
+    "s02047_t_compare_cs_0": 0,
+    "s02083_t_compare_cs_0": 0,
+    "s02086_t_compare_cs_0": 1,
+    "s02095_t_compare_cs_0": 1,
+    "s02110_t_compare_cs_0": 0,
+    "s02112_t_compare_cs_0": 1,
+    "s02139_t_compare_cs_0": 1,
+    "s02143_t_compare_cs_0": 1,
+    "s02159_t_compare_cs_0": 1,
+    "s02177_t_compare_cs_0": 0,
+    "s02182_t_compare_cs_0": 0,
+    "s02191_t_compare_cs_0": 0,
+    "s02197_t_compare_cs_0": 1,
+    "s02202_t_compare_cs_0": 1,
+    "s02206_t_compare_cs_0": 0,
+    "s02213_t_compare_cs_0": 1,
+    "s02223_t_compare_cs_0": 0,
+    "s02229_t_compare_cs_0": 1,
+    "s02241_t_compare_cs_0": 1,
+    "s02262_t_compare_cs_0": 0,
+    "s02263_t_compare_cs_0": 1,
+    "s02271_t_compare_cs_0": 1,
+    "s02282_t_compare_cs_0": 0,
+    "s02292_t_compare_cs_0": 1,
+    "s02325_t_compare_cs_0": 0,
+    "s02336_t_compare_cs_0": 1,
+    "s02340_t_compare_cs_0": 1,
+    "s02345_t_compare_cs_0": 1,
+    "s02361_t_compare_cs_0": 1,
+    "s02366_t_compare_cs_0": 0,
+    "s02371_t_compare_cs_0": 0,
+    "s02379_t_compare_cs_0": 1,
+    "s02386_t_compare_cs_0": 1,
+    "s02389_t_compare_cs_0": 1,
+    "s02391_t_compare_cs_0": 1,
+    "s02423_t_compare_cs_0": 0,
+    "s02425_t_compare_cs_0": 0,
+    "s02435_t_compare_cs_0": 1,
+    "s02451_t_compare_cs_0": 1,
+    "s02462_t_compare_cs_0": 0,
+    "s02471_t_compare_cs_0": 1,
+    "s02480_t_compare_cs_0": 1,
+    "s02496_t_compare_cs_0": 0,
+    "s02506_t_compare_cs_0": 1,
+    "s02511_t_compare_cs_0": 1,
+    "s02524_t_compare_cs_0": 0,
+    "s02533_t_compare_cs_0": 0,
+    "s02551_t_compare_cs_0": 1,
+    "s02569_t_compare_cs_0": 1,
+    "s02593_t_compare_cs_0": 0,
+    "s02598_t_compare_cs_0": 0,
+    "s02658_t_compare_cs_0": 1,
+    "s02659_t_compare_cs_0": 1,
+    "s02664_t_compare_cs_0": 0,
+    "s02669_t_compare_cs_0": 1,
+    "s02671_t_compare_cs_0": 0,
+    "s02690_t_compare_cs_0": 1,
+    "s02695_t_compare_cs_0": 0,
+    "s02698_t_compare_cs_0": 0,
+    "s02720_t_compare_cs_0": 0,
+    "s02747_t_compare_cs_0": 0,
+    "s02767_t_compare_cs_0": 0,
+    "s02780_t_compare_cs_0": 0,
+    "s02802_t_compare_cs_0": 1,
+    "s02806_t_compare_cs_0": 1,
+    "s02811_t_compare_cs_0": 0,
+    "s02812_t_compare_cs_0": 0,
+    "s02819_t_compare_cs_0": 0,
+    "s02833_t_compare_cs_0": 0,
+    "s02851_t_compare_cs_0": 1,
+    "s02854_t_compare_cs_0": 1,
+    "s02860_t_compare_cs_0": 1,
+    "s02871_t_compare_cs_0": 1,
+    "s02946_t_compare_cs_0": 1,
+    "s02948_t_compare_cs_0": 0,
+    "s02969_t_compare_cs_0": 1,
+    "s02977_t_compare_cs_0": 1,
+    "s02982_t_compare_cs_0": 0,
+    "s02989_t_compare_cs_0": 0,
+    "s02991_t_compare_cs_0": 0,
+    "s03012_t_compare_cs_0": 0,
+    "s03015_t_compare_cs_0": 1,
+    "s03033_t_compare_cs_0": 1,
+    "s03069_t_compare_cs_0": 0,
+    "s03071_t_compare_cs_0": 1,
+    "s03079_t_compare_cs_0": 0,
+    "s03085_t_compare_cs_0": 0,
+    "s03139_t_compare_cs_0": 1,
+    "s03148_t_compare_cs_0": 0,
+    "s03187_t_compare_cs_0": 1,
+    "s03198_t_compare_cs_0": 1,
+    "s03207_t_compare_cs_0": 1,
+    "s03224_t_compare_cs_0": 1,
+    "s03235_t_compare_cs_0": 1,
+    "s03239_t_compare_cs_0": 1,
+    "s03242_t_compare_cs_0": 0,
+    "s03255_t_compare_cs_0": 1,
+    "s03261_t_compare_cs_0": 1,
+    "s03265_t_compare_cs_0": 1,
+    "s03279_t_compare_cs_0": 0,
+    "s03293_t_compare_cs_0": 0,
+    "s03302_t_compare_cs_0": 0,
+    "s03322_t_compare_cs_0": 0,
+    "s03328_t_compare_cs_0": 0,
+    "s03352_t_compare_cs_0": 1,
+    "s03380_t_compare_cs_0": 0,
+    "s03390_t_compare_cs_0": 1,
+    "s03391_t_compare_cs_0": 1,
+    "s03397_t_compare_cs_0": 1,
+    "s03407_t_compare_cs_0": 1,
+    "s03419_t_compare_cs_0": 1,
+    "s03431_t_compare_cs_0": 0,
+    "s03434_t_compare_cs_0": 1,
+    "s03439_t_compare_cs_0": 0,
+    "s03444_t_compare_cs_0": 1,
+    "s03475_t_compare_cs_0": 1,
+    "s03479_t_compare_cs_0": 1,
+    "s03484_t_compare_cs_0": 1,
+    "s03490_t_compare_cs_0": 0,
+    "s03512_t_compare_cs_0": 1,
+    "s03520_t_compare_cs_0": 0,
+    "s03521_t_compare_cs_0": 0,
+    "s03526_t_compare_cs_0": 1,
+    "s03527_t_compare_cs_0": 1,
+    "s03530_t_compare_cs_0": 1,
+    "s03538_t_compare_cs_0": 0,
+    "s03539_t_compare_cs_0": 1,
+    "s03560_t_compare_cs_0": 0,
+    "s03617_t_compare_cs_0": 0,
+    "s03629_t_compare_cs_0": 0,
+    "s03639_t_compare_cs_0": 1,
+    "s03640_t_compare_cs_0": 1,
+    "s03641_t_compare_cs_0": 1,
+    "s03651_t_compare_cs_0": 1,
+    "s03661_t_compare_cs_0": 1,
+    "s03664_t_compare_cs_0": 1,
+    "s03679_t_compare_cs_0": 1,
+    "s03683_t_compare_cs_0": 1,
+    "s03718_t_compare_cs_0": 0,
+    "s03729_t_compare_cs_0": 1,
+    "s03730_t_compare_cs_0": 0,
+    "s03731_t_compare_cs_0": 1,
+    "s03744_t_compare_cs_0": 0,
+    "s03754_t_compare_cs_0": 0,
+    "s03766_t_compare_cs_0": 1,
+    "s03774_t_compare_cs_0": 1,
+    "s03801_t_compare_cs_0": 1,
+    "s03810_t_compare_cs_0": 1,
+    "s03812_t_compare_cs_0": 0,
+    "s03820_t_compare_cs_0": 1,
+    "s03829_t_compare_cs_0": 1,
+    "s03831_t_compare_cs_0": 1,
+    "s03845_t_compare_cs_0": 0,
+    "s03855_t_compare_cs_0": 1,
+    "s03857_t_compare_cs_0": 0,
+    "s03859_t_compare_cs_0": 0,
+    "s03860_t_compare_cs_0": 1,
+    "s03862_t_compare_cs_0": 1,
+    "s03871_t_compare_cs_0": 1,
+    "s03872_t_compare_cs_0": 1,
+    "s03877_t_compare_cs_0": 1,
+    "s03888_t_compare_cs_0": 0,
+    "s03890_t_compare_cs_0": 1,
+    "s03898_t_compare_cs_0": 1,
+    "s03903_t_compare_cs_0": 0,
+    "s03916_t_compare_cs_0": 1,
+    "s03931_t_compare_cs_0": 0,
+    "s03937_t_compare_cs_0": 0,
+    "s03941_t_compare_cs_0": 0,
+    "s03962_t_compare_cs_0": 1,
+    "s03968_t_compare_cs_0": 1,
+    "s03970_t_compare_cs_0": 1,
+    "s03975_t_compare_cs_0": 0,
+    "s03989_t_compare_cs_0": 0,
+    "s03999_t_compare_cs_0": 1
+  },
+  "held_out_conflict": {
+    "n_conflict": 432,
+    "conflict_pct": 95.83,
+    "conflict_intended_answers": {
+      "yes": 0,
+      "no": 432
+    },
+    "non_conflict": {
+      "n": 1568,
+      "pct": 94.96
+    },
+    "non_conflict_yes": {
+      "n": 957,
+      "pct": 92.06
+    },
+    "non_conflict_no": {
+      "n": 611,
+      "pct": 99.51
+    },
+    "by_rule": {
+      "cmp_left_ignore_color": 365,
+      "cmp_left_ignore_shape": 89
+    }
+  },
+  "diagnostics": {
+    "relevant_edit": {
+      "true_yes": {
+        "n": 573,
+        "correct": 444
+      },
+      "true_no": {
+        "n": 820,
+        "correct": 520
+      },
+      "auc": 0.77853,
+      "margins": {
+        "x00000_t_compare_cs_0__rel": [
+          1.29749,
+          "yes"
+        ],
+        "x00001_t_compare_cs_0__rel": [
+          0.16598,
+          "no"
+        ],
+        "x00002_t_compare_cs_0__rel": [
+          -0.56299,
+          "yes"
+        ],
+        "x00003_t_compare_cs_0__rel": [
+          2.6103,
+          "yes"
+        ],
+        "x00006_t_compare_cs_0__rel": [
+          0.65543,
+          "yes"
+        ],
+        "x00007_t_compare_cs_0__rel": [
+          -0.07337,
+          "no"
+        ],
+        "x00008_t_compare_cs_0__rel": [
+          1.23913,
+          "yes"
+        ],
+        "x00009_t_compare_cs_0__rel": [
+          3.76913,
+          "yes"
+        ],
+        "x00010_t_compare_cs_0__rel": [
+          1.76009,
+          "no"
+        ],
+        "x00011_t_compare_cs_0__rel": [
+          1.31549,
+          "no"
+        ],
+        "x00012_t_compare_cs_0__rel": [
+          -0.35413,
+          "yes"
+        ],
+        "x00014_t_compare_cs_0__rel": [
+          0.03345,
+          "yes"
+        ],
+        "x00015_t_compare_cs_0__rel": [
+          -0.01568,
+          "yes"
+        ],
+        "x00016_t_compare_cs_0__rel": [
+          2.21202,
+          "no"
+        ],
+        "x00017_t_compare_cs_0__rel": [
+          -0.02856,
+          "yes"
+        ],
+        "x00018_t_compare_cs_0__rel": [
+          -0.375,
+          "no"
+        ],
+        "x00019_t_compare_cs_0__rel": [
+          0.11757,
+          "yes"
+        ],
+        "x00021_t_compare_cs_0__rel": [
+          -0.48687,
+          "yes"
+        ],
+        "x00022_t_compare_cs_0__rel": [
+          -1.05664,
+          "yes"
+        ],
+        "x00023_t_compare_cs_0__rel": [
+          -3.5131,
+          "no"
+        ],
+        "x00025_t_compare_cs_0__rel": [
+          0.76168,
+          "no"
+        ],
+        "x00026_t_compare_cs_0__rel": [
+          -0.3125,
+          "yes"
+        ],
+        "x00027_t_compare_cs_0__rel": [
+          1.46735,
+          "yes"
+        ],
+        "x00028_t_compare_cs_0__rel": [
+          1.13093,
+          "no"
+        ],
+        "x00030_t_compare_cs_0__rel": [
+          0.19967,
+          "yes"
+        ],
+        "x00031_t_compare_cs_0__rel": [
+          -1.71875,
+          "yes"
+        ],
+        "x00033_t_compare_cs_0__rel": [
+          0.82139,
+          "no"
+        ],
+        "x00034_t_compare_cs_0__rel": [
+          -0.96725,
+          "no"
+        ],
+        "x00035_t_compare_cs_0__rel": [
+          2.7477,
+          "yes"
+        ],
+        "x00037_t_compare_cs_0__rel": [
+          1.45996,
+          "yes"
+        ],
+        "x00038_t_compare_cs_0__rel": [
+          -0.57095,
+          "no"
+        ],
+        "x00039_t_compare_cs_0__rel": [
+          0.58894,
+          "yes"
+        ],
+        "x00040_t_compare_cs_0__rel": [
+          -2.88142,
+          "no"
+        ],
+        "x00042_t_compare_cs_0__rel": [
+          1.125,
+          "no"
+        ],
+        "x00044_t_compare_cs_0__rel": [
+          1.95099,
+          "yes"
+        ],
+        "x00047_t_compare_cs_0__rel": [
+          -0.315,
+          "no"
+        ],
+        "x00049_t_compare_cs_0__rel": [
+          0.43651,
+          "yes"
+        ],
+        "x00051_t_compare_cs_0__rel": [
+          0.01639,
+          "no"
+        ],
+        "x00052_t_compare_cs_0__rel": [
+          1.30332,
+          "yes"
+        ],
+        "x00053_t_compare_cs_0__rel": [
+          -5.83437,
+          "no"
+        ],
+        "x00054_t_compare_cs_0__rel": [
+          -0.8545,
+          "no"
+        ],
+        "x00055_t_compare_cs_0__rel": [
+          -2.17949,
+          "no"
+        ],
+        "x00056_t_compare_cs_0__rel": [
+          -1.09714,
+          "no"
+        ],
+        "x00057_t_compare_cs_0__rel": [
+          2.16254,
+          "yes"
+        ],
+        "x00058_t_compare_cs_0__rel": [
+          -0.62087,
+          "no"
+        ],
+        "x00059_t_compare_cs_0__rel": [
+          0.58347,
+          "yes"
+        ],
+        "x00060_t_compare_cs_0__rel": [
+          -1.77948,
+          "no"
+        ],
+        "x00062_t_compare_cs_0__rel": [
+          0.38123,
+          "no"
+        ],
+        "x00063_t_compare_cs_0__rel": [
+          0.02353,
+          "no"
+        ],
+        "x00064_t_compare_cs_0__rel": [
+          -1.42187,
+          "no"
+        ],
+        "x00066_t_compare_cs_0__rel": [
+          2.67151,
+          "yes"
+        ],
+        "x00068_t_compare_cs_0__rel": [
+          1.52505,
+          "no"
+        ],
+        "x00070_t_compare_cs_0__rel": [
+          -5.91602,
+          "no"
+        ],
+        "x00072_t_compare_cs_0__rel": [
+          0.23019,
+          "yes"
+        ],
+        "x00073_t_compare_cs_0__rel": [
+          -3.21929,
+          "no"
+        ],
+        "x00075_t_compare_cs_0__rel": [
+          0.78326,
+          "yes"
+        ],
+        "x00076_t_compare_cs_0__rel": [
+          0.95312,
+          "yes"
+        ],
+        "x00080_t_compare_cs_0__rel": [
+          2.03759,
+          "yes"
+        ],
+        "x00081_t_compare_cs_0__rel": [
+          -0.54189,
+          "no"
+        ],
+        "x00084_t_compare_cs_0__rel": [
+          -0.43238,
+          "no"
+        ],
+        "x00085_t_compare_cs_0__rel": [
+          2.5605,
+          "yes"
+        ],
+        "x00087_t_compare_cs_0__rel": [
+          -0.31421,
+          "no"
+        ],
+        "x00090_t_compare_cs_0__rel": [
+          0.18579,
+          "yes"
+        ],
+        "x00091_t_compare_cs_0__rel": [
+          1.48438,
+          "yes"
+        ],
+        "x00093_t_compare_cs_0__rel": [
+          0.29933,
+          "no"
+        ],
+        "x00094_t_compare_cs_0__rel": [
+          0.96776,
+          "yes"
+        ],
+        "x00095_t_compare_cs_0__rel": [
+          1.83888,
+          "yes"
+        ],
+        "x00096_t_compare_cs_0__rel": [
+          -1.93497,
+          "no"
+        ],
+        "x00097_t_compare_cs_0__rel": [
+          0.3293,
+          "yes"
+        ],
+        "x00099_t_compare_cs_0__rel": [
+          1.45312,
+          "no"
+        ],
+        "x00100_t_compare_cs_0__rel": [
+          1.90523,
+          "yes"
+        ],
+        "x00101_t_compare_cs_0__rel": [
+          -2.00935,
+          "no"
+        ],
+        "x00102_t_compare_cs_0__rel": [
+          -1.00298,
+          "yes"
+        ],
+        "x00103_t_compare_cs_0__rel": [
+          2.07016,
+          "yes"
+        ],
+        "x00104_t_compare_cs_0__rel": [
+          -3.33115,
+          "no"
+        ],
+        "x00105_t_compare_cs_0__rel": [
+          -0.70031,
+          "no"
+        ],
+        "x00106_t_compare_cs_0__rel": [
+          0.62476,
+          "yes"
+        ],
+        "x00109_t_compare_cs_0__rel": [
+          4.16479,
+          "yes"
+        ],
+        "x00111_t_compare_cs_0__rel": [
+          -0.1906,
+          "no"
+        ],
+        "x00112_t_compare_cs_0__rel": [
+          -0.76784,
+          "no"
+        ],
+        "x00113_t_compare_cs_0__rel": [
+          0.68701,
+          "no"
+        ],
+        "x00114_t_compare_cs_0__rel": [
+          -4.89938,
+          "no"
+        ],
+        "x00116_t_compare_cs_0__rel": [
+          2.04222,
+          "yes"
+        ],
+        "x00117_t_compare_cs_0__rel": [
+          -3.23675,
+          "no"
+        ],
+        "x00119_t_compare_cs_0__rel": [
+          0.94187,
+          "no"
+        ],
+        "x00121_t_compare_cs_0__rel": [
+          0.45312,
+          "no"
+        ],
+        "x00122_t_compare_cs_0__rel": [
+          0.73374,
+          "yes"
+        ],
+        "x00123_t_compare_cs_0__rel": [
+          -0.26031,
+          "yes"
+        ],
+        "x00124_t_compare_cs_0__rel": [
+          0.80566,
+          "yes"
+        ],
+        "x00125_t_compare_cs_0__rel": [
+          0.52273,
+          "no"
+        ],
+        "x00128_t_compare_cs_0__rel": [
+          -4.83736,
+          "no"
+        ],
+        "x00129_t_compare_cs_0__rel": [
+          -0.51883,
+          "no"
+        ],
+        "x00130_t_compare_cs_0__rel": [
+          -0.3753,
+          "yes"
+        ],
+        "x00131_t_compare_cs_0__rel": [
+          1.08282,
+          "yes"
+        ],
+        "x00132_t_compare_cs_0__rel": [
+          1.0018,
+          "no"
+        ],
+        "x00134_t_compare_cs_0__rel": [
+          -0.67464,
+          "no"
+        ],
+        "x00135_t_compare_cs_0__rel": [
+          -2.85744,
+          "no"
+        ],
+        "x00137_t_compare_cs_0__rel": [
+          3.4375,
+          "no"
+        ],
+        "x00138_t_compare_cs_0__rel": [
+          0.09768,
+          "yes"
+        ],
+        "x00140_t_compare_cs_0__rel": [
+          -1.00581,
+          "yes"
+        ],
+        "x00141_t_compare_cs_0__rel": [
+          1.85704,
+          "no"
+        ],
+        "x00144_t_compare_cs_0__rel": [
+          -0.01553,
+          "no"
+        ],
+        "x00146_t_compare_cs_0__rel": [
+          1.23239,
+          "yes"
+        ],
+        "x00150_t_compare_cs_0__rel": [
+          0.72194,
+          "yes"
+        ],
+        "x00151_t_compare_cs_0__rel": [
+          -2.29208,
+          "no"
+        ],
+        "x00153_t_compare_cs_0__rel": [
+          -0.28714,
+          "no"
+        ],
+        "x00155_t_compare_cs_0__rel": [
+          4.23039,
+          "yes"
+        ],
+        "x00156_t_compare_cs_0__rel": [
+          3.38645,
+          "yes"
+        ],
+        "x00158_t_compare_cs_0__rel": [
+          1.22706,
+          "no"
+        ],
+        "x00159_t_compare_cs_0__rel": [
+          2.15266,
+          "no"
+        ],
+        "x00160_t_compare_cs_0__rel": [
+          0.02827,
+          "no"
+        ],
+        "x00161_t_compare_cs_0__rel": [
+          0.84109,
+          "no"
+        ],
+        "x00164_t_compare_cs_0__rel": [
+          -0.76238,
+          "no"
+        ],
+        "x00165_t_compare_cs_0__rel": [
+          -2.05959,
+          "no"
+        ],
+        "x00166_t_compare_cs_0__rel": [
+          3.79688,
+          "no"
+        ],
+        "x00168_t_compare_cs_0__rel": [
+          -0.49214,
+          "no"
+        ],
+        "x00169_t_compare_cs_0__rel": [
+          1.46875,
+          "yes"
+        ],
+        "x00170_t_compare_cs_0__rel": [
+          1.03498,
+          "yes"
+        ],
+        "x00171_t_compare_cs_0__rel": [
+          1.03174,
+          "yes"
+        ],
+        "x00172_t_compare_cs_0__rel": [
+          -1.71875,
+          "no"
+        ],
+        "x00173_t_compare_cs_0__rel": [
+          0.69123,
+          "yes"
+        ],
+        "x00174_t_compare_cs_0__rel": [
+          0.33862,
+          "no"
+        ],
+        "x00175_t_compare_cs_0__rel": [
+          3.72575,
+          "yes"
+        ],
+        "x00176_t_compare_cs_0__rel": [
+          -0.38693,
+          "no"
+        ],
+        "x00177_t_compare_cs_0__rel": [
+          0.38525,
+          "yes"
+        ],
+        "x00178_t_compare_cs_0__rel": [
+          -1.30901,
+          "no"
+        ],
+        "x00179_t_compare_cs_0__rel": [
+          1.13856,
+          "yes"
+        ],
+        "x00181_t_compare_cs_0__rel": [
+          2.31381,
+          "yes"
+        ],
+        "x00182_t_compare_cs_0__rel": [
+          2.24914,
+          "yes"
+        ],
+        "x00183_t_compare_cs_0__rel": [
+          -0.51562,
+          "no"
+        ],
+        "x00185_t_compare_cs_0__rel": [
+          2.39876,
+          "no"
+        ],
+        "x00187_t_compare_cs_0__rel": [
+          -0.30862,
+          "yes"
+        ],
+        "x00189_t_compare_cs_0__rel": [
+          0.40963,
+          "yes"
+        ],
+        "x00190_t_compare_cs_0__rel": [
+          1.14062,
+          "yes"
+        ],
+        "x00192_t_compare_cs_0__rel": [
+          2.46978,
+          "no"
+        ],
+        "x00193_t_compare_cs_0__rel": [
+          0.40957,
+          "yes"
+        ],
+        "x00195_t_compare_cs_0__rel": [
+          -2.16618,
+          "no"
+        ],
+        "x00196_t_compare_cs_0__rel": [
+          0.50617,
+          "no"
+        ],
+        "x00197_t_compare_cs_0__rel": [
+          1.04569,
+          "no"
+        ],
+        "x00200_t_compare_cs_0__rel": [
+          -0.40565,
+          "yes"
+        ],
+        "x00202_t_compare_cs_0__rel": [
+          0.00294,
+          "no"
+        ],
+        "x00204_t_compare_cs_0__rel": [
+          -0.39725,
+          "yes"
+        ],
+        "x00207_t_compare_cs_0__rel": [
+          -3.33352,
+          "no"
+        ],
+        "x00208_t_compare_cs_0__rel": [
+          0.20695,
+          "no"
+        ],
+        "x00210_t_compare_cs_0__rel": [
+          1.01562,
+          "yes"
+        ],
+        "x00211_t_compare_cs_0__rel": [
+          -1.63889,
+          "no"
+        ],
+        "x00213_t_compare_cs_0__rel": [
+          4.23636,
+          "yes"
+        ],
+        "x00214_t_compare_cs_0__rel": [
+          -2.69008,
+          "no"
+        ],
+        "x00215_t_compare_cs_0__rel": [
+          -1.09375,
+          "yes"
+        ],
+        "x00216_t_compare_cs_0__rel": [
+          -2.33769,
+          "no"
+        ],
+        "x00217_t_compare_cs_0__rel": [
+          -2.83327,
+          "no"
+        ],
+        "x00219_t_compare_cs_0__rel": [
+          -3.80892,
+          "no"
+        ],
+        "x00220_t_compare_cs_0__rel": [
+          -0.09685,
+          "no"
+        ],
+        "x00222_t_compare_cs_0__rel": [
+          -1.42691,
+          "no"
+        ],
+        "x00223_t_compare_cs_0__rel": [
+          0.92188,
+          "yes"
+        ],
+        "x00224_t_compare_cs_0__rel": [
+          -0.68415,
+          "no"
+        ],
+        "x00225_t_compare_cs_0__rel": [
+          -0.65515,
+          "no"
+        ],
+        "x00227_t_compare_cs_0__rel": [
+          0.16259,
+          "yes"
+        ],
+        "x00228_t_compare_cs_0__rel": [
+          -4.08623,
+          "no"
+        ],
+        "x00229_t_compare_cs_0__rel": [
+          2.35634,
+          "yes"
+        ],
+        "x00230_t_compare_cs_0__rel": [
+          -3.15958,
+          "no"
+        ],
+        "x00231_t_compare_cs_0__rel": [
+          -1.4662,
+          "no"
+        ],
+        "x00232_t_compare_cs_0__rel": [
+          -1.15625,
+          "yes"
+        ],
+        "x00235_t_compare_cs_0__rel": [
+          -0.39472,
+          "no"
+        ],
+        "x00236_t_compare_cs_0__rel": [
+          0.89146,
+          "yes"
+        ],
+        "x00237_t_compare_cs_0__rel": [
+          -0.24486,
+          "yes"
+        ],
+        "x00238_t_compare_cs_0__rel": [
+          0.99779,
+          "yes"
+        ],
+        "x00239_t_compare_cs_0__rel": [
+          1.35802,
+          "no"
+        ],
+        "x00241_t_compare_cs_0__rel": [
+          -2.13968,
+          "no"
+        ],
+        "x00242_t_compare_cs_0__rel": [
+          0.98417,
+          "yes"
+        ],
+        "x00243_t_compare_cs_0__rel": [
+          0.03504,
+          "no"
+        ],
+        "x00244_t_compare_cs_0__rel": [
+          0.01279,
+          "yes"
+        ],
+        "x00245_t_compare_cs_0__rel": [
+          -0.86763,
+          "no"
+        ],
+        "x00246_t_compare_cs_0__rel": [
+          -0.46826,
+          "no"
+        ],
+        "x00247_t_compare_cs_0__rel": [
+          1.93335,
+          "yes"
+        ],
+        "x00248_t_compare_cs_0__rel": [
+          0.29364,
+          "yes"
+        ],
+        "x00249_t_compare_cs_0__rel": [
+          -0.00527,
+          "no"
+        ],
+        "x00251_t_compare_cs_0__rel": [
+          1.30851,
+          "yes"
+        ],
+        "x00252_t_compare_cs_0__rel": [
+          0.32557,
+          "no"
+        ],
+        "x00253_t_compare_cs_0__rel": [
+          -1.98353,
+          "no"
+        ],
+        "x00254_t_compare_cs_0__rel": [
+          -0.07423,
+          "no"
+        ],
+        "x00255_t_compare_cs_0__rel": [
+          0.49768,
+          "no"
+        ],
+        "x00256_t_compare_cs_0__rel": [
+          2.24239,
+          "no"
+        ],
+        "x00258_t_compare_cs_0__rel": [
+          1.75251,
+          "yes"
+        ],
+        "x00260_t_compare_cs_0__rel": [
+          -0.50413,
+          "yes"
+        ],
+        "x00261_t_compare_cs_0__rel": [
+          2.57449,
+          "yes"
+        ],
+        "x00262_t_compare_cs_0__rel": [
+          0.0747,
+          "no"
+        ],
+        "x00263_t_compare_cs_0__rel": [
+          -0.34375,
+          "yes"
+        ],
+        "x00264_t_compare_cs_0__rel": [
+          -1.24592,
+          "no"
+        ],
+        "x00265_t_compare_cs_0__rel": [
+          0.11318,
+          "yes"
+        ],
+        "x00268_t_compare_cs_0__rel": [
+          -0.48905,
+          "no"
+        ],
+        "x00270_t_compare_cs_0__rel": [
+          -1.11405,
+          "no"
+        ],
+        "x00271_t_compare_cs_0__rel": [
+          0.07788,
+          "no"
+        ],
+        "x00272_t_compare_cs_0__rel": [
+          1.613,
+          "no"
+        ],
+        "x00273_t_compare_cs_0__rel": [
+          0.99558,
+          "no"
+        ],
+        "x00275_t_compare_cs_0__rel": [
+          -0.89272,
+          "no"
+        ],
+        "x00276_t_compare_cs_0__rel": [
+          -0.16906,
+          "yes"
+        ],
+        "x00277_t_compare_cs_0__rel": [
+          1.7782,
+          "yes"
+        ],
+        "x00278_t_compare_cs_0__rel": [
+          1.00663,
+          "yes"
+        ],
+        "x00280_t_compare_cs_0__rel": [
+          -2.38508,
+          "no"
+        ],
+        "x00281_t_compare_cs_0__rel": [
+          1.61766,
+          "yes"
+        ],
+        "x00284_t_compare_cs_0__rel": [
+          0.05271,
+          "yes"
+        ],
+        "x00285_t_compare_cs_0__rel": [
+          -1.07228,
+          "no"
+        ],
+        "x00286_t_compare_cs_0__rel": [
+          1.08827,
+          "yes"
+        ],
+        "x00287_t_compare_cs_0__rel": [
+          -1.37491,
+          "no"
+        ],
+        "x00288_t_compare_cs_0__rel": [
+          1.90388,
+          "yes"
+        ],
+        "x00289_t_compare_cs_0__rel": [
+          -2.05902,
+          "no"
+        ],
+        "x00291_t_compare_cs_0__rel": [
+          0.16052,
+          "yes"
+        ],
+        "x00292_t_compare_cs_0__rel": [
+          1.40238,
+          "no"
+        ],
+        "x00294_t_compare_cs_0__rel": [
+          -0.85086,
+          "no"
+        ],
+        "x00296_t_compare_cs_0__rel": [
+          0.30734,
+          "no"
+        ],
+        "x00298_t_compare_cs_0__rel": [
+          0.28951,
+          "no"
+        ],
+        "x00300_t_compare_cs_0__rel": [
+          2.26508,
+          "yes"
+        ],
+        "x00302_t_compare_cs_0__rel": [
+          -1.17201,
+          "no"
+        ],
+        "x00306_t_compare_cs_0__rel": [
+          -0.10831,
+          "no"
+        ],
+        "x00307_t_compare_cs_0__rel": [
+          0.53125,
+          "no"
+        ],
+        "x00308_t_compare_cs_0__rel": [
+          -2.2629,
+          "no"
+        ],
+        "x00309_t_compare_cs_0__rel": [
+          1.45329,
+          "no"
+        ],
+        "x00310_t_compare_cs_0__rel": [
+          2.32793,
+          "yes"
+        ],
+        "x00311_t_compare_cs_0__rel": [
+          -0.83776,
+          "no"
+        ],
+        "x00312_t_compare_cs_0__rel": [
+          -1.6762,
+          "no"
+        ],
+        "x00313_t_compare_cs_0__rel": [
+          -4.28643,
+          "no"
+        ],
+        "x00314_t_compare_cs_0__rel": [
+          1.30645,
+          "no"
+        ],
+        "x00315_t_compare_cs_0__rel": [
+          1.3986,
+          "no"
+        ],
+        "x00317_t_compare_cs_0__rel": [
+          -1.05857,
+          "yes"
+        ],
+        "x00319_t_compare_cs_0__rel": [
+          1.41089,
+          "no"
+        ],
+        "x00320_t_compare_cs_0__rel": [
+          -1.71577,
+          "yes"
+        ],
+        "x00322_t_compare_cs_0__rel": [
+          -0.0743,
+          "no"
+        ],
+        "x00323_t_compare_cs_0__rel": [
+          0.50831,
+          "yes"
+        ],
+        "x00324_t_compare_cs_0__rel": [
+          0.82158,
+          "yes"
+        ],
+        "x00325_t_compare_cs_0__rel": [
+          -1.28343,
+          "no"
+        ],
+        "x00326_t_compare_cs_0__rel": [
+          -0.46416,
+          "no"
+        ],
+        "x00327_t_compare_cs_0__rel": [
+          -2.3403,
+          "no"
+        ],
+        "x00328_t_compare_cs_0__rel": [
+          1.24111,
+          "yes"
+        ],
+        "x00331_t_compare_cs_0__rel": [
+          0.67601,
+          "no"
+        ],
+        "x00333_t_compare_cs_0__rel": [
+          -0.64206,
+          "no"
+        ],
+        "x00334_t_compare_cs_0__rel": [
+          0.18565,
+          "no"
+        ],
+        "x00335_t_compare_cs_0__rel": [
+          0.116,
+          "yes"
+        ],
+        "x00336_t_compare_cs_0__rel": [
+          -0.75,
+          "no"
+        ],
+        "x00337_t_compare_cs_0__rel": [
+          -0.47985,
+          "yes"
+        ],
+        "x00338_t_compare_cs_0__rel": [
+          1.59606,
+          "yes"
+        ],
+        "x00339_t_compare_cs_0__rel": [
+          -0.66035,
+          "no"
+        ],
+        "x00342_t_compare_cs_0__rel": [
+          0.77777,
+          "no"
+        ],
+        "x00343_t_compare_cs_0__rel": [
+          2.28229,
+          "yes"
+        ],
+        "x00344_t_compare_cs_0__rel": [
+          0.40474,
+          "no"
+        ],
+        "x00345_t_compare_cs_0__rel": [
+          -0.48584,
+          "no"
+        ],
+        "x00346_t_compare_cs_0__rel": [
+          0.37127,
+          "no"
+        ],
+        "x00348_t_compare_cs_0__rel": [
+          1.79072,
+          "no"
+        ],
+        "x00349_t_compare_cs_0__rel": [
+          3.25617,
+          "yes"
+        ],
+        "x00350_t_compare_cs_0__rel": [
+          0.43444,
+          "no"
+        ],
+        "x00351_t_compare_cs_0__rel": [
+          2.22288,
+          "no"
+        ],
+        "x00352_t_compare_cs_0__rel": [
+          -1.49492,
+          "no"
+        ],
+        "x00353_t_compare_cs_0__rel": [
+          1.07319,
+          "no"
+        ],
+        "x00354_t_compare_cs_0__rel": [
+          -0.85366,
+          "no"
+        ],
+        "x00355_t_compare_cs_0__rel": [
+          0.11997,
+          "yes"
+        ],
+        "x00356_t_compare_cs_0__rel": [
+          2.77626,
+          "yes"
+        ],
+        "x00359_t_compare_cs_0__rel": [
+          -0.03377,
+          "no"
+        ],
+        "x00360_t_compare_cs_0__rel": [
+          -0.00662,
+          "no"
+        ],
+        "x00361_t_compare_cs_0__rel": [
+          0.71891,
+          "no"
+        ],
+        "x00363_t_compare_cs_0__rel": [
+          -0.10018,
+          "yes"
+        ],
+        "x00364_t_compare_cs_0__rel": [
+          0.30274,
+          "no"
+        ],
+        "x00365_t_compare_cs_0__rel": [
+          -0.90724,
+          "no"
+        ],
+        "x00366_t_compare_cs_0__rel": [
+          0.9375,
+          "yes"
+        ],
+        "x00367_t_compare_cs_0__rel": [
+          -0.72486,
+          "yes"
+        ],
+        "x00368_t_compare_cs_0__rel": [
+          0.37128,
+          "no"
+        ],
+        "x00369_t_compare_cs_0__rel": [
+          -0.20508,
+          "no"
+        ],
+        "x00372_t_compare_cs_0__rel": [
+          0.56563,
+          "yes"
+        ],
+        "x00374_t_compare_cs_0__rel": [
+          -1.32507,
+          "yes"
+        ],
+        "x00375_t_compare_cs_0__rel": [
+          -0.15359,
+          "no"
+        ],
+        "x00376_t_compare_cs_0__rel": [
+          -0.16307,
+          "no"
+        ],
+        "x00377_t_compare_cs_0__rel": [
+          -1.42188,
+          "yes"
+        ],
+        "x00379_t_compare_cs_0__rel": [
+          -2.16401,
+          "no"
+        ],
+        "x00380_t_compare_cs_0__rel": [
+          -1.38443,
+          "no"
+        ],
+        "x00381_t_compare_cs_0__rel": [
+          -0.49045,
+          "no"
+        ],
+        "x00382_t_compare_cs_0__rel": [
+          0.11047,
+          "no"
+        ],
+        "x00384_t_compare_cs_0__rel": [
+          -0.76967,
+          "no"
+        ],
+        "x00387_t_compare_cs_0__rel": [
+          -0.81778,
+          "yes"
+        ],
+        "x00388_t_compare_cs_0__rel": [
+          -1.16679,
+          "no"
+        ],
+        "x00390_t_compare_cs_0__rel": [
+          0.95227,
+          "yes"
+        ],
+        "x00392_t_compare_cs_0__rel": [
+          -0.32101,
+          "yes"
+        ],
+        "x00394_t_compare_cs_0__rel": [
+          0.27058,
+          "yes"
+        ],
+        "x00395_t_compare_cs_0__rel": [
+          0.85339,
+          "yes"
+        ],
+        "x00396_t_compare_cs_0__rel": [
+          -1.96724,
+          "no"
+        ],
+        "x00397_t_compare_cs_0__rel": [
+          -1.04988,
+          "yes"
+        ],
+        "x00398_t_compare_cs_0__rel": [
+          -1.79708,
+          "no"
+        ],
+        "x00399_t_compare_cs_0__rel": [
+          0.00563,
+          "no"
+        ],
+        "x00400_t_compare_cs_0__rel": [
+          -0.26323,
+          "no"
+        ],
+        "x00401_t_compare_cs_0__rel": [
+          -0.18005,
+          "yes"
+        ],
+        "x00404_t_compare_cs_0__rel": [
+          -4.33821,
+          "no"
+        ],
+        "x00405_t_compare_cs_0__rel": [
+          0.95966,
+          "no"
+        ],
+        "x00406_t_compare_cs_0__rel": [
+          0.59979,
+          "yes"
+        ],
+        "x00408_t_compare_cs_0__rel": [
+          1.33178,
+          "no"
+        ],
+        "x00412_t_compare_cs_0__rel": [
+          1.54687,
+          "yes"
+        ],
+        "x00413_t_compare_cs_0__rel": [
+          0.26918,
+          "no"
+        ],
+        "x00415_t_compare_cs_0__rel": [
+          0.10541,
+          "yes"
+        ],
+        "x00416_t_compare_cs_0__rel": [
+          -0.05543,
+          "yes"
+        ],
+        "x00421_t_compare_cs_0__rel": [
+          1.11991,
+          "yes"
+        ],
+        "x00423_t_compare_cs_0__rel": [
+          1.05044,
+          "yes"
+        ],
+        "x00424_t_compare_cs_0__rel": [
+          -0.71754,
+          "no"
+        ],
+        "x00425_t_compare_cs_0__rel": [
+          -1.96461,
+          "no"
+        ],
+        "x00426_t_compare_cs_0__rel": [
+          0.09109,
+          "yes"
+        ],
+        "x00427_t_compare_cs_0__rel": [
+          -0.58039,
+          "no"
+        ],
+        "x00428_t_compare_cs_0__rel": [
+          -1.94377,
+          "no"
+        ],
+        "x00429_t_compare_cs_0__rel": [
+          -0.3733,
+          "yes"
+        ],
+        "x00430_t_compare_cs_0__rel": [
+          -1.16251,
+          "no"
+        ],
+        "x00432_t_compare_cs_0__rel": [
+          1.83471,
+          "no"
+        ],
+        "x00433_t_compare_cs_0__rel": [
+          -0.19947,
+          "no"
+        ],
+        "x00434_t_compare_cs_0__rel": [
+          -0.62927,
+          "yes"
+        ],
+        "x00435_t_compare_cs_0__rel": [
+          -1.2569,
+          "no"
+        ],
+        "x00436_t_compare_cs_0__rel": [
+          0.46603,
+          "no"
+        ],
+        "x00437_t_compare_cs_0__rel": [
+          -0.0022,
+          "no"
+        ],
+        "x00438_t_compare_cs_0__rel": [
+          0.89917,
+          "yes"
+        ],
+        "x00441_t_compare_cs_0__rel": [
+          -0.49773,
+          "no"
+        ],
+        "x00442_t_compare_cs_0__rel": [
+          0.66712,
+          "no"
+        ],
+        "x00443_t_compare_cs_0__rel": [
+          1.68511,
+          "yes"
+        ],
+        "x00444_t_compare_cs_0__rel": [
+          1.44285,
+          "no"
+        ],
+        "x00445_t_compare_cs_0__rel": [
+          0.46287,
+          "no"
+        ],
+        "x00446_t_compare_cs_0__rel": [
+          -1.51008,
+          "no"
+        ],
+        "x00448_t_compare_cs_0__rel": [
+          1.49203,
+          "yes"
+        ],
+        "x00449_t_compare_cs_0__rel": [
+          1.37468,
+          "yes"
+        ],
+        "x00450_t_compare_cs_0__rel": [
+          -1.31604,
+          "no"
+        ],
+        "x00451_t_compare_cs_0__rel": [
+          0.80381,
+          "yes"
+        ],
+        "x00453_t_compare_cs_0__rel": [
+          0.13488,
+          "yes"
+        ],
+        "x00454_t_compare_cs_0__rel": [
+          1.7404,
+          "yes"
+        ],
+        "x00455_t_compare_cs_0__rel": [
+          -1.74686,
+          "no"
+        ],
+        "x00456_t_compare_cs_0__rel": [
+          0.12987,
+          "yes"
+        ],
+        "x00457_t_compare_cs_0__rel": [
+          1.3315,
+          "yes"
+        ],
+        "x00459_t_compare_cs_0__rel": [
+          1.28634,
+          "yes"
+        ],
+        "x00460_t_compare_cs_0__rel": [
+          -0.43218,
+          "no"
+        ],
+        "x00461_t_compare_cs_0__rel": [
+          1.78061,
+          "no"
+        ],
+        "x00462_t_compare_cs_0__rel": [
+          -0.87463,
+          "no"
+        ],
+        "x00463_t_compare_cs_0__rel": [
+          -2.25102,
+          "no"
+        ],
+        "x00464_t_compare_cs_0__rel": [
+          -0.60738,
+          "no"
+        ],
+        "x00465_t_compare_cs_0__rel": [
+          2.9974,
+          "yes"
+        ],
+        "x00466_t_compare_cs_0__rel": [
+          0.34361,
+          "yes"
+        ],
+        "x00467_t_compare_cs_0__rel": [
+          1.625,
+          "yes"
+        ],
+        "x00468_t_compare_cs_0__rel": [
+          0.68187,
+          "yes"
+        ],
+        "x00472_t_compare_cs_0__rel": [
+          -2.58796,
+          "no"
+        ],
+        "x00473_t_compare_cs_0__rel": [
+          1.96625,
+          "no"
+        ],
+        "x00474_t_compare_cs_0__rel": [
+          1.14856,
+          "yes"
+        ],
+        "x00477_t_compare_cs_0__rel": [
+          2.51618,
+          "yes"
+        ],
+        "x00478_t_compare_cs_0__rel": [
+          -0.57767,
+          "yes"
+        ],
+        "x00479_t_compare_cs_0__rel": [
+          1.23074,
+          "no"
+        ],
+        "x00482_t_compare_cs_0__rel": [
+          0.49851,
+          "no"
+        ],
+        "x00483_t_compare_cs_0__rel": [
+          1.94763,
+          "yes"
+        ],
+        "x00485_t_compare_cs_0__rel": [
+          -1.89338,
+          "no"
+        ],
+        "x00486_t_compare_cs_0__rel": [
+          -2.5543,
+          "no"
+        ],
+        "x00488_t_compare_cs_0__rel": [
+          1.29246,
+          "yes"
+        ],
+        "x00489_t_compare_cs_0__rel": [
+          -0.50649,
+          "yes"
+        ],
+        "x00494_t_compare_cs_0__rel": [
+          -1.91983,
+          "no"
+        ],
+        "x00495_t_compare_cs_0__rel": [
+          1.41171,
+          "yes"
+        ],
+        "x00498_t_compare_cs_0__rel": [
+          -0.88845,
+          "no"
+        ],
+        "x00499_t_compare_cs_0__rel": [
+          0.16204,
+          "no"
+        ],
+        "x00500_t_compare_cs_0__rel": [
+          1.58758,
+          "yes"
+        ],
+        "x00501_t_compare_cs_0__rel": [
+          1.73523,
+          "yes"
+        ],
+        "x00502_t_compare_cs_0__rel": [
+          1.51145,
+          "no"
+        ],
+        "x00505_t_compare_cs_0__rel": [
+          0.32879,
+          "no"
+        ],
+        "x00508_t_compare_cs_0__rel": [
+          -1.77726,
+          "no"
+        ],
+        "x00509_t_compare_cs_0__rel": [
+          -0.80878,
+          "yes"
+        ],
+        "x00511_t_compare_cs_0__rel": [
+          -0.12727,
+          "no"
+        ],
+        "x00512_t_compare_cs_0__rel": [
+          0.69593,
+          "no"
+        ],
+        "x00513_t_compare_cs_0__rel": [
+          2.40526,
+          "yes"
+        ],
+        "x00514_t_compare_cs_0__rel": [
+          0.19958,
+          "yes"
+        ],
+        "x00515_t_compare_cs_0__rel": [
+          -0.04073,
+          "no"
+        ],
+        "x00516_t_compare_cs_0__rel": [
+          -0.5,
+          "yes"
+        ],
+        "x00517_t_compare_cs_0__rel": [
+          -0.11169,
+          "no"
+        ],
+        "x00518_t_compare_cs_0__rel": [
+          -2.68312,
+          "no"
+        ],
+        "x00520_t_compare_cs_0__rel": [
+          -1.34969,
+          "no"
+        ],
+        "x00521_t_compare_cs_0__rel": [
+          2.49621,
+          "yes"
+        ],
+        "x00522_t_compare_cs_0__rel": [
+          1.44946,
+          "yes"
+        ],
+        "x00523_t_compare_cs_0__rel": [
+          -0.02334,
+          "no"
+        ],
+        "x00524_t_compare_cs_0__rel": [
+          -0.60449,
+          "yes"
+        ],
+        "x00525_t_compare_cs_0__rel": [
+          0.94424,
+          "no"
+        ],
+        "x00526_t_compare_cs_0__rel": [
+          0.92375,
+          "no"
+        ],
+        "x00527_t_compare_cs_0__rel": [
+          -0.98634,
+          "no"
+        ],
+        "x00528_t_compare_cs_0__rel": [
+          1.42857,
+          "yes"
+        ],
+        "x00529_t_compare_cs_0__rel": [
+          -0.38909,
+          "no"
+        ],
+        "x00530_t_compare_cs_0__rel": [
+          -0.66882,
+          "no"
+        ],
+        "x00531_t_compare_cs_0__rel": [
+          -2.28848,
+          "no"
+        ],
+        "x00532_t_compare_cs_0__rel": [
+          2.72111,
+          "yes"
+        ],
+        "x00533_t_compare_cs_0__rel": [
+          -0.43486,
+          "no"
+        ],
+        "x00534_t_compare_cs_0__rel": [
+          0.12954,
+          "yes"
+        ],
+        "x00535_t_compare_cs_0__rel": [
+          2.35599,
+          "no"
+        ],
+        "x00536_t_compare_cs_0__rel": [
+          -1.09302,
+          "yes"
+        ],
+        "x00538_t_compare_cs_0__rel": [
+          0.7759,
+          "no"
+        ],
+        "x00540_t_compare_cs_0__rel": [
+          2.45239,
+          "yes"
+        ],
+        "x00541_t_compare_cs_0__rel": [
+          -0.71485,
+          "yes"
+        ],
+        "x00542_t_compare_cs_0__rel": [
+          -2.20886,
+          "no"
+        ],
+        "x00543_t_compare_cs_0__rel": [
+          -0.31827,
+          "no"
+        ],
+        "x00544_t_compare_cs_0__rel": [
+          -0.64323,
+          "no"
+        ],
+        "x00545_t_compare_cs_0__rel": [
+          -0.73326,
+          "no"
+        ],
+        "x00546_t_compare_cs_0__rel": [
+          2.24131,
+          "yes"
+        ],
+        "x00549_t_compare_cs_0__rel": [
+          -0.80035,
+          "no"
+        ],
+        "x00551_t_compare_cs_0__rel": [
+          3.63174,
+          "yes"
+        ],
+        "x00552_t_compare_cs_0__rel": [
+          -1.59105,
+          "no"
+        ],
+        "x00554_t_compare_cs_0__rel": [
+          -1.21982,
+          "no"
+        ],
+        "x00555_t_compare_cs_0__rel": [
+          2.45458,
+          "yes"
+        ],
+        "x00556_t_compare_cs_0__rel": [
+          -2.962,
+          "no"
+        ],
+        "x00559_t_compare_cs_0__rel": [
+          -0.19382,
+          "no"
+        ],
+        "x00560_t_compare_cs_0__rel": [
+          -0.00747,
+          "no"
+        ],
+        "x00561_t_compare_cs_0__rel": [
+          0.36795,
+          "yes"
+        ],
+        "x00562_t_compare_cs_0__rel": [
+          -0.3495,
+          "no"
+        ],
+        "x00563_t_compare_cs_0__rel": [
+          -0.89954,
+          "no"
+        ],
+        "x00564_t_compare_cs_0__rel": [
+          0.76797,
+          "no"
+        ],
+        "x00565_t_compare_cs_0__rel": [
+          0.93073,
+          "yes"
+        ],
+        "x00567_t_compare_cs_0__rel": [
+          -1.16576,
+          "no"
+        ],
+        "x00568_t_compare_cs_0__rel": [
+          0.3125,
+          "yes"
+        ],
+        "x00572_t_compare_cs_0__rel": [
+          -0.76183,
+          "yes"
+        ],
+        "x00573_t_compare_cs_0__rel": [
+          2.34772,
+          "yes"
+        ],
+        "x00574_t_compare_cs_0__rel": [
+          1.34935,
+          "yes"
+        ],
+        "x00577_t_compare_cs_0__rel": [
+          1.56941,
+          "yes"
+        ],
+        "x00580_t_compare_cs_0__rel": [
+          -0.23947,
+          "no"
+        ],
+        "x00581_t_compare_cs_0__rel": [
+          2.02752,
+          "yes"
+        ],
+        "x00582_t_compare_cs_0__rel": [
+          2.05398,
+          "yes"
+        ],
+        "x00583_t_compare_cs_0__rel": [
+          1.55428,
+          "yes"
+        ],
+        "x00584_t_compare_cs_0__rel": [
+          2.47958,
+          "yes"
+        ],
+        "x00585_t_compare_cs_0__rel": [
+          -0.14967,
+          "no"
+        ],
+        "x00586_t_compare_cs_0__rel": [
+          1.61857,
+          "yes"
+        ],
+        "x00587_t_compare_cs_0__rel": [
+          0.80057,
+          "no"
+        ],
+        "x00589_t_compare_cs_0__rel": [
+          -0.28774,
+          "no"
+        ],
+        "x00592_t_compare_cs_0__rel": [
+          0.53125,
+          "yes"
+        ],
+        "x00594_t_compare_cs_0__rel": [
+          2.89062,
+          "yes"
+        ],
+        "x00596_t_compare_cs_0__rel": [
+          1.32514,
+          "no"
+        ],
+        "x00598_t_compare_cs_0__rel": [
+          -0.72362,
+          "no"
+        ],
+        "x00599_t_compare_cs_0__rel": [
+          1.13351,
+          "yes"
+        ],
+        "x00600_t_compare_cs_0__rel": [
+          2.69602,
+          "yes"
+        ],
+        "x00601_t_compare_cs_0__rel": [
+          -3.10501,
+          "no"
+        ],
+        "x00605_t_compare_cs_0__rel": [
+          1.75679,
+          "yes"
+        ],
+        "x00606_t_compare_cs_0__rel": [
+          -3.66092,
+          "no"
+        ],
+        "x00607_t_compare_cs_0__rel": [
+          2.45092,
+          "yes"
+        ],
+        "x00609_t_compare_cs_0__rel": [
+          0.1766,
+          "yes"
+        ],
+        "x00610_t_compare_cs_0__rel": [
+          -0.1829,
+          "yes"
+        ],
+        "x00612_t_compare_cs_0__rel": [
+          0.40113,
+          "no"
+        ],
+        "x00613_t_compare_cs_0__rel": [
+          2.21202,
+          "no"
+        ],
+        "x00616_t_compare_cs_0__rel": [
+          -0.82174,
+          "yes"
+        ],
+        "x00617_t_compare_cs_0__rel": [
+          0.9128,
+          "yes"
+        ],
+        "x00619_t_compare_cs_0__rel": [
+          1.92497,
+          "yes"
+        ],
+        "x00620_t_compare_cs_0__rel": [
+          0.85958,
+          "no"
+        ],
+        "x00621_t_compare_cs_0__rel": [
+          1.98172,
+          "yes"
+        ],
+        "x00624_t_compare_cs_0__rel": [
+          -0.64068,
+          "yes"
+        ],
+        "x00625_t_compare_cs_0__rel": [
+          -0.67738,
+          "no"
+        ],
+        "x00626_t_compare_cs_0__rel": [
+          -0.42742,
+          "no"
+        ],
+        "x00627_t_compare_cs_0__rel": [
+          1.84504,
+          "no"
+        ],
+        "x00629_t_compare_cs_0__rel": [
+          -0.92375,
+          "yes"
+        ],
+        "x00632_t_compare_cs_0__rel": [
+          0.24371,
+          "yes"
+        ],
+        "x00633_t_compare_cs_0__rel": [
+          0.36734,
+          "no"
+        ],
+        "x00634_t_compare_cs_0__rel": [
+          1.54785,
+          "no"
+        ],
+        "x00636_t_compare_cs_0__rel": [
+          0.69215,
+          "no"
+        ],
+        "x00637_t_compare_cs_0__rel": [
+          -4.03984,
+          "no"
+        ],
+        "x00639_t_compare_cs_0__rel": [
+          0.34568,
+          "no"
+        ],
+        "x00641_t_compare_cs_0__rel": [
+          -0.8125,
+          "yes"
+        ],
+        "x00642_t_compare_cs_0__rel": [
+          -1.40507,
+          "no"
+        ],
+        "x00643_t_compare_cs_0__rel": [
+          2.33702,
+          "yes"
+        ],
+        "x00644_t_compare_cs_0__rel": [
+          0.6478,
+          "no"
+        ],
+        "x00645_t_compare_cs_0__rel": [
+          -1.09677,
+          "yes"
+        ],
+        "x00646_t_compare_cs_0__rel": [
+          -1.53612,
+          "no"
+        ],
+        "x00647_t_compare_cs_0__rel": [
+          -0.9958,
+          "no"
+        ],
+        "x00648_t_compare_cs_0__rel": [
+          1.98615,
+          "yes"
+        ],
+        "x00650_t_compare_cs_0__rel": [
+          3.00902,
+          "no"
+        ],
+        "x00651_t_compare_cs_0__rel": [
+          -2.1005,
+          "no"
+        ],
+        "x00653_t_compare_cs_0__rel": [
+          -0.28538,
+          "yes"
+        ],
+        "x00654_t_compare_cs_0__rel": [
+          2.57111,
+          "yes"
+        ],
+        "x00655_t_compare_cs_0__rel": [
+          -0.47534,
+          "no"
+        ],
+        "x00656_t_compare_cs_0__rel": [
+          0.89931,
+          "yes"
+        ],
+        "x00657_t_compare_cs_0__rel": [
+          -3.10009,
+          "no"
+        ],
+        "x00659_t_compare_cs_0__rel": [
+          2.50324,
+          "no"
+        ],
+        "x00661_t_compare_cs_0__rel": [
+          -3.45972,
+          "no"
+        ],
+        "x00663_t_compare_cs_0__rel": [
+          2.08924,
+          "yes"
+        ],
+        "x00665_t_compare_cs_0__rel": [
+          1.85937,
+          "yes"
+        ],
+        "x00666_t_compare_cs_0__rel": [
+          -1.07548,
+          "no"
+        ],
+        "x00668_t_compare_cs_0__rel": [
+          3.04098,
+          "no"
+        ],
+        "x00670_t_compare_cs_0__rel": [
+          3.34076,
+          "yes"
+        ],
+        "x00671_t_compare_cs_0__rel": [
+          0.6567,
+          "yes"
+        ],
+        "x00672_t_compare_cs_0__rel": [
+          -1.1951,
+          "no"
+        ],
+        "x00674_t_compare_cs_0__rel": [
+          1.46958,
+          "no"
+        ],
+        "x00675_t_compare_cs_0__rel": [
+          1.42139,
+          "yes"
+        ],
+        "x00676_t_compare_cs_0__rel": [
+          0.78269,
+          "no"
+        ],
+        "x00677_t_compare_cs_0__rel": [
+          -1.01858,
+          "no"
+        ],
+        "x00678_t_compare_cs_0__rel": [
+          0.4443,
+          "yes"
+        ],
+        "x00680_t_compare_cs_0__rel": [
+          -1.58813,
+          "no"
+        ],
+        "x00681_t_compare_cs_0__rel": [
+          2.90822,
+          "no"
+        ],
+        "x00682_t_compare_cs_0__rel": [
+          -1.09034,
+          "no"
+        ],
+        "x00683_t_compare_cs_0__rel": [
+          0.44689,
+          "yes"
+        ],
+        "x00684_t_compare_cs_0__rel": [
+          -0.50334,
+          "no"
+        ],
+        "x00685_t_compare_cs_0__rel": [
+          -0.54614,
+          "no"
+        ],
+        "x00686_t_compare_cs_0__rel": [
+          1.01768,
+          "yes"
+        ],
+        "x00687_t_compare_cs_0__rel": [
+          0.46099,
+          "no"
+        ],
+        "x00689_t_compare_cs_0__rel": [
+          1.97052,
+          "yes"
+        ],
+        "x00690_t_compare_cs_0__rel": [
+          2.42188,
+          "yes"
+        ],
+        "x00691_t_compare_cs_0__rel": [
+          0.0625,
+          "no"
+        ],
+        "x00693_t_compare_cs_0__rel": [
+          -2.35844,
+          "no"
+        ],
+        "x00695_t_compare_cs_0__rel": [
+          -0.59375,
+          "no"
+        ],
+        "x00697_t_compare_cs_0__rel": [
+          0.96583,
+          "yes"
+        ],
+        "x00699_t_compare_cs_0__rel": [
+          2.36861,
+          "no"
+        ],
+        "x00701_t_compare_cs_0__rel": [
+          -1.81137,
+          "no"
+        ],
+        "x00703_t_compare_cs_0__rel": [
+          -0.46252,
+          "yes"
+        ],
+        "x00704_t_compare_cs_0__rel": [
+          -0.35737,
+          "no"
+        ],
+        "x00705_t_compare_cs_0__rel": [
+          -1.49748,
+          "no"
+        ],
+        "x00706_t_compare_cs_0__rel": [
+          2.22112,
+          "yes"
+        ],
+        "x00708_t_compare_cs_0__rel": [
+          -0.4448,
+          "no"
+        ],
+        "x00709_t_compare_cs_0__rel": [
+          0.71731,
+          "yes"
+        ],
+        "x00711_t_compare_cs_0__rel": [
+          2.09261,
+          "yes"
+        ],
+        "x00712_t_compare_cs_0__rel": [
+          -1.25325,
+          "no"
+        ],
+        "x00713_t_compare_cs_0__rel": [
+          2.54231,
+          "no"
+        ],
+        "x00714_t_compare_cs_0__rel": [
+          0.90728,
+          "no"
+        ],
+        "x00716_t_compare_cs_0__rel": [
+          2.09424,
+          "no"
+        ],
+        "x00717_t_compare_cs_0__rel": [
+          2.75232,
+          "no"
+        ],
+        "x00718_t_compare_cs_0__rel": [
+          -1.5263,
+          "no"
+        ],
+        "x00719_t_compare_cs_0__rel": [
+          2.35937,
+          "yes"
+        ],
+        "x00720_t_compare_cs_0__rel": [
+          1.92667,
+          "no"
+        ],
+        "x00722_t_compare_cs_0__rel": [
+          -4.12822,
+          "no"
+        ],
+        "x00725_t_compare_cs_0__rel": [
+          -1.14983,
+          "no"
+        ],
+        "x00726_t_compare_cs_0__rel": [
+          -2.44866,
+          "no"
+        ],
+        "x00728_t_compare_cs_0__rel": [
+          0.2751,
+          "no"
+        ],
+        "x00729_t_compare_cs_0__rel": [
+          -2.51846,
+          "no"
+        ],
+        "x00730_t_compare_cs_0__rel": [
+          -0.4442,
+          "no"
+        ],
+        "x00732_t_compare_cs_0__rel": [
+          1.3796,
+          "yes"
+        ],
+        "x00733_t_compare_cs_0__rel": [
+          2.84817,
+          "no"
+        ],
+        "x00734_t_compare_cs_0__rel": [
+          -0.88951,
+          "no"
+        ],
+        "x00735_t_compare_cs_0__rel": [
+          0.67173,
+          "no"
+        ],
+        "x00736_t_compare_cs_0__rel": [
+          0.55871,
+          "yes"
+        ],
+        "x00738_t_compare_cs_0__rel": [
+          1.74282,
+          "no"
+        ],
+        "x00739_t_compare_cs_0__rel": [
+          -0.32843,
+          "yes"
+        ],
+        "x00740_t_compare_cs_0__rel": [
+          3.70313,
+          "yes"
+        ],
+        "x00741_t_compare_cs_0__rel": [
+          -0.0437,
+          "yes"
+        ],
+        "x00743_t_compare_cs_0__rel": [
+          -1.68594,
+          "no"
+        ],
+        "x00744_t_compare_cs_0__rel": [
+          -0.33337,
+          "no"
+        ],
+        "x00745_t_compare_cs_0__rel": [
+          -0.71518,
+          "no"
+        ],
+        "x00746_t_compare_cs_0__rel": [
+          0.78376,
+          "no"
+        ],
+        "x00747_t_compare_cs_0__rel": [
+          -1.48615,
+          "no"
+        ],
+        "x00748_t_compare_cs_0__rel": [
+          -1.25,
+          "no"
+        ],
+        "x00749_t_compare_cs_0__rel": [
+          0.2535,
+          "no"
+        ],
+        "x00751_t_compare_cs_0__rel": [
+          -0.45699,
+          "no"
+        ],
+        "x00752_t_compare_cs_0__rel": [
+          0.06899,
+          "no"
+        ],
+        "x00753_t_compare_cs_0__rel": [
+          -4.94301,
+          "no"
+        ],
+        "x00754_t_compare_cs_0__rel": [
+          -1.70578,
+          "no"
+        ],
+        "x00755_t_compare_cs_0__rel": [
+          -1.45566,
+          "no"
+        ],
+        "x00756_t_compare_cs_0__rel": [
+          1.13418,
+          "no"
+        ],
+        "x00758_t_compare_cs_0__rel": [
+          0.67354,
+          "no"
+        ],
+        "x00759_t_compare_cs_0__rel": [
+          2.29615,
+          "yes"
+        ],
+        "x00760_t_compare_cs_0__rel": [
+          -0.53446,
+          "no"
+        ],
+        "x00762_t_compare_cs_0__rel": [
+          0.00827,
+          "yes"
+        ],
+        "x00763_t_compare_cs_0__rel": [
+          -1.99142,
+          "no"
+        ],
+        "x00765_t_compare_cs_0__rel": [
+          -5.18049,
+          "no"
+        ],
+        "x00766_t_compare_cs_0__rel": [
+          1.58792,
+          "yes"
+        ],
+        "x00767_t_compare_cs_0__rel": [
+          -0.99087,
+          "no"
+        ],
+        "x00769_t_compare_cs_0__rel": [
+          -1.80189,
+          "no"
+        ],
+        "x00770_t_compare_cs_0__rel": [
+          1.78609,
+          "yes"
+        ],
+        "x00771_t_compare_cs_0__rel": [
+          2.54227,
+          "yes"
+        ],
+        "x00772_t_compare_cs_0__rel": [
+          2.64671,
+          "no"
+        ],
+        "x00773_t_compare_cs_0__rel": [
+          0.9954,
+          "yes"
+        ],
+        "x00774_t_compare_cs_0__rel": [
+          -1.43053,
+          "no"
+        ],
+        "x00776_t_compare_cs_0__rel": [
+          -0.10869,
+          "no"
+        ],
+        "x00779_t_compare_cs_0__rel": [
+          0.79418,
+          "no"
+        ],
+        "x00780_t_compare_cs_0__rel": [
+          -1.80887,
+          "no"
+        ],
+        "x00781_t_compare_cs_0__rel": [
+          1.94229,
+          "yes"
+        ],
+        "x00782_t_compare_cs_0__rel": [
+          -1.56348,
+          "no"
+        ],
+        "x00783_t_compare_cs_0__rel": [
+          -2.01375,
+          "no"
+        ],
+        "x00784_t_compare_cs_0__rel": [
+          2.13248,
+          "yes"
+        ],
+        "x00786_t_compare_cs_0__rel": [
+          2.09892,
+          "no"
+        ],
+        "x00787_t_compare_cs_0__rel": [
+          -0.76265,
+          "no"
+        ],
+        "x00788_t_compare_cs_0__rel": [
+          -1.91377,
+          "no"
+        ],
+        "x00789_t_compare_cs_0__rel": [
+          1.75883,
+          "no"
+        ],
+        "x00790_t_compare_cs_0__rel": [
+          2.29422,
+          "yes"
+        ],
+        "x00791_t_compare_cs_0__rel": [
+          2.38579,
+          "yes"
+        ],
+        "x00792_t_compare_cs_0__rel": [
+          -0.27452,
+          "no"
+        ],
+        "x00793_t_compare_cs_0__rel": [
+          0.71433,
+          "yes"
+        ],
+        "x00794_t_compare_cs_0__rel": [
+          1.57503,
+          "yes"
+        ],
+        "x00798_t_compare_cs_0__rel": [
+          -2.45031,
+          "no"
+        ],
+        "x00802_t_compare_cs_0__rel": [
+          -1.60925,
+          "no"
+        ],
+        "x00803_t_compare_cs_0__rel": [
+          2.55077,
+          "yes"
+        ],
+        "x00804_t_compare_cs_0__rel": [
+          2.11998,
+          "yes"
+        ],
+        "x00806_t_compare_cs_0__rel": [
+          0.96281,
+          "no"
+        ],
+        "x00807_t_compare_cs_0__rel": [
+          -3.39857,
+          "no"
+        ],
+        "x00810_t_compare_cs_0__rel": [
+          -0.92806,
+          "no"
+        ],
+        "x00811_t_compare_cs_0__rel": [
+          1.26629,
+          "yes"
+        ],
+        "x00812_t_compare_cs_0__rel": [
+          -0.3735,
+          "yes"
+        ],
+        "x00813_t_compare_cs_0__rel": [
+          1.41605,
+          "yes"
+        ],
+        "x00815_t_compare_cs_0__rel": [
+          -0.5,
+          "no"
+        ],
+        "x00816_t_compare_cs_0__rel": [
+          -1.76562,
+          "no"
+        ],
+        "x00818_t_compare_cs_0__rel": [
+          4.15392,
+          "yes"
+        ],
+        "x00820_t_compare_cs_0__rel": [
+          -0.55126,
+          "no"
+        ],
+        "x00821_t_compare_cs_0__rel": [
+          -3.42001,
+          "no"
+        ],
+        "x00822_t_compare_cs_0__rel": [
+          -1.29208,
+          "no"
+        ],
+        "x00823_t_compare_cs_0__rel": [
+          0.34863,
+          "yes"
+        ],
+        "x00825_t_compare_cs_0__rel": [
+          -0.84459,
+          "no"
+        ],
+        "x00827_t_compare_cs_0__rel": [
+          0.5231,
+          "yes"
+        ],
+        "x00829_t_compare_cs_0__rel": [
+          0.0268,
+          "yes"
+        ],
+        "x00830_t_compare_cs_0__rel": [
+          0.00031,
+          "no"
+        ],
+        "x00831_t_compare_cs_0__rel": [
+          0.07244,
+          "no"
+        ],
+        "x00832_t_compare_cs_0__rel": [
+          0.4514,
+          "no"
+        ],
+        "x00834_t_compare_cs_0__rel": [
+          1.16568,
+          "yes"
+        ],
+        "x00835_t_compare_cs_0__rel": [
+          -0.48499,
+          "no"
+        ],
+        "x00837_t_compare_cs_0__rel": [
+          -3.86722,
+          "no"
+        ],
+        "x00839_t_compare_cs_0__rel": [
+          1.37119,
+          "yes"
+        ],
+        "x00840_t_compare_cs_0__rel": [
+          4.29688,
+          "no"
+        ],
+        "x00841_t_compare_cs_0__rel": [
+          2.63004,
+          "yes"
+        ],
+        "x00844_t_compare_cs_0__rel": [
+          -0.50043,
+          "no"
+        ],
+        "x00845_t_compare_cs_0__rel": [
+          -0.34059,
+          "yes"
+        ],
+        "x00846_t_compare_cs_0__rel": [
+          0.3881,
+          "no"
+        ],
+        "x00850_t_compare_cs_0__rel": [
+          -0.70348,
+          "no"
+        ],
+        "x00853_t_compare_cs_0__rel": [
+          0.08106,
+          "no"
+        ],
+        "x00854_t_compare_cs_0__rel": [
+          1.47937,
+          "yes"
+        ],
+        "x00856_t_compare_cs_0__rel": [
+          2.24008,
+          "yes"
+        ],
+        "x00857_t_compare_cs_0__rel": [
+          -0.25746,
+          "yes"
+        ],
+        "x00859_t_compare_cs_0__rel": [
+          -0.63648,
+          "no"
+        ],
+        "x00863_t_compare_cs_0__rel": [
+          -0.12936,
+          "no"
+        ],
+        "x00864_t_compare_cs_0__rel": [
+          -3.98281,
+          "no"
+        ],
+        "x00868_t_compare_cs_0__rel": [
+          0.07551,
+          "no"
+        ],
+        "x00869_t_compare_cs_0__rel": [
+          -1.29529,
+          "no"
+        ],
+        "x00871_t_compare_cs_0__rel": [
+          0.55708,
+          "yes"
+        ],
+        "x00873_t_compare_cs_0__rel": [
+          -0.10573,
+          "no"
+        ],
+        "x00874_t_compare_cs_0__rel": [
+          1.43726,
+          "yes"
+        ],
+        "x00875_t_compare_cs_0__rel": [
+          -1.49671,
+          "no"
+        ],
+        "x00876_t_compare_cs_0__rel": [
+          -1.90772,
+          "no"
+        ],
+        "x00878_t_compare_cs_0__rel": [
+          -1.29,
+          "no"
+        ],
+        "x00879_t_compare_cs_0__rel": [
+          -3.20996,
+          "no"
+        ],
+        "x00880_t_compare_cs_0__rel": [
+          1.97665,
+          "yes"
+        ],
+        "x00881_t_compare_cs_0__rel": [
+          0.23154,
+          "no"
+        ],
+        "x00882_t_compare_cs_0__rel": [
+          0.83335,
+          "no"
+        ],
+        "x00883_t_compare_cs_0__rel": [
+          -2.46038,
+          "no"
+        ],
+        "x00885_t_compare_cs_0__rel": [
+          -0.77814,
+          "yes"
+        ],
+        "x00886_t_compare_cs_0__rel": [
+          -1.77863,
+          "no"
+        ],
+        "x00887_t_compare_cs_0__rel": [
+          1.28131,
+          "no"
+        ],
+        "x00888_t_compare_cs_0__rel": [
+          1.64827,
+          "no"
+        ],
+        "x00889_t_compare_cs_0__rel": [
+          -0.17775,
+          "no"
+        ],
+        "x00891_t_compare_cs_0__rel": [
+          2.2431,
+          "yes"
+        ],
+        "x00892_t_compare_cs_0__rel": [
+          1.10243,
+          "no"
+        ],
+        "x00894_t_compare_cs_0__rel": [
+          1.04663,
+          "yes"
+        ],
+        "x00895_t_compare_cs_0__rel": [
+          1.72953,
+          "yes"
+        ],
+        "x00896_t_compare_cs_0__rel": [
+          -1.8543,
+          "no"
+        ],
+        "x00897_t_compare_cs_0__rel": [
+          -1.7397,
+          "no"
+        ],
+        "x00898_t_compare_cs_0__rel": [
+          -1.48529,
+          "no"
+        ],
+        "x00900_t_compare_cs_0__rel": [
+          -0.44832,
+          "no"
+        ],
+        "x00901_t_compare_cs_0__rel": [
+          0.18712,
+          "yes"
+        ],
+        "x00902_t_compare_cs_0__rel": [
+          0.96745,
+          "no"
+        ],
+        "x00903_t_compare_cs_0__rel": [
+          -1.60821,
+          "no"
+        ],
+        "x00905_t_compare_cs_0__rel": [
+          0.70903,
+          "yes"
+        ],
+        "x00906_t_compare_cs_0__rel": [
+          -0.88836,
+          "no"
+        ],
+        "x00908_t_compare_cs_0__rel": [
+          -1.72673,
+          "no"
+        ],
+        "x00910_t_compare_cs_0__rel": [
+          -2.19905,
+          "no"
+        ],
+        "x00911_t_compare_cs_0__rel": [
+          -1.9178,
+          "no"
+        ],
+        "x00912_t_compare_cs_0__rel": [
+          0.16696,
+          "yes"
+        ],
+        "x00913_t_compare_cs_0__rel": [
+          0.70701,
+          "no"
+        ],
+        "x00914_t_compare_cs_0__rel": [
+          -1.04303,
+          "no"
+        ],
+        "x00916_t_compare_cs_0__rel": [
+          1.23767,
+          "yes"
+        ],
+        "x00917_t_compare_cs_0__rel": [
+          -2.11425,
+          "no"
+        ],
+        "x00918_t_compare_cs_0__rel": [
+          2.35735,
+          "yes"
+        ],
+        "x00920_t_compare_cs_0__rel": [
+          0.89522,
+          "no"
+        ],
+        "x00924_t_compare_cs_0__rel": [
+          -0.30181,
+          "no"
+        ],
+        "x00925_t_compare_cs_0__rel": [
+          -2.53577,
+          "no"
+        ],
+        "x00926_t_compare_cs_0__rel": [
+          -3.62959,
+          "no"
+        ],
+        "x00928_t_compare_cs_0__rel": [
+          -1.13483,
+          "yes"
+        ],
+        "x00929_t_compare_cs_0__rel": [
+          0.57676,
+          "yes"
+        ],
+        "x00931_t_compare_cs_0__rel": [
+          0.73438,
+          "no"
+        ],
+        "x00932_t_compare_cs_0__rel": [
+          2.38813,
+          "yes"
+        ],
+        "x00933_t_compare_cs_0__rel": [
+          -0.51562,
+          "yes"
+        ],
+        "x00934_t_compare_cs_0__rel": [
+          1.59375,
+          "yes"
+        ],
+        "x00935_t_compare_cs_0__rel": [
+          -2.26119,
+          "no"
+        ],
+        "x00936_t_compare_cs_0__rel": [
+          0.50359,
+          "yes"
+        ],
+        "x00937_t_compare_cs_0__rel": [
+          1.99137,
+          "yes"
+        ],
+        "x00939_t_compare_cs_0__rel": [
+          1.28125,
+          "yes"
+        ],
+        "x00940_t_compare_cs_0__rel": [
+          -0.0524,
+          "yes"
+        ],
+        "x00942_t_compare_cs_0__rel": [
+          0.59854,
+          "yes"
+        ],
+        "x00946_t_compare_cs_0__rel": [
+          -0.85011,
+          "no"
+        ],
+        "x00949_t_compare_cs_0__rel": [
+          -4.45827,
+          "no"
+        ],
+        "x00950_t_compare_cs_0__rel": [
+          -0.04797,
+          "yes"
+        ],
+        "x00951_t_compare_cs_0__rel": [
+          -0.34686,
+          "no"
+        ],
+        "x00952_t_compare_cs_0__rel": [
+          0.97043,
+          "no"
+        ],
+        "x00953_t_compare_cs_0__rel": [
+          2.29359,
+          "yes"
+        ],
+        "x00954_t_compare_cs_0__rel": [
+          1.12736,
+          "yes"
+        ],
+        "x00955_t_compare_cs_0__rel": [
+          -5.72982,
+          "no"
+        ],
+        "x00956_t_compare_cs_0__rel": [
+          -0.36838,
+          "no"
+        ],
+        "x00958_t_compare_cs_0__rel": [
+          -1.86147,
+          "no"
+        ],
+        "x00962_t_compare_cs_0__rel": [
+          -1.46349,
+          "no"
+        ],
+        "x00965_t_compare_cs_0__rel": [
+          0.35938,
+          "no"
+        ],
+        "x00969_t_compare_cs_0__rel": [
+          0.3502,
+          "yes"
+        ],
+        "x00970_t_compare_cs_0__rel": [
+          1.97568,
+          "yes"
+        ],
+        "x00971_t_compare_cs_0__rel": [
+          -2.7492,
+          "no"
+        ],
+        "x00972_t_compare_cs_0__rel": [
+          -0.43907,
+          "no"
+        ],
+        "x00974_t_compare_cs_0__rel": [
+          -0.26915,
+          "no"
+        ],
+        "x00975_t_compare_cs_0__rel": [
+          0.3125,
+          "yes"
+        ],
+        "x00976_t_compare_cs_0__rel": [
+          1.60937,
+          "yes"
+        ],
+        "x00977_t_compare_cs_0__rel": [
+          -1.32817,
+          "no"
+        ],
+        "x00978_t_compare_cs_0__rel": [
+          -0.49127,
+          "no"
+        ],
+        "x00979_t_compare_cs_0__rel": [
+          -0.75727,
+          "no"
+        ],
+        "x00980_t_compare_cs_0__rel": [
+          -0.49784,
+          "yes"
+        ],
+        "x00981_t_compare_cs_0__rel": [
+          -0.03757,
+          "no"
+        ],
+        "x00982_t_compare_cs_0__rel": [
+          -1.2987,
+          "no"
+        ],
+        "x00986_t_compare_cs_0__rel": [
+          -2.85192,
+          "no"
+        ],
+        "x00987_t_compare_cs_0__rel": [
+          2.48288,
+          "yes"
+        ],
+        "x00988_t_compare_cs_0__rel": [
+          -2.41964,
+          "no"
+        ],
+        "x00989_t_compare_cs_0__rel": [
+          -0.38017,
+          "yes"
+        ],
+        "x00990_t_compare_cs_0__rel": [
+          0.43045,
+          "no"
+        ],
+        "x00993_t_compare_cs_0__rel": [
+          1.59734,
+          "yes"
+        ],
+        "x00994_t_compare_cs_0__rel": [
+          0.91634,
+          "yes"
+        ],
+        "x00995_t_compare_cs_0__rel": [
+          1.64971,
+          "no"
+        ],
+        "x00996_t_compare_cs_0__rel": [
+          -4.1788,
+          "no"
+        ],
+        "x00997_t_compare_cs_0__rel": [
+          -0.39062,
+          "yes"
+        ],
+        "x00998_t_compare_cs_0__rel": [
+          -0.91679,
+          "no"
+        ],
+        "x01000_t_compare_cs_0__rel": [
+          2.4541,
+          "no"
+        ],
+        "x01001_t_compare_cs_0__rel": [
+          3.34055,
+          "yes"
+        ],
+        "x01003_t_compare_cs_0__rel": [
+          -2.50199,
+          "no"
+        ],
+        "x01005_t_compare_cs_0__rel": [
+          0.88859,
+          "no"
+        ],
+        "x01007_t_compare_cs_0__rel": [
+          -0.42857,
+          "yes"
+        ],
+        "x01008_t_compare_cs_0__rel": [
+          1.01137,
+          "no"
+        ],
+        "x01010_t_compare_cs_0__rel": [
+          -0.99617,
+          "no"
+        ],
+        "x01011_t_compare_cs_0__rel": [
+          0.07036,
+          "yes"
+        ],
+        "x01012_t_compare_cs_0__rel": [
+          1.07969,
+          "no"
+        ],
+        "x01013_t_compare_cs_0__rel": [
+          1.11041,
+          "yes"
+        ],
+        "x01014_t_compare_cs_0__rel": [
+          2.44985,
+          "yes"
+        ],
+        "x01015_t_compare_cs_0__rel": [
+          0.46718,
+          "no"
+        ],
+        "x01016_t_compare_cs_0__rel": [
+          0.31797,
+          "no"
+        ],
+        "x01018_t_compare_cs_0__rel": [
+          2.4031,
+          "yes"
+        ],
+        "x01021_t_compare_cs_0__rel": [
+          -0.431,
+          "yes"
+        ],
+        "x01022_t_compare_cs_0__rel": [
+          3.60572,
+          "yes"
+        ],
+        "x01024_t_compare_cs_0__rel": [
+          -0.75298,
+          "no"
+        ],
+        "x01026_t_compare_cs_0__rel": [
+          0.93814,
+          "no"
+        ],
+        "x01027_t_compare_cs_0__rel": [
+          -0.58518,
+          "no"
+        ],
+        "x01029_t_compare_cs_0__rel": [
+          2.52319,
+          "yes"
+        ],
+        "x01030_t_compare_cs_0__rel": [
+          1.61868,
+          "yes"
+        ],
+        "x01031_t_compare_cs_0__rel": [
+          -0.97644,
+          "yes"
+        ],
+        "x01032_t_compare_cs_0__rel": [
+          -0.44596,
+          "no"
+        ],
+        "x01033_t_compare_cs_0__rel": [
+          0.26562,
+          "no"
+        ],
+        "x01035_t_compare_cs_0__rel": [
+          -1.22747,
+          "no"
+        ],
+        "x01039_t_compare_cs_0__rel": [
+          1.22678,
+          "yes"
+        ],
+        "x01041_t_compare_cs_0__rel": [
+          -0.5221,
+          "no"
+        ],
+        "x01042_t_compare_cs_0__rel": [
+          1.31998,
+          "yes"
+        ],
+        "x01043_t_compare_cs_0__rel": [
+          -1.05206,
+          "yes"
+        ],
+        "x01045_t_compare_cs_0__rel": [
+          -3.77244,
+          "no"
+        ],
+        "x01047_t_compare_cs_0__rel": [
+          1.00784,
+          "no"
+        ],
+        "x01048_t_compare_cs_0__rel": [
+          -0.89638,
+          "yes"
+        ],
+        "x01049_t_compare_cs_0__rel": [
+          -1.19809,
+          "no"
+        ],
+        "x01052_t_compare_cs_0__rel": [
+          -2.10728,
+          "no"
+        ],
+        "x01054_t_compare_cs_0__rel": [
+          -2.12404,
+          "no"
+        ],
+        "x01056_t_compare_cs_0__rel": [
+          1.8125,
+          "no"
+        ],
+        "x01057_t_compare_cs_0__rel": [
+          0.39063,
+          "yes"
+        ],
+        "x01058_t_compare_cs_0__rel": [
+          0.15041,
+          "no"
+        ],
+        "x01060_t_compare_cs_0__rel": [
+          -0.3201,
+          "no"
+        ],
+        "x01061_t_compare_cs_0__rel": [
+          2.90967,
+          "yes"
+        ],
+        "x01062_t_compare_cs_0__rel": [
+          -0.07561,
+          "yes"
+        ],
+        "x01064_t_compare_cs_0__rel": [
+          -0.09334,
+          "no"
+        ],
+        "x01066_t_compare_cs_0__rel": [
+          -0.27417,
+          "yes"
+        ],
+        "x01067_t_compare_cs_0__rel": [
+          0.48212,
+          "no"
+        ],
+        "x01068_t_compare_cs_0__rel": [
+          -0.0013,
+          "yes"
+        ],
+        "x01069_t_compare_cs_0__rel": [
+          1.15625,
+          "yes"
+        ],
+        "x01071_t_compare_cs_0__rel": [
+          -1.76811,
+          "no"
+        ],
+        "x01072_t_compare_cs_0__rel": [
+          2.1778,
+          "yes"
+        ],
+        "x01080_t_compare_cs_0__rel": [
+          -0.63623,
+          "no"
+        ],
+        "x01081_t_compare_cs_0__rel": [
+          0.82812,
+          "yes"
+        ],
+        "x01082_t_compare_cs_0__rel": [
+          -0.63197,
+          "no"
+        ],
+        "x01085_t_compare_cs_0__rel": [
+          -2.80017,
+          "no"
+        ],
+        "x01088_t_compare_cs_0__rel": [
+          1.0471,
+          "no"
+        ],
+        "x01089_t_compare_cs_0__rel": [
+          1.33627,
+          "no"
+        ],
+        "x01091_t_compare_cs_0__rel": [
+          -1.29984,
+          "no"
+        ],
+        "x01095_t_compare_cs_0__rel": [
+          1.04295,
+          "yes"
+        ],
+        "x01096_t_compare_cs_0__rel": [
+          -0.67914,
+          "no"
+        ],
+        "x01098_t_compare_cs_0__rel": [
+          -0.40266,
+          "no"
+        ],
+        "x01099_t_compare_cs_0__rel": [
+          -0.14181,
+          "no"
+        ],
+        "x01100_t_compare_cs_0__rel": [
+          -0.32507,
+          "yes"
+        ],
+        "x01101_t_compare_cs_0__rel": [
+          -1.25,
+          "no"
+        ],
+        "x01102_t_compare_cs_0__rel": [
+          0.375,
+          "yes"
+        ],
+        "x01104_t_compare_cs_0__rel": [
+          2.07812,
+          "yes"
+        ],
+        "x01105_t_compare_cs_0__rel": [
+          1.24119,
+          "yes"
+        ],
+        "x01109_t_compare_cs_0__rel": [
+          0.73731,
+          "yes"
+        ],
+        "x01110_t_compare_cs_0__rel": [
+          0.68791,
+          "no"
+        ],
+        "x01111_t_compare_cs_0__rel": [
+          -2.08558,
+          "no"
+        ],
+        "x01112_t_compare_cs_0__rel": [
+          -0.46714,
+          "yes"
+        ],
+        "x01113_t_compare_cs_0__rel": [
+          -2.48882,
+          "no"
+        ],
+        "x01114_t_compare_cs_0__rel": [
+          -0.17188,
+          "yes"
+        ],
+        "x01117_t_compare_cs_0__rel": [
+          -1.29786,
+          "yes"
+        ],
+        "x01119_t_compare_cs_0__rel": [
+          2.28472,
+          "no"
+        ],
+        "x01120_t_compare_cs_0__rel": [
+          -0.36336,
+          "yes"
+        ],
+        "x01122_t_compare_cs_0__rel": [
+          0.28915,
+          "yes"
+        ],
+        "x01125_t_compare_cs_0__rel": [
+          -1.93086,
+          "no"
+        ],
+        "x01126_t_compare_cs_0__rel": [
+          -1.37078,
+          "no"
+        ],
+        "x01127_t_compare_cs_0__rel": [
+          3.13055,
+          "yes"
+        ],
+        "x01128_t_compare_cs_0__rel": [
+          1.4375,
+          "yes"
+        ],
+        "x01129_t_compare_cs_0__rel": [
+          1.53531,
+          "no"
+        ],
+        "x01130_t_compare_cs_0__rel": [
+          -0.95057,
+          "no"
+        ],
+        "x01131_t_compare_cs_0__rel": [
+          -1.5123,
+          "no"
+        ],
+        "x01132_t_compare_cs_0__rel": [
+          -1.87195,
+          "no"
+        ],
+        "x01133_t_compare_cs_0__rel": [
+          0.13907,
+          "no"
+        ],
+        "x01135_t_compare_cs_0__rel": [
+          -2.17558,
+          "no"
+        ],
+        "x01136_t_compare_cs_0__rel": [
+          1.33761,
+          "yes"
+        ],
+        "x01137_t_compare_cs_0__rel": [
+          0.23053,
+          "no"
+        ],
+        "x01138_t_compare_cs_0__rel": [
+          1.21356,
+          "yes"
+        ],
+        "x01139_t_compare_cs_0__rel": [
+          -0.36702,
+          "no"
+        ],
+        "x01140_t_compare_cs_0__rel": [
+          -1.71577,
+          "no"
+        ],
+        "x01141_t_compare_cs_0__rel": [
+          2.23574,
+          "yes"
+        ],
+        "x01143_t_compare_cs_0__rel": [
+          -1.17187,
+          "no"
+        ],
+        "x01144_t_compare_cs_0__rel": [
+          -1.42238,
+          "yes"
+        ],
+        "x01145_t_compare_cs_0__rel": [
+          0.48698,
+          "yes"
+        ],
+        "x01146_t_compare_cs_0__rel": [
+          0.49683,
+          "yes"
+        ],
+        "x01149_t_compare_cs_0__rel": [
+          -0.79687,
+          "no"
+        ],
+        "x01150_t_compare_cs_0__rel": [
+          1.60938,
+          "yes"
+        ],
+        "x01151_t_compare_cs_0__rel": [
+          -0.14691,
+          "no"
+        ],
+        "x01152_t_compare_cs_0__rel": [
+          -0.14062,
+          "no"
+        ],
+        "x01153_t_compare_cs_0__rel": [
+          0.98231,
+          "no"
+        ],
+        "x01154_t_compare_cs_0__rel": [
+          2.17188,
+          "no"
+        ],
+        "x01155_t_compare_cs_0__rel": [
+          1.05311,
+          "no"
+        ],
+        "x01157_t_compare_cs_0__rel": [
+          -1.16125,
+          "no"
+        ],
+        "x01158_t_compare_cs_0__rel": [
+          -1.05921,
+          "no"
+        ],
+        "x01159_t_compare_cs_0__rel": [
+          2.28169,
+          "yes"
+        ],
+        "x01160_t_compare_cs_0__rel": [
+          -2.65711,
+          "no"
+        ],
+        "x01161_t_compare_cs_0__rel": [
+          0.71201,
+          "yes"
+        ],
+        "x01163_t_compare_cs_0__rel": [
+          2.43868,
+          "yes"
+        ],
+        "x01164_t_compare_cs_0__rel": [
+          0.6458,
+          "no"
+        ],
+        "x01165_t_compare_cs_0__rel": [
+          1.05722,
+          "no"
+        ],
+        "x01167_t_compare_cs_0__rel": [
+          0.45675,
+          "no"
+        ],
+        "x01168_t_compare_cs_0__rel": [
+          -1.58677,
+          "no"
+        ],
+        "x01169_t_compare_cs_0__rel": [
+          -3.6606,
+          "no"
+        ],
+        "x01171_t_compare_cs_0__rel": [
+          -4.10172,
+          "no"
+        ],
+        "x01172_t_compare_cs_0__rel": [
+          -1.02425,
+          "no"
+        ],
+        "x01173_t_compare_cs_0__rel": [
+          0.88753,
+          "yes"
+        ],
+        "x01175_t_compare_cs_0__rel": [
+          -0.95737,
+          "no"
+        ],
+        "x01176_t_compare_cs_0__rel": [
+          -0.80013,
+          "yes"
+        ],
+        "x01178_t_compare_cs_0__rel": [
+          0.48689,
+          "no"
+        ],
+        "x01179_t_compare_cs_0__rel": [
+          -0.06388,
+          "yes"
+        ],
+        "x01180_t_compare_cs_0__rel": [
+          -1.70127,
+          "no"
+        ],
+        "x01181_t_compare_cs_0__rel": [
+          1.38653,
+          "yes"
+        ],
+        "x01182_t_compare_cs_0__rel": [
+          1.12245,
+          "no"
+        ],
+        "x01183_t_compare_cs_0__rel": [
+          -1.43918,
+          "no"
+        ],
+        "x01184_t_compare_cs_0__rel": [
+          -0.0393,
+          "no"
+        ],
+        "x01185_t_compare_cs_0__rel": [
+          1.18086,
+          "no"
+        ],
+        "x01187_t_compare_cs_0__rel": [
+          -1.82465,
+          "no"
+        ],
+        "x01189_t_compare_cs_0__rel": [
+          1.71632,
+          "no"
+        ],
+        "x01190_t_compare_cs_0__rel": [
+          1.15244,
+          "no"
+        ],
+        "x01192_t_compare_cs_0__rel": [
+          -3.10398,
+          "no"
+        ],
+        "x01195_t_compare_cs_0__rel": [
+          -1.35938,
+          "no"
+        ],
+        "x01198_t_compare_cs_0__rel": [
+          0.90379,
+          "yes"
+        ],
+        "x01199_t_compare_cs_0__rel": [
+          2.08109,
+          "no"
+        ],
+        "x01200_t_compare_cs_0__rel": [
+          0.69836,
+          "no"
+        ],
+        "x01202_t_compare_cs_0__rel": [
+          0.66489,
+          "no"
+        ],
+        "x01205_t_compare_cs_0__rel": [
+          1.94984,
+          "yes"
+        ],
+        "x01211_t_compare_cs_0__rel": [
+          0.59748,
+          "no"
+        ],
+        "x01212_t_compare_cs_0__rel": [
+          -5.35858,
+          "no"
+        ],
+        "x01213_t_compare_cs_0__rel": [
+          0.76073,
+          "no"
+        ],
+        "x01214_t_compare_cs_0__rel": [
+          0.26375,
+          "no"
+        ],
+        "x01215_t_compare_cs_0__rel": [
+          2.31516,
+          "no"
+        ],
+        "x01216_t_compare_cs_0__rel": [
+          -2.68257,
+          "no"
+        ],
+        "x01217_t_compare_cs_0__rel": [
+          2.50431,
+          "yes"
+        ],
+        "x01218_t_compare_cs_0__rel": [
+          0.43166,
+          "yes"
+        ],
+        "x01219_t_compare_cs_0__rel": [
+          1.39732,
+          "no"
+        ],
+        "x01221_t_compare_cs_0__rel": [
+          1.9487,
+          "yes"
+        ],
+        "x01222_t_compare_cs_0__rel": [
+          -3.1385,
+          "no"
+        ],
+        "x01223_t_compare_cs_0__rel": [
+          0.52248,
+          "yes"
+        ],
+        "x01224_t_compare_cs_0__rel": [
+          -3.33812,
+          "no"
+        ],
+        "x01226_t_compare_cs_0__rel": [
+          -0.92115,
+          "no"
+        ],
+        "x01227_t_compare_cs_0__rel": [
+          2.08977,
+          "yes"
+        ],
+        "x01228_t_compare_cs_0__rel": [
+          -0.12198,
+          "yes"
+        ],
+        "x01229_t_compare_cs_0__rel": [
+          0.24092,
+          "yes"
+        ],
+        "x01231_t_compare_cs_0__rel": [
+          0.39062,
+          "yes"
+        ],
+        "x01232_t_compare_cs_0__rel": [
+          1.14755,
+          "no"
+        ],
+        "x01233_t_compare_cs_0__rel": [
+          -1.69107,
+          "no"
+        ],
+        "x01234_t_compare_cs_0__rel": [
+          3.652,
+          "yes"
+        ],
+        "x01235_t_compare_cs_0__rel": [
+          -2.42247,
+          "no"
+        ],
+        "x01236_t_compare_cs_0__rel": [
+          0.32287,
+          "no"
+        ],
+        "x01237_t_compare_cs_0__rel": [
+          -0.76187,
+          "yes"
+        ],
+        "x01240_t_compare_cs_0__rel": [
+          -1.01654,
+          "no"
+        ],
+        "x01241_t_compare_cs_0__rel": [
+          -0.49347,
+          "no"
+        ],
+        "x01242_t_compare_cs_0__rel": [
+          -0.50097,
+          "no"
+        ],
+        "x01243_t_compare_cs_0__rel": [
+          -3.68293,
+          "no"
+        ],
+        "x01244_t_compare_cs_0__rel": [
+          -0.26784,
+          "no"
+        ],
+        "x01245_t_compare_cs_0__rel": [
+          -1.84223,
+          "no"
+        ],
+        "x01246_t_compare_cs_0__rel": [
+          0.67222,
+          "yes"
+        ],
+        "x01248_t_compare_cs_0__rel": [
+          1.27298,
+          "yes"
+        ],
+        "x01249_t_compare_cs_0__rel": [
+          1.28463,
+          "yes"
+        ],
+        "x01251_t_compare_cs_0__rel": [
+          1.90845,
+          "no"
+        ],
+        "x01252_t_compare_cs_0__rel": [
+          2.25031,
+          "yes"
+        ],
+        "x01253_t_compare_cs_0__rel": [
+          -0.40481,
+          "yes"
+        ],
+        "x01255_t_compare_cs_0__rel": [
+          0.04688,
+          "yes"
+        ],
+        "x01257_t_compare_cs_0__rel": [
+          0.25534,
+          "no"
+        ],
+        "x01259_t_compare_cs_0__rel": [
+          -2.40966,
+          "no"
+        ],
+        "x01260_t_compare_cs_0__rel": [
+          1.98483,
+          "no"
+        ],
+        "x01261_t_compare_cs_0__rel": [
+          1.65432,
+          "no"
+        ],
+        "x01264_t_compare_cs_0__rel": [
+          1.21238,
+          "yes"
+        ],
+        "x01265_t_compare_cs_0__rel": [
+          -1.28125,
+          "yes"
+        ],
+        "x01266_t_compare_cs_0__rel": [
+          0.73438,
+          "yes"
+        ],
+        "x01268_t_compare_cs_0__rel": [
+          -1.25905,
+          "no"
+        ],
+        "x01270_t_compare_cs_0__rel": [
+          0.29701,
+          "no"
+        ],
+        "x01271_t_compare_cs_0__rel": [
+          -0.31621,
+          "yes"
+        ],
+        "x01272_t_compare_cs_0__rel": [
+          -2.45312,
+          "no"
+        ],
+        "x01273_t_compare_cs_0__rel": [
+          1.05493,
+          "yes"
+        ],
+        "x01277_t_compare_cs_0__rel": [
+          -2.26247,
+          "no"
+        ],
+        "x01278_t_compare_cs_0__rel": [
+          1.30874,
+          "yes"
+        ],
+        "x01281_t_compare_cs_0__rel": [
+          -2.10293,
+          "no"
+        ],
+        "x01282_t_compare_cs_0__rel": [
+          -0.49215,
+          "no"
+        ],
+        "x01283_t_compare_cs_0__rel": [
+          -0.94631,
+          "no"
+        ],
+        "x01285_t_compare_cs_0__rel": [
+          0.92188,
+          "no"
+        ],
+        "x01286_t_compare_cs_0__rel": [
+          2.69528,
+          "yes"
+        ],
+        "x01288_t_compare_cs_0__rel": [
+          0.25451,
+          "no"
+        ],
+        "x01290_t_compare_cs_0__rel": [
+          0.60972,
+          "yes"
+        ],
+        "x01291_t_compare_cs_0__rel": [
+          2.51709,
+          "yes"
+        ],
+        "x01292_t_compare_cs_0__rel": [
+          2.41111,
+          "yes"
+        ],
+        "x01296_t_compare_cs_0__rel": [
+          -1.635,
+          "no"
+        ],
+        "x01299_t_compare_cs_0__rel": [
+          0.52717,
+          "yes"
+        ],
+        "x01301_t_compare_cs_0__rel": [
+          -1.0818,
+          "no"
+        ],
+        "x01302_t_compare_cs_0__rel": [
+          0.90249,
+          "no"
+        ],
+        "x01303_t_compare_cs_0__rel": [
+          2.739,
+          "no"
+        ],
+        "x01307_t_compare_cs_0__rel": [
+          -1.36941,
+          "no"
+        ],
+        "x01308_t_compare_cs_0__rel": [
+          1.14207,
+          "yes"
+        ],
+        "x01309_t_compare_cs_0__rel": [
+          0.05537,
+          "no"
+        ],
+        "x01310_t_compare_cs_0__rel": [
+          2.12161,
+          "yes"
+        ],
+        "x01312_t_compare_cs_0__rel": [
+          1.44449,
+          "no"
+        ],
+        "x01313_t_compare_cs_0__rel": [
+          3.10045,
+          "yes"
+        ],
+        "x01314_t_compare_cs_0__rel": [
+          -4.0292,
+          "no"
+        ],
+        "x01315_t_compare_cs_0__rel": [
+          1.15815,
+          "yes"
+        ],
+        "x01316_t_compare_cs_0__rel": [
+          -0.50026,
+          "no"
+        ],
+        "x01317_t_compare_cs_0__rel": [
+          0.14804,
+          "yes"
+        ],
+        "x01320_t_compare_cs_0__rel": [
+          3.18412,
+          "no"
+        ],
+        "x01321_t_compare_cs_0__rel": [
+          -1.3696,
+          "no"
+        ],
+        "x01322_t_compare_cs_0__rel": [
+          0.75693,
+          "yes"
+        ],
+        "x01323_t_compare_cs_0__rel": [
+          0.07331,
+          "no"
+        ],
+        "x01325_t_compare_cs_0__rel": [
+          -1.11686,
+          "no"
+        ],
+        "x01328_t_compare_cs_0__rel": [
+          2.22005,
+          "yes"
+        ],
+        "x01329_t_compare_cs_0__rel": [
+          0.09176,
+          "no"
+        ],
+        "x01332_t_compare_cs_0__rel": [
+          2.44604,
+          "no"
+        ],
+        "x01333_t_compare_cs_0__rel": [
+          1.74782,
+          "yes"
+        ],
+        "x01334_t_compare_cs_0__rel": [
+          1.82877,
+          "yes"
+        ],
+        "x01338_t_compare_cs_0__rel": [
+          -2.25655,
+          "no"
+        ],
+        "x01339_t_compare_cs_0__rel": [
+          -0.14912,
+          "yes"
+        ],
+        "x01340_t_compare_cs_0__rel": [
+          1.97314,
+          "yes"
+        ],
+        "x01342_t_compare_cs_0__rel": [
+          1.07688,
+          "yes"
+        ],
+        "x01343_t_compare_cs_0__rel": [
+          -0.78992,
+          "no"
+        ],
+        "x01344_t_compare_cs_0__rel": [
+          2.43377,
+          "yes"
+        ],
+        "x01345_t_compare_cs_0__rel": [
+          1.96863,
+          "yes"
+        ],
+        "x01346_t_compare_cs_0__rel": [
+          -4.4286,
+          "no"
+        ],
+        "x01347_t_compare_cs_0__rel": [
+          0.01726,
+          "yes"
+        ],
+        "x01349_t_compare_cs_0__rel": [
+          -2.52143,
+          "no"
+        ],
+        "x01350_t_compare_cs_0__rel": [
+          -1.62334,
+          "no"
+        ],
+        "x01351_t_compare_cs_0__rel": [
+          3.27353,
+          "yes"
+        ],
+        "x01352_t_compare_cs_0__rel": [
+          -1.06911,
+          "no"
+        ],
+        "x01353_t_compare_cs_0__rel": [
+          -1.66538,
+          "no"
+        ],
+        "x01356_t_compare_cs_0__rel": [
+          -0.80656,
+          "no"
+        ],
+        "x01358_t_compare_cs_0__rel": [
+          -0.15769,
+          "no"
+        ],
+        "x01359_t_compare_cs_0__rel": [
+          -1.68137,
+          "no"
+        ],
+        "x01361_t_compare_cs_0__rel": [
+          -0.82496,
+          "no"
+        ],
+        "x01362_t_compare_cs_0__rel": [
+          0.72093,
+          "yes"
+        ],
+        "x01363_t_compare_cs_0__rel": [
+          -2.28604,
+          "no"
+        ],
+        "x01364_t_compare_cs_0__rel": [
+          -0.7398,
+          "no"
+        ],
+        "x01365_t_compare_cs_0__rel": [
+          1.37683,
+          "yes"
+        ],
+        "x01368_t_compare_cs_0__rel": [
+          -0.42188,
+          "yes"
+        ],
+        "x01369_t_compare_cs_0__rel": [
+          -5.80627,
+          "no"
+        ],
+        "x01370_t_compare_cs_0__rel": [
+          -1.21353,
+          "no"
+        ],
+        "x01372_t_compare_cs_0__rel": [
+          2.57666,
+          "no"
+        ],
+        "x01374_t_compare_cs_0__rel": [
+          2.15878,
+          "yes"
+        ],
+        "x01375_t_compare_cs_0__rel": [
+          -0.96036,
+          "no"
+        ],
+        "x01376_t_compare_cs_0__rel": [
+          -0.933,
+          "no"
+        ],
+        "x01377_t_compare_cs_0__rel": [
+          0.5477,
+          "no"
+        ],
+        "x01380_t_compare_cs_0__rel": [
+          1.89964,
+          "yes"
+        ],
+        "x01381_t_compare_cs_0__rel": [
+          3.49409,
+          "yes"
+        ],
+        "x01382_t_compare_cs_0__rel": [
+          0.69417,
+          "no"
+        ],
+        "x01385_t_compare_cs_0__rel": [
+          1.26182,
+          "yes"
+        ],
+        "x01386_t_compare_cs_0__rel": [
+          0.96139,
+          "yes"
+        ],
+        "x01387_t_compare_cs_0__rel": [
+          3.79289,
+          "yes"
+        ],
+        "x01388_t_compare_cs_0__rel": [
+          0.77814,
+          "no"
+        ],
+        "x01390_t_compare_cs_0__rel": [
+          -0.82803,
+          "no"
+        ],
+        "x01391_t_compare_cs_0__rel": [
+          -0.20082,
+          "no"
+        ],
+        "x01393_t_compare_cs_0__rel": [
+          -1.39328,
+          "no"
+        ],
+        "x01394_t_compare_cs_0__rel": [
+          -3.08716,
+          "no"
+        ],
+        "x01395_t_compare_cs_0__rel": [
+          -0.39466,
+          "yes"
+        ],
+        "x01396_t_compare_cs_0__rel": [
+          -3.31459,
+          "no"
+        ],
+        "x01397_t_compare_cs_0__rel": [
+          -0.05043,
+          "no"
+        ],
+        "x01398_t_compare_cs_0__rel": [
+          2.49659,
+          "yes"
+        ],
+        "x01401_t_compare_cs_0__rel": [
+          1.59874,
+          "yes"
+        ],
+        "x01402_t_compare_cs_0__rel": [
+          1.95802,
+          "yes"
+        ],
+        "x01403_t_compare_cs_0__rel": [
+          0.38407,
+          "yes"
+        ],
+        "x01404_t_compare_cs_0__rel": [
+          0.56754,
+          "no"
+        ],
+        "x01405_t_compare_cs_0__rel": [
+          1.02617,
+          "no"
+        ],
+        "x01406_t_compare_cs_0__rel": [
+          0.95167,
+          "yes"
+        ],
+        "x01407_t_compare_cs_0__rel": [
+          1.13566,
+          "yes"
+        ],
+        "x01408_t_compare_cs_0__rel": [
+          3.44888,
+          "yes"
+        ],
+        "x01409_t_compare_cs_0__rel": [
+          -0.29994,
+          "yes"
+        ],
+        "x01410_t_compare_cs_0__rel": [
+          -1.49851,
+          "no"
+        ],
+        "x01412_t_compare_cs_0__rel": [
+          1.39062,
+          "yes"
+        ],
+        "x01413_t_compare_cs_0__rel": [
+          0.90003,
+          "yes"
+        ],
+        "x01414_t_compare_cs_0__rel": [
+          0.52974,
+          "no"
+        ],
+        "x01415_t_compare_cs_0__rel": [
+          1.26896,
+          "no"
+        ],
+        "x01416_t_compare_cs_0__rel": [
+          -1.63316,
+          "no"
+        ],
+        "x01417_t_compare_cs_0__rel": [
+          0.69088,
+          "yes"
+        ],
+        "x01418_t_compare_cs_0__rel": [
+          -1.45748,
+          "yes"
+        ],
+        "x01419_t_compare_cs_0__rel": [
+          -2.17187,
+          "no"
+        ],
+        "x01420_t_compare_cs_0__rel": [
+          0.96324,
+          "yes"
+        ],
+        "x01421_t_compare_cs_0__rel": [
+          -0.42922,
+          "yes"
+        ],
+        "x01423_t_compare_cs_0__rel": [
+          2.29601,
+          "yes"
+        ],
+        "x01427_t_compare_cs_0__rel": [
+          0.375,
+          "yes"
+        ],
+        "x01428_t_compare_cs_0__rel": [
+          -2.44576,
+          "no"
+        ],
+        "x01430_t_compare_cs_0__rel": [
+          -4.13574,
+          "no"
+        ],
+        "x01434_t_compare_cs_0__rel": [
+          0.65096,
+          "no"
+        ],
+        "x01435_t_compare_cs_0__rel": [
+          2.9931,
+          "yes"
+        ],
+        "x01437_t_compare_cs_0__rel": [
+          -2.70052,
+          "no"
+        ],
+        "x01438_t_compare_cs_0__rel": [
+          -0.92352,
+          "yes"
+        ],
+        "x01441_t_compare_cs_0__rel": [
+          -3.05588,
+          "no"
+        ],
+        "x01442_t_compare_cs_0__rel": [
+          -0.42586,
+          "no"
+        ],
+        "x01444_t_compare_cs_0__rel": [
+          0.22955,
+          "yes"
+        ],
+        "x01445_t_compare_cs_0__rel": [
+          2.57471,
+          "yes"
+        ],
+        "x01446_t_compare_cs_0__rel": [
+          -1.13842,
+          "no"
+        ],
+        "x01447_t_compare_cs_0__rel": [
+          -0.07543,
+          "yes"
+        ],
+        "x01448_t_compare_cs_0__rel": [
+          1.29688,
+          "yes"
+        ],
+        "x01449_t_compare_cs_0__rel": [
+          3.29986,
+          "yes"
+        ],
+        "x01450_t_compare_cs_0__rel": [
+          -2.00157,
+          "no"
+        ],
+        "x01452_t_compare_cs_0__rel": [
+          0.42644,
+          "no"
+        ],
+        "x01455_t_compare_cs_0__rel": [
+          2.71632,
+          "yes"
+        ],
+        "x01457_t_compare_cs_0__rel": [
+          0.24251,
+          "yes"
+        ],
+        "x01458_t_compare_cs_0__rel": [
+          -0.74009,
+          "no"
+        ],
+        "x01459_t_compare_cs_0__rel": [
+          -0.3677,
+          "no"
+        ],
+        "x01460_t_compare_cs_0__rel": [
+          -2.76461,
+          "no"
+        ],
+        "x01461_t_compare_cs_0__rel": [
+          1.22676,
+          "no"
+        ],
+        "x01462_t_compare_cs_0__rel": [
+          -1.62344,
+          "no"
+        ],
+        "x01463_t_compare_cs_0__rel": [
+          -1.94593,
+          "no"
+        ],
+        "x01464_t_compare_cs_0__rel": [
+          1.71084,
+          "yes"
+        ],
+        "x01465_t_compare_cs_0__rel": [
+          -0.07723,
+          "yes"
+        ],
+        "x01466_t_compare_cs_0__rel": [
+          2.55061,
+          "yes"
+        ],
+        "x01468_t_compare_cs_0__rel": [
+          1.21034,
+          "yes"
+        ],
+        "x01469_t_compare_cs_0__rel": [
+          -4.9194,
+          "no"
+        ],
+        "x01472_t_compare_cs_0__rel": [
+          0.6916,
+          "no"
+        ],
+        "x01473_t_compare_cs_0__rel": [
+          1.8843,
+          "yes"
+        ],
+        "x01474_t_compare_cs_0__rel": [
+          -1.61093,
+          "no"
+        ],
+        "x01476_t_compare_cs_0__rel": [
+          3.24915,
+          "yes"
+        ],
+        "x01478_t_compare_cs_0__rel": [
+          -0.78058,
+          "no"
+        ],
+        "x01479_t_compare_cs_0__rel": [
+          0.19632,
+          "no"
+        ],
+        "x01480_t_compare_cs_0__rel": [
+          -0.58518,
+          "no"
+        ],
+        "x01481_t_compare_cs_0__rel": [
+          1.96021,
+          "no"
+        ],
+        "x01482_t_compare_cs_0__rel": [
+          0.88405,
+          "yes"
+        ],
+        "x01483_t_compare_cs_0__rel": [
+          -0.20609,
+          "no"
+        ],
+        "x01484_t_compare_cs_0__rel": [
+          0.044,
+          "yes"
+        ],
+        "x01485_t_compare_cs_0__rel": [
+          -0.33503,
+          "yes"
+        ],
+        "x01486_t_compare_cs_0__rel": [
+          0.64212,
+          "yes"
+        ],
+        "x01487_t_compare_cs_0__rel": [
+          -1.43218,
+          "yes"
+        ],
+        "x01488_t_compare_cs_0__rel": [
+          -0.77286,
+          "yes"
+        ],
+        "x01489_t_compare_cs_0__rel": [
+          -0.07003,
+          "no"
+        ],
+        "x01490_t_compare_cs_0__rel": [
+          -0.45587,
+          "yes"
+        ],
+        "x01491_t_compare_cs_0__rel": [
+          1.57659,
+          "yes"
+        ],
+        "x01492_t_compare_cs_0__rel": [
+          1.27365,
+          "no"
+        ],
+        "x01495_t_compare_cs_0__rel": [
+          -0.16338,
+          "yes"
+        ],
+        "x01497_t_compare_cs_0__rel": [
+          -0.70687,
+          "no"
+        ],
+        "x01498_t_compare_cs_0__rel": [
+          0.57384,
+          "no"
+        ],
+        "s00010_t_compare_cs_0__rel": [
+          -1.6935,
+          "no"
+        ],
+        "s00021_t_compare_cs_0__rel": [
+          1.27377,
+          "yes"
+        ],
+        "s00036_t_compare_cs_0__rel": [
+          -1.18927,
+          "no"
+        ],
+        "s00040_t_compare_cs_0__rel": [
+          0.33195,
+          "yes"
+        ],
+        "s00046_t_compare_cs_0__rel": [
+          -0.42746,
+          "yes"
+        ],
+        "s00073_t_compare_cs_0__rel": [
+          -0.30396,
+          "no"
+        ],
+        "s00077_t_compare_cs_0__rel": [
+          0.02376,
+          "yes"
+        ],
+        "s00080_t_compare_cs_0__rel": [
+          -0.01572,
+          "no"
+        ],
+        "s00101_t_compare_cs_0__rel": [
+          -0.71797,
+          "no"
+        ],
+        "s00114_t_compare_cs_0__rel": [
+          0.52187,
+          "no"
+        ],
+        "s00137_t_compare_cs_0__rel": [
+          0.1047,
+          "yes"
+        ],
+        "s00152_t_compare_cs_0__rel": [
+          0.17422,
+          "no"
+        ],
+        "s00155_t_compare_cs_0__rel": [
+          -4.1852,
+          "no"
+        ],
+        "s00157_t_compare_cs_0__rel": [
+          0.21896,
+          "yes"
+        ],
+        "s00168_t_compare_cs_0__rel": [
+          1.99216,
+          "yes"
+        ],
+        "s00170_t_compare_cs_0__rel": [
+          1.93353,
+          "yes"
+        ],
+        "s00172_t_compare_cs_0__rel": [
+          0.16755,
+          "no"
+        ],
+        "s00189_t_compare_cs_0__rel": [
+          0.08058,
+          "no"
+        ],
+        "s00191_t_compare_cs_0__rel": [
+          0.21103,
+          "no"
+        ],
+        "s00221_t_compare_cs_0__rel": [
+          2.7396,
+          "no"
+        ],
+        "s00222_t_compare_cs_0__rel": [
+          -3.01039,
+          "no"
+        ],
+        "s00231_t_compare_cs_0__rel": [
+          -1.45313,
+          "no"
+        ],
+        "s00235_t_compare_cs_0__rel": [
+          1.77566,
+          "yes"
+        ],
+        "s00248_t_compare_cs_0__rel": [
+          -0.16525,
+          "no"
+        ],
+        "s00249_t_compare_cs_0__rel": [
+          -1.47253,
+          "yes"
+        ],
+        "s00255_t_compare_cs_0__rel": [
+          0.67687,
+          "yes"
+        ],
+        "s00266_t_compare_cs_0__rel": [
+          -0.13153,
+          "yes"
+        ],
+        "s00276_t_compare_cs_0__rel": [
+          1.57654,
+          "yes"
+        ],
+        "s00307_t_compare_cs_0__rel": [
+          2.86021,
+          "yes"
+        ],
+        "s00313_t_compare_cs_0__rel": [
+          1.39135,
+          "yes"
+        ],
+        "s00328_t_compare_cs_0__rel": [
+          -3.50732,
+          "no"
+        ],
+        "s00343_t_compare_cs_0__rel": [
+          -1.27113,
+          "no"
+        ],
+        "s00359_t_compare_cs_0__rel": [
+          -0.27393,
+          "yes"
+        ],
+        "s00361_t_compare_cs_0__rel": [
+          0.33476,
+          "yes"
+        ],
+        "s00362_t_compare_cs_0__rel": [
+          -0.09461,
+          "no"
+        ],
+        "s00370_t_compare_cs_0__rel": [
+          3.35363,
+          "yes"
+        ],
+        "s00371_t_compare_cs_0__rel": [
+          -1.13306,
+          "no"
+        ],
+        "s00385_t_compare_cs_0__rel": [
+          -0.93253,
+          "yes"
+        ],
+        "s00414_t_compare_cs_0__rel": [
+          1.2085,
+          "no"
+        ],
+        "s00428_t_compare_cs_0__rel": [
+          3.21875,
+          "no"
+        ],
+        "s00486_t_compare_cs_0__rel": [
+          -0.57533,
+          "no"
+        ],
+        "s00493_t_compare_cs_0__rel": [
+          3.83714,
+          "yes"
+        ],
+        "s00507_t_compare_cs_0__rel": [
+          -0.50946,
+          "yes"
+        ],
+        "s00510_t_compare_cs_0__rel": [
+          -3.23785,
+          "no"
+        ],
+        "s00514_t_compare_cs_0__rel": [
+          -1.75735,
+          "no"
+        ],
+        "s00518_t_compare_cs_0__rel": [
+          2.00159,
+          "no"
+        ],
+        "s00522_t_compare_cs_0__rel": [
+          -1.09122,
+          "no"
+        ],
+        "s00525_t_compare_cs_0__rel": [
+          -3.29195,
+          "no"
+        ],
+        "s00544_t_compare_cs_0__rel": [
+          -0.62663,
+          "no"
+        ],
+        "s00570_t_compare_cs_0__rel": [
+          1.56626,
+          "no"
+        ],
+        "s00585_t_compare_cs_0__rel": [
+          3.31294,
+          "yes"
+        ],
+        "s00598_t_compare_cs_0__rel": [
+          2.42327,
+          "yes"
+        ],
+        "s00599_t_compare_cs_0__rel": [
+          -0.75,
+          "yes"
+        ],
+        "s00617_t_compare_cs_0__rel": [
+          -3.74466,
+          "no"
+        ],
+        "s00620_t_compare_cs_0__rel": [
+          -3.53,
+          "no"
+        ],
+        "s00624_t_compare_cs_0__rel": [
+          3.29087,
+          "yes"
+        ],
+        "s00641_t_compare_cs_0__rel": [
+          -0.99356,
+          "no"
+        ],
+        "s00670_t_compare_cs_0__rel": [
+          1.16775,
+          "no"
+        ],
+        "s00674_t_compare_cs_0__rel": [
+          2.44491,
+          "yes"
+        ],
+        "s00690_t_compare_cs_0__rel": [
+          0.89916,
+          "no"
+        ],
+        "s00736_t_compare_cs_0__rel": [
+          0.14665,
+          "yes"
+        ],
+        "s00779_t_compare_cs_0__rel": [
+          3.29179,
+          "yes"
+        ],
+        "s00782_t_compare_cs_0__rel": [
+          2.40302,
+          "yes"
+        ],
+        "s00790_t_compare_cs_0__rel": [
+          -0.71875,
+          "yes"
+        ],
+        "s00793_t_compare_cs_0__rel": [
+          1.30447,
+          "yes"
+        ],
+        "s00818_t_compare_cs_0__rel": [
+          0.40753,
+          "no"
+        ],
+        "s00826_t_compare_cs_0__rel": [
+          0.65217,
+          "yes"
+        ],
+        "s00848_t_compare_cs_0__rel": [
+          -0.72868,
+          "no"
+        ],
+        "s00849_t_compare_cs_0__rel": [
+          0.83425,
+          "no"
+        ],
+        "s00864_t_compare_cs_0__rel": [
+          2.71311,
+          "no"
+        ],
+        "s00883_t_compare_cs_0__rel": [
+          -4.34905,
+          "no"
+        ],
+        "s00916_t_compare_cs_0__rel": [
+          -2.29791,
+          "no"
+        ],
+        "s00919_t_compare_cs_0__rel": [
+          -1.57239,
+          "no"
+        ],
+        "s00926_t_compare_cs_0__rel": [
+          -1.57547,
+          "no"
+        ],
+        "s00932_t_compare_cs_0__rel": [
+          0.65258,
+          "yes"
+        ],
+        "s00943_t_compare_cs_0__rel": [
+          0.82579,
+          "yes"
+        ],
+        "s00946_t_compare_cs_0__rel": [
+          1.36757,
+          "yes"
+        ],
+        "s00962_t_compare_cs_0__rel": [
+          3.34078,
+          "yes"
+        ],
+        "s00983_t_compare_cs_0__rel": [
+          2.10033,
+          "no"
+        ],
+        "s00993_t_compare_cs_0__rel": [
+          2.35275,
+          "no"
+        ],
+        "s00999_t_compare_cs_0__rel": [
+          -0.06201,
+          "no"
+        ],
+        "s01007_t_compare_cs_0__rel": [
+          0.00012,
+          "yes"
+        ],
+        "s01014_t_compare_cs_0__rel": [
+          -1.63663,
+          "no"
+        ],
+        "s01038_t_compare_cs_0__rel": [
+          0.92924,
+          "yes"
+        ],
+        "s01058_t_compare_cs_0__rel": [
+          -0.35938,
+          "yes"
+        ],
+        "s01066_t_compare_cs_0__rel": [
+          -3.93262,
+          "no"
+        ],
+        "s01078_t_compare_cs_0__rel": [
+          0.34092,
+          "no"
+        ],
+        "s01085_t_compare_cs_0__rel": [
+          2.21721,
+          "yes"
+        ],
+        "s01094_t_compare_cs_0__rel": [
+          -0.19681,
+          "yes"
+        ],
+        "s01098_t_compare_cs_0__rel": [
+          -0.27216,
+          "yes"
+        ],
+        "s01100_t_compare_cs_0__rel": [
+          0.15979,
+          "yes"
+        ],
+        "s01108_t_compare_cs_0__rel": [
+          0.18396,
+          "yes"
+        ],
+        "s01122_t_compare_cs_0__rel": [
+          -0.35785,
+          "no"
+        ],
+        "s01124_t_compare_cs_0__rel": [
+          -2.77339,
+          "no"
+        ],
+        "s01129_t_compare_cs_0__rel": [
+          0.26443,
+          "yes"
+        ],
+        "s01136_t_compare_cs_0__rel": [
+          -1.51167,
+          "no"
+        ],
+        "s01154_t_compare_cs_0__rel": [
+          1.17595,
+          "no"
+        ],
+        "s01156_t_compare_cs_0__rel": [
+          -0.38307,
+          "no"
+        ],
+        "s01165_t_compare_cs_0__rel": [
+          -0.08493,
+          "no"
+        ],
+        "s01171_t_compare_cs_0__rel": [
+          1.32834,
+          "no"
+        ],
+        "s01179_t_compare_cs_0__rel": [
+          0.74644,
+          "no"
+        ],
+        "s01224_t_compare_cs_0__rel": [
+          0.62191,
+          "no"
+        ],
+        "s01238_t_compare_cs_0__rel": [
+          2.86864,
+          "no"
+        ],
+        "s01246_t_compare_cs_0__rel": [
+          -0.62986,
+          "no"
+        ],
+        "s01264_t_compare_cs_0__rel": [
+          -0.98601,
+          "no"
+        ],
+        "s01286_t_compare_cs_0__rel": [
+          3.69339,
+          "no"
+        ],
+        "s01293_t_compare_cs_0__rel": [
+          -1.29435,
+          "no"
+        ],
+        "s01307_t_compare_cs_0__rel": [
+          -3.03716,
+          "no"
+        ],
+        "s01309_t_compare_cs_0__rel": [
+          -0.75693,
+          "no"
+        ],
+        "s01315_t_compare_cs_0__rel": [
+          -0.3964,
+          "no"
+        ],
+        "s01322_t_compare_cs_0__rel": [
+          -0.84122,
+          "yes"
+        ],
+        "s01325_t_compare_cs_0__rel": [
+          -2.54386,
+          "no"
+        ],
+        "s01336_t_compare_cs_0__rel": [
+          2.98797,
+          "no"
+        ],
+        "s01360_t_compare_cs_0__rel": [
+          2.15991,
+          "yes"
+        ],
+        "s01387_t_compare_cs_0__rel": [
+          2.81831,
+          "yes"
+        ],
+        "s01390_t_compare_cs_0__rel": [
+          2.94357,
+          "yes"
+        ],
+        "s01400_t_compare_cs_0__rel": [
+          -0.76406,
+          "no"
+        ],
+        "s01409_t_compare_cs_0__rel": [
+          -0.47542,
+          "no"
+        ],
+        "s01411_t_compare_cs_0__rel": [
+          -1.0601,
+          "no"
+        ],
+        "s01419_t_compare_cs_0__rel": [
+          1.57837,
+          "yes"
+        ],
+        "s01424_t_compare_cs_0__rel": [
+          3.55925,
+          "yes"
+        ],
+        "s01439_t_compare_cs_0__rel": [
+          -0.55235,
+          "no"
+        ],
+        "s01451_t_compare_cs_0__rel": [
+          0.20877,
+          "yes"
+        ],
+        "s01454_t_compare_cs_0__rel": [
+          2.58855,
+          "yes"
+        ],
+        "s01461_t_compare_cs_0__rel": [
+          1.97271,
+          "no"
+        ],
+        "s01469_t_compare_cs_0__rel": [
+          1.45045,
+          "yes"
+        ],
+        "s01475_t_compare_cs_0__rel": [
+          -1.13809,
+          "no"
+        ],
+        "s01480_t_compare_cs_0__rel": [
+          -0.82529,
+          "no"
+        ],
+        "s01482_t_compare_cs_0__rel": [
+          0.48438,
+          "no"
+        ],
+        "s01487_t_compare_cs_0__rel": [
+          -0.4637,
+          "no"
+        ],
+        "s01489_t_compare_cs_0__rel": [
+          -0.53125,
+          "yes"
+        ],
+        "s01495_t_compare_cs_0__rel": [
+          -0.7733,
+          "no"
+        ],
+        "s01521_t_compare_cs_0__rel": [
+          0.65625,
+          "yes"
+        ],
+        "s01523_t_compare_cs_0__rel": [
+          0.21299,
+          "no"
+        ],
+        "s01546_t_compare_cs_0__rel": [
+          -1.45789,
+          "no"
+        ],
+        "s01557_t_compare_cs_0__rel": [
+          0.555,
+          "no"
+        ],
+        "s01581_t_compare_cs_0__rel": [
+          -2.32554,
+          "yes"
+        ],
+        "s01588_t_compare_cs_0__rel": [
+          3.1062,
+          "yes"
+        ],
+        "s01590_t_compare_cs_0__rel": [
+          -0.39293,
+          "no"
+        ],
+        "s01592_t_compare_cs_0__rel": [
+          -4.47952,
+          "no"
+        ],
+        "s01611_t_compare_cs_0__rel": [
+          -2.80901,
+          "no"
+        ],
+        "s01617_t_compare_cs_0__rel": [
+          0.784,
+          "yes"
+        ],
+        "s01653_t_compare_cs_0__rel": [
+          -3.94461,
+          "no"
+        ],
+        "s01666_t_compare_cs_0__rel": [
+          0.21922,
+          "yes"
+        ],
+        "s01697_t_compare_cs_0__rel": [
+          2.1118,
+          "yes"
+        ],
+        "s01699_t_compare_cs_0__rel": [
+          1.64033,
+          "no"
+        ],
+        "s01704_t_compare_cs_0__rel": [
+          1.31679,
+          "yes"
+        ],
+        "s01711_t_compare_cs_0__rel": [
+          -2.06079,
+          "no"
+        ],
+        "s01719_t_compare_cs_0__rel": [
+          2.59009,
+          "yes"
+        ],
+        "s01731_t_compare_cs_0__rel": [
+          1.51321,
+          "no"
+        ],
+        "s01740_t_compare_cs_0__rel": [
+          0.00138,
+          "no"
+        ],
+        "s01742_t_compare_cs_0__rel": [
+          0.23515,
+          "no"
+        ],
+        "s01751_t_compare_cs_0__rel": [
+          -2.99587,
+          "no"
+        ],
+        "s01777_t_compare_cs_0__rel": [
+          -0.02081,
+          "yes"
+        ],
+        "s01803_t_compare_cs_0__rel": [
+          2.38028,
+          "yes"
+        ],
+        "s01807_t_compare_cs_0__rel": [
+          -0.34034,
+          "no"
+        ],
+        "s01828_t_compare_cs_0__rel": [
+          -4.57237,
+          "no"
+        ],
+        "s01832_t_compare_cs_0__rel": [
+          0.89707,
+          "yes"
+        ],
+        "s01837_t_compare_cs_0__rel": [
+          -0.51056,
+          "yes"
+        ],
+        "s01845_t_compare_cs_0__rel": [
+          -0.08063,
+          "no"
+        ],
+        "s01855_t_compare_cs_0__rel": [
+          1.74294,
+          "yes"
+        ],
+        "s01887_t_compare_cs_0__rel": [
+          -0.76257,
+          "no"
+        ],
+        "s01890_t_compare_cs_0__rel": [
+          0.23438,
+          "yes"
+        ],
+        "s01893_t_compare_cs_0__rel": [
+          -0.28647,
+          "no"
+        ],
+        "s01894_t_compare_cs_0__rel": [
+          0.2707,
+          "yes"
+        ],
+        "s01897_t_compare_cs_0__rel": [
+          -1.37092,
+          "no"
+        ],
+        "s01902_t_compare_cs_0__rel": [
+          -5.375,
+          "no"
+        ],
+        "s01905_t_compare_cs_0__rel": [
+          1.77435,
+          "no"
+        ],
+        "s01911_t_compare_cs_0__rel": [
+          1.40243,
+          "yes"
+        ],
+        "s01937_t_compare_cs_0__rel": [
+          0.43276,
+          "no"
+        ],
+        "s01955_t_compare_cs_0__rel": [
+          2.63542,
+          "yes"
+        ],
+        "s01965_t_compare_cs_0__rel": [
+          1.16336,
+          "no"
+        ],
+        "s01976_t_compare_cs_0__rel": [
+          -0.68429,
+          "no"
+        ],
+        "s01978_t_compare_cs_0__rel": [
+          2.51205,
+          "yes"
+        ],
+        "s01982_t_compare_cs_0__rel": [
+          -2.73702,
+          "no"
+        ],
+        "s01992_t_compare_cs_0__rel": [
+          -0.58732,
+          "no"
+        ],
+        "s02004_t_compare_cs_0__rel": [
+          -1.49069,
+          "no"
+        ],
+        "s02019_t_compare_cs_0__rel": [
+          2.89491,
+          "yes"
+        ],
+        "s02028_t_compare_cs_0__rel": [
+          -0.46458,
+          "yes"
+        ],
+        "s02036_t_compare_cs_0__rel": [
+          1.32593,
+          "no"
+        ],
+        "s02047_t_compare_cs_0__rel": [
+          2.30452,
+          "no"
+        ],
+        "s02083_t_compare_cs_0__rel": [
+          -0.25056,
+          "yes"
+        ],
+        "s02086_t_compare_cs_0__rel": [
+          -4.5862,
+          "no"
+        ],
+        "s02095_t_compare_cs_0__rel": [
+          -0.97662,
+          "no"
+        ],
+        "s02110_t_compare_cs_0__rel": [
+          -1.59375,
+          "no"
+        ],
+        "s02112_t_compare_cs_0__rel": [
+          -1.61926,
+          "no"
+        ],
+        "s02139_t_compare_cs_0__rel": [
+          -1.4761,
+          "no"
+        ],
+        "s02143_t_compare_cs_0__rel": [
+          2.70284,
+          "yes"
+        ],
+        "s02159_t_compare_cs_0__rel": [
+          -1.49564,
+          "no"
+        ],
+        "s02177_t_compare_cs_0__rel": [
+          1.82158,
+          "no"
+        ],
+        "s02182_t_compare_cs_0__rel": [
+          -1.44007,
+          "no"
+        ],
+        "s02191_t_compare_cs_0__rel": [
+          2.14436,
+          "no"
+        ],
+        "s02197_t_compare_cs_0__rel": [
+          -0.44916,
+          "no"
+        ],
+        "s02202_t_compare_cs_0__rel": [
+          -2.2458,
+          "no"
+        ],
+        "s02206_t_compare_cs_0__rel": [
+          2.30336,
+          "no"
+        ],
+        "s02213_t_compare_cs_0__rel": [
+          0.58995,
+          "yes"
+        ],
+        "s02223_t_compare_cs_0__rel": [
+          -2.20054,
+          "no"
+        ],
+        "s02229_t_compare_cs_0__rel": [
+          2.44379,
+          "yes"
+        ],
+        "s02241_t_compare_cs_0__rel": [
+          1.88124,
+          "yes"
+        ],
+        "s02262_t_compare_cs_0__rel": [
+          0.29244,
+          "no"
+        ],
+        "s02263_t_compare_cs_0__rel": [
+          -1.68589,
+          "no"
+        ],
+        "s02271_t_compare_cs_0__rel": [
+          1.08565,
+          "yes"
+        ],
+        "s02282_t_compare_cs_0__rel": [
+          -3.12041,
+          "no"
+        ],
+        "s02292_t_compare_cs_0__rel": [
+          1.11898,
+          "yes"
+        ],
+        "s02325_t_compare_cs_0__rel": [
+          0.00083,
+          "no"
+        ],
+        "s02336_t_compare_cs_0__rel": [
+          -1.66913,
+          "no"
+        ],
+        "s02340_t_compare_cs_0__rel": [
+          0.8716,
+          "yes"
+        ],
+        "s02345_t_compare_cs_0__rel": [
+          0.40625,
+          "yes"
+        ],
+        "s02361_t_compare_cs_0__rel": [
+          -3.74111,
+          "no"
+        ],
+        "s02366_t_compare_cs_0__rel": [
+          1.41632,
+          "no"
+        ],
+        "s02371_t_compare_cs_0__rel": [
+          1.51015,
+          "no"
+        ],
+        "s02379_t_compare_cs_0__rel": [
+          2.37428,
+          "yes"
+        ],
+        "s02386_t_compare_cs_0__rel": [
+          -0.8959,
+          "no"
+        ],
+        "s02389_t_compare_cs_0__rel": [
+          -1.06086,
+          "no"
+        ],
+        "s02391_t_compare_cs_0__rel": [
+          4.21771,
+          "yes"
+        ],
+        "s02423_t_compare_cs_0__rel": [
+          -0.87244,
+          "yes"
+        ],
+        "s02425_t_compare_cs_0__rel": [
+          -0.21651,
+          "yes"
+        ],
+        "s02435_t_compare_cs_0__rel": [
+          1.10938,
+          "yes"
+        ],
+        "s02451_t_compare_cs_0__rel": [
+          -0.02761,
+          "no"
+        ],
+        "s02462_t_compare_cs_0__rel": [
+          2.08063,
+          "no"
+        ],
+        "s02471_t_compare_cs_0__rel": [
+          1.40771,
+          "yes"
+        ],
+        "s02480_t_compare_cs_0__rel": [
+          3.24732,
+          "yes"
+        ],
+        "s02496_t_compare_cs_0__rel": [
+          -0.28125,
+          "yes"
+        ],
+        "s02506_t_compare_cs_0__rel": [
+          2.11899,
+          "yes"
+        ],
+        "s02511_t_compare_cs_0__rel": [
+          -0.85172,
+          "no"
+        ],
+        "s02524_t_compare_cs_0__rel": [
+          0.5872,
+          "no"
+        ],
+        "s02533_t_compare_cs_0__rel": [
+          1.10355,
+          "no"
+        ],
+        "s02551_t_compare_cs_0__rel": [
+          -3.21994,
+          "no"
+        ],
+        "s02569_t_compare_cs_0__rel": [
+          -1.74789,
+          "no"
+        ],
+        "s02593_t_compare_cs_0__rel": [
+          1.3887,
+          "no"
+        ],
+        "s02598_t_compare_cs_0__rel": [
+          0.73424,
+          "no"
+        ],
+        "s02658_t_compare_cs_0__rel": [
+          -1.55607,
+          "no"
+        ],
+        "s02659_t_compare_cs_0__rel": [
+          1.04635,
+          "yes"
+        ],
+        "s02664_t_compare_cs_0__rel": [
+          3.89774,
+          "yes"
+        ],
+        "s02669_t_compare_cs_0__rel": [
+          0.05115,
+          "yes"
+        ],
+        "s02671_t_compare_cs_0__rel": [
+          -0.58592,
+          "yes"
+        ],
+        "s02690_t_compare_cs_0__rel": [
+          0.31038,
+          "yes"
+        ],
+        "s02695_t_compare_cs_0__rel": [
+          -2.23356,
+          "no"
+        ],
+        "s02698_t_compare_cs_0__rel": [
+          0.13083,
+          "no"
+        ],
+        "s02720_t_compare_cs_0__rel": [
+          0.69237,
+          "no"
+        ],
+        "s02747_t_compare_cs_0__rel": [
+          0.57237,
+          "no"
+        ],
+        "s02767_t_compare_cs_0__rel": [
+          1.33018,
+          "no"
+        ],
+        "s02780_t_compare_cs_0__rel": [
+          0.46065,
+          "no"
+        ],
+        "s02802_t_compare_cs_0__rel": [
+          0.71078,
+          "yes"
+        ],
+        "s02806_t_compare_cs_0__rel": [
+          1.7158,
+          "yes"
+        ],
+        "s02811_t_compare_cs_0__rel": [
+          0.266,
+          "no"
+        ],
+        "s02812_t_compare_cs_0__rel": [
+          2.354,
+          "no"
+        ],
+        "s02819_t_compare_cs_0__rel": [
+          1.38515,
+          "no"
+        ],
+        "s02833_t_compare_cs_0__rel": [
+          2.35901,
+          "no"
+        ],
+        "s02851_t_compare_cs_0__rel": [
+          -1.3733,
+          "no"
+        ],
+        "s02854_t_compare_cs_0__rel": [
+          -1.48462,
+          "no"
+        ],
+        "s02860_t_compare_cs_0__rel": [
+          0.51381,
+          "yes"
+        ],
+        "s02871_t_compare_cs_0__rel": [
+          -4.98145,
+          "no"
+        ],
+        "s02946_t_compare_cs_0__rel": [
+          -1.1069,
+          "no"
+        ],
+        "s02948_t_compare_cs_0__rel": [
+          -3.08542,
+          "no"
+        ],
+        "s02969_t_compare_cs_0__rel": [
+          -1.81875,
+          "no"
+        ],
+        "s02977_t_compare_cs_0__rel": [
+          -0.83961,
+          "no"
+        ],
+        "s02982_t_compare_cs_0__rel": [
+          1.3125,
+          "no"
+        ],
+        "s02989_t_compare_cs_0__rel": [
+          0.21186,
+          "no"
+        ],
+        "s02991_t_compare_cs_0__rel": [
+          1.1935,
+          "no"
+        ],
+        "s03012_t_compare_cs_0__rel": [
+          2.09566,
+          "no"
+        ],
+        "s03015_t_compare_cs_0__rel": [
+          -0.38842,
+          "no"
+        ],
+        "s03033_t_compare_cs_0__rel": [
+          -0.75837,
+          "no"
+        ],
+        "s03069_t_compare_cs_0__rel": [
+          -0.1846,
+          "yes"
+        ],
+        "s03071_t_compare_cs_0__rel": [
+          2.60864,
+          "yes"
+        ],
+        "s03079_t_compare_cs_0__rel": [
+          -3.74093,
+          "no"
+        ],
+        "s03085_t_compare_cs_0__rel": [
+          -0.57152,
+          "yes"
+        ],
+        "s03139_t_compare_cs_0__rel": [
+          0.42188,
+          "yes"
+        ],
+        "s03148_t_compare_cs_0__rel": [
+          0.02533,
+          "no"
+        ],
+        "s03187_t_compare_cs_0__rel": [
+          -0.96669,
+          "no"
+        ],
+        "s03198_t_compare_cs_0__rel": [
+          0.37433,
+          "yes"
+        ],
+        "s03207_t_compare_cs_0__rel": [
+          1.93018,
+          "yes"
+        ],
+        "s03224_t_compare_cs_0__rel": [
+          -1.86463,
+          "no"
+        ],
+        "s03235_t_compare_cs_0__rel": [
+          1.29863,
+          "yes"
+        ],
+        "s03239_t_compare_cs_0__rel": [
+          -0.79522,
+          "no"
+        ],
+        "s03242_t_compare_cs_0__rel": [
+          0.33105,
+          "no"
+        ],
+        "s03255_t_compare_cs_0__rel": [
+          2.3905,
+          "yes"
+        ],
+        "s03261_t_compare_cs_0__rel": [
+          -0.88488,
+          "no"
+        ],
+        "s03265_t_compare_cs_0__rel": [
+          0.57038,
+          "yes"
+        ],
+        "s03279_t_compare_cs_0__rel": [
+          -0.19171,
+          "yes"
+        ],
+        "s03293_t_compare_cs_0__rel": [
+          2.02682,
+          "no"
+        ],
+        "s03302_t_compare_cs_0__rel": [
+          -0.63806,
+          "yes"
+        ],
+        "s03322_t_compare_cs_0__rel": [
+          0.12893,
+          "no"
+        ],
+        "s03328_t_compare_cs_0__rel": [
+          -2.82512,
+          "no"
+        ],
+        "s03352_t_compare_cs_0__rel": [
+          1.65576,
+          "yes"
+        ],
+        "s03380_t_compare_cs_0__rel": [
+          1.47137,
+          "no"
+        ],
+        "s03390_t_compare_cs_0__rel": [
+          -2.65171,
+          "no"
+        ],
+        "s03391_t_compare_cs_0__rel": [
+          4.37709,
+          "yes"
+        ],
+        "s03397_t_compare_cs_0__rel": [
+          2.57973,
+          "yes"
+        ],
+        "s03407_t_compare_cs_0__rel": [
+          -1.9834,
+          "no"
+        ],
+        "s03419_t_compare_cs_0__rel": [
+          1.77914,
+          "yes"
+        ],
+        "s03431_t_compare_cs_0__rel": [
+          -1.01131,
+          "yes"
+        ],
+        "s03434_t_compare_cs_0__rel": [
+          0.34375,
+          "yes"
+        ],
+        "s03439_t_compare_cs_0__rel": [
+          0.48584,
+          "no"
+        ],
+        "s03444_t_compare_cs_0__rel": [
+          -0.19399,
+          "no"
+        ],
+        "s03475_t_compare_cs_0__rel": [
+          1.52913,
+          "yes"
+        ],
+        "s03479_t_compare_cs_0__rel": [
+          2.10172,
+          "yes"
+        ],
+        "s03484_t_compare_cs_0__rel": [
+          -0.51215,
+          "no"
+        ],
+        "s03490_t_compare_cs_0__rel": [
+          -4.85207,
+          "no"
+        ],
+        "s03512_t_compare_cs_0__rel": [
+          3.20312,
+          "yes"
+        ],
+        "s03520_t_compare_cs_0__rel": [
+          -1.07665,
+          "yes"
+        ],
+        "s03521_t_compare_cs_0__rel": [
+          0.5,
+          "no"
+        ],
+        "s03526_t_compare_cs_0__rel": [
+          0.41727,
+          "yes"
+        ],
+        "s03527_t_compare_cs_0__rel": [
+          0.0,
+          "yes"
+        ],
+        "s03530_t_compare_cs_0__rel": [
+          0.20599,
+          "yes"
+        ],
+        "s03538_t_compare_cs_0__rel": [
+          0.13144,
+          "no"
+        ],
+        "s03539_t_compare_cs_0__rel": [
+          -2.66458,
+          "no"
+        ],
+        "s03560_t_compare_cs_0__rel": [
+          1.86319,
+          "no"
+        ],
+        "s03617_t_compare_cs_0__rel": [
+          0.63874,
+          "no"
+        ],
+        "s03629_t_compare_cs_0__rel": [
+          1.07812,
+          "no"
+        ],
+        "s03639_t_compare_cs_0__rel": [
+          0.44059,
+          "yes"
+        ],
+        "s03640_t_compare_cs_0__rel": [
+          2.99469,
+          "yes"
+        ],
+        "s03641_t_compare_cs_0__rel": [
+          2.25249,
+          "yes"
+        ],
+        "s03651_t_compare_cs_0__rel": [
+          1.71875,
+          "yes"
+        ],
+        "s03661_t_compare_cs_0__rel": [
+          0.90795,
+          "yes"
+        ],
+        "s03664_t_compare_cs_0__rel": [
+          0.02268,
+          "yes"
+        ],
+        "s03679_t_compare_cs_0__rel": [
+          2.48484,
+          "yes"
+        ],
+        "s03683_t_compare_cs_0__rel": [
+          1.8125,
+          "yes"
+        ],
+        "s03718_t_compare_cs_0__rel": [
+          0.37925,
+          "no"
+        ],
+        "s03729_t_compare_cs_0__rel": [
+          2.70755,
+          "yes"
+        ],
+        "s03730_t_compare_cs_0__rel": [
+          1.63126,
+          "no"
+        ],
+        "s03731_t_compare_cs_0__rel": [
+          2.79148,
+          "yes"
+        ],
+        "s03744_t_compare_cs_0__rel": [
+          1.73438,
+          "yes"
+        ],
+        "s03754_t_compare_cs_0__rel": [
+          1.77394,
+          "no"
+        ],
+        "s03766_t_compare_cs_0__rel": [
+          -0.66497,
+          "no"
+        ],
+        "s03774_t_compare_cs_0__rel": [
+          -1.42016,
+          "no"
+        ],
+        "s03801_t_compare_cs_0__rel": [
+          2.3533,
+          "yes"
+        ],
+        "s03810_t_compare_cs_0__rel": [
+          -1.7539,
+          "no"
+        ],
+        "s03812_t_compare_cs_0__rel": [
+          3.25111,
+          "no"
+        ],
+        "s03820_t_compare_cs_0__rel": [
+          -1.31017,
+          "no"
+        ],
+        "s03829_t_compare_cs_0__rel": [
+          -0.1755,
+          "no"
+        ],
+        "s03831_t_compare_cs_0__rel": [
+          -2.19088,
+          "no"
+        ],
+        "s03845_t_compare_cs_0__rel": [
+          -2.09124,
+          "no"
+        ],
+        "s03855_t_compare_cs_0__rel": [
+          -1.70755,
+          "no"
+        ],
+        "s03857_t_compare_cs_0__rel": [
+          1.151,
+          "no"
+        ],
+        "s03859_t_compare_cs_0__rel": [
+          -0.96011,
+          "yes"
+        ],
+        "s03860_t_compare_cs_0__rel": [
+          -2.58012,
+          "no"
+        ],
+        "s03862_t_compare_cs_0__rel": [
+          -4.39916,
+          "no"
+        ],
+        "s03871_t_compare_cs_0__rel": [
+          -0.27406,
+          "no"
+        ],
+        "s03872_t_compare_cs_0__rel": [
+          -2.02441,
+          "no"
+        ],
+        "s03877_t_compare_cs_0__rel": [
+          -1.71043,
+          "no"
+        ],
+        "s03888_t_compare_cs_0__rel": [
+          1.55871,
+          "no"
+        ],
+        "s03890_t_compare_cs_0__rel": [
+          -0.09601,
+          "no"
+        ],
+        "s03898_t_compare_cs_0__rel": [
+          -0.7387,
+          "no"
+        ],
+        "s03903_t_compare_cs_0__rel": [
+          0.22382,
+          "no"
+        ],
+        "s03916_t_compare_cs_0__rel": [
+          -2.1908,
+          "no"
+        ],
+        "s03931_t_compare_cs_0__rel": [
+          0.17693,
+          "no"
+        ],
+        "s03937_t_compare_cs_0__rel": [
+          0.06827,
+          "no"
+        ],
+        "s03941_t_compare_cs_0__rel": [
+          0.97757,
+          "no"
+        ],
+        "s03962_t_compare_cs_0__rel": [
+          -0.69773,
+          "no"
+        ],
+        "s03968_t_compare_cs_0__rel": [
+          -1.54039,
+          "no"
+        ],
+        "s03970_t_compare_cs_0__rel": [
+          -0.5625,
+          "no"
+        ],
+        "s03975_t_compare_cs_0__rel": [
+          -0.89792,
+          "yes"
+        ],
+        "s03989_t_compare_cs_0__rel": [
+          0.71944,
+          "no"
+        ],
+        "s03999_t_compare_cs_0__rel": [
+          -2.30474,
+          "no"
+        ]
+      }
+    },
+    "count_conflict": {
+      "true_0_2": {
+        "n": 988,
+        "correct": 886,
+        "under": 8,
+        "over": 94,
+        "other": 0
+      },
+      "true_3_plus": {
+        "n": 267,
+        "correct": 181,
+        "under": 72,
+        "over": 14,
+        "other": 0
+      }
+    },
+    "original_auc": 0.9949676952685516
+  },
+  "held_out_conflict_items": {
+    "x00002_t_compare_cs_0": 1,
+    "x00003_t_compare_cs_0": 1,
+    "x00006_t_compare_cs_0": 1,
+    "x00008_t_compare_cs_0": 1,
+    "x00012_t_compare_cs_0": 1,
+    "x00014_t_compare_cs_0": 1,
+    "x00015_t_compare_cs_0": 1,
+    "x00017_t_compare_cs_0": 1,
+    "x00019_t_compare_cs_0": 1,
+    "x00021_t_compare_cs_0": 1,
+    "x00026_t_compare_cs_0": 1,
+    "x00027_t_compare_cs_0": 1,
+    "x00030_t_compare_cs_0": 1,
+    "x00031_t_compare_cs_0": 1,
+    "x00035_t_compare_cs_0": 1,
+    "x00037_t_compare_cs_0": 1,
+    "x00039_t_compare_cs_0": 1,
+    "x00044_t_compare_cs_0": 1,
+    "x00052_t_compare_cs_0": 1,
+    "x00057_t_compare_cs_0": 1,
+    "x00066_t_compare_cs_0": 1,
+    "x00067_t_compare_cs_0": 1,
+    "x00072_t_compare_cs_0": 1,
+    "x00075_t_compare_cs_0": 1,
+    "x00076_t_compare_cs_0": 0,
+    "x00090_t_compare_cs_0": 1,
+    "x00097_t_compare_cs_0": 1,
+    "x00100_t_compare_cs_0": 1,
+    "x00102_t_compare_cs_0": 1,
+    "x00106_t_compare_cs_0": 1,
+    "x00109_t_compare_cs_0": 0,
+    "x00116_t_compare_cs_0": 0,
+    "x00123_t_compare_cs_0": 1,
+    "x00124_t_compare_cs_0": 1,
+    "x00131_t_compare_cs_0": 1,
+    "x00138_t_compare_cs_0": 1,
+    "x00140_t_compare_cs_0": 1,
+    "x00146_t_compare_cs_0": 1,
+    "x00150_t_compare_cs_0": 1,
+    "x00154_t_compare_cs_0": 1,
+    "x00163_t_compare_cs_0": 1,
+    "x00169_t_compare_cs_0": 1,
+    "x00170_t_compare_cs_0": 0,
+    "x00173_t_compare_cs_0": 1,
+    "x00175_t_compare_cs_0": 1,
+    "x00181_t_compare_cs_0": 0,
+    "x00182_t_compare_cs_0": 1,
+    "x00187_t_compare_cs_0": 1,
+    "x00189_t_compare_cs_0": 1,
+    "x00190_t_compare_cs_0": 1,
+    "x00193_t_compare_cs_0": 1,
+    "x00200_t_compare_cs_0": 1,
+    "x00204_t_compare_cs_0": 1,
+    "x00210_t_compare_cs_0": 0,
+    "x00213_t_compare_cs_0": 1,
+    "x00215_t_compare_cs_0": 1,
+    "x00223_t_compare_cs_0": 1,
+    "x00229_t_compare_cs_0": 1,
+    "x00236_t_compare_cs_0": 1,
+    "x00237_t_compare_cs_0": 0,
+    "x00238_t_compare_cs_0": 1,
+    "x00242_t_compare_cs_0": 1,
+    "x00247_t_compare_cs_0": 1,
+    "x00251_t_compare_cs_0": 1,
+    "x00258_t_compare_cs_0": 1,
+    "x00260_t_compare_cs_0": 1,
+    "x00261_t_compare_cs_0": 1,
+    "x00265_t_compare_cs_0": 1,
+    "x00276_t_compare_cs_0": 1,
+    "x00277_t_compare_cs_0": 1,
+    "x00278_t_compare_cs_0": 1,
+    "x00281_t_compare_cs_0": 1,
+    "x00284_t_compare_cs_0": 1,
+    "x00286_t_compare_cs_0": 1,
+    "x00300_t_compare_cs_0": 1,
+    "x00317_t_compare_cs_0": 1,
+    "x00320_t_compare_cs_0": 1,
+    "x00323_t_compare_cs_0": 1,
+    "x00324_t_compare_cs_0": 1,
+    "x00328_t_compare_cs_0": 1,
+    "x00337_t_compare_cs_0": 1,
+    "x00343_t_compare_cs_0": 1,
+    "x00349_t_compare_cs_0": 1,
+    "x00355_t_compare_cs_0": 1,
+    "x00356_t_compare_cs_0": 1,
+    "x00363_t_compare_cs_0": 1,
+    "x00367_t_compare_cs_0": 1,
+    "x00372_t_compare_cs_0": 1,
+    "x00377_t_compare_cs_0": 1,
+    "x00392_t_compare_cs_0": 1,
+    "x00394_t_compare_cs_0": 1,
+    "x00397_t_compare_cs_0": 1,
+    "x00403_t_compare_cs_0": 1,
+    "x00414_t_compare_cs_0": 1,
+    "x00415_t_compare_cs_0": 1,
+    "x00423_t_compare_cs_0": 1,
+    "x00426_t_compare_cs_0": 1,
+    "x00429_t_compare_cs_0": 1,
+    "x00438_t_compare_cs_0": 1,
+    "x00443_t_compare_cs_0": 1,
+    "x00451_t_compare_cs_0": 1,
+    "x00454_t_compare_cs_0": 1,
+    "x00456_t_compare_cs_0": 1,
+    "x00459_t_compare_cs_0": 1,
+    "x00465_t_compare_cs_0": 1,
+    "x00467_t_compare_cs_0": 1,
+    "x00468_t_compare_cs_0": 1,
+    "x00470_t_compare_cs_0": 1,
+    "x00474_t_compare_cs_0": 1,
+    "x00475_t_compare_cs_0": 1,
+    "x00477_t_compare_cs_0": 1,
+    "x00478_t_compare_cs_0": 1,
+    "x00483_t_compare_cs_0": 1,
+    "x00487_t_compare_cs_0": 1,
+    "x00488_t_compare_cs_0": 1,
+    "x00501_t_compare_cs_0": 1,
+    "x00509_t_compare_cs_0": 1,
+    "x00513_t_compare_cs_0": 1,
+    "x00516_t_compare_cs_0": 1,
+    "x00522_t_compare_cs_0": 1,
+    "x00528_t_compare_cs_0": 1,
+    "x00532_t_compare_cs_0": 1,
+    "x00534_t_compare_cs_0": 0,
+    "x00536_t_compare_cs_0": 1,
+    "x00539_t_compare_cs_0": 1,
+    "x00540_t_compare_cs_0": 1,
+    "x00541_t_compare_cs_0": 1,
+    "x00546_t_compare_cs_0": 1,
+    "x00551_t_compare_cs_0": 1,
+    "x00555_t_compare_cs_0": 1,
+    "x00561_t_compare_cs_0": 1,
+    "x00568_t_compare_cs_0": 1,
+    "x00571_t_compare_cs_0": 1,
+    "x00572_t_compare_cs_0": 1,
+    "x00574_t_compare_cs_0": 1,
+    "x00576_t_compare_cs_0": 1,
+    "x00577_t_compare_cs_0": 1,
+    "x00582_t_compare_cs_0": 1,
+    "x00583_t_compare_cs_0": 1,
+    "x00584_t_compare_cs_0": 1,
+    "x00586_t_compare_cs_0": 0,
+    "x00588_t_compare_cs_0": 1,
+    "x00592_t_compare_cs_0": 1,
+    "x00599_t_compare_cs_0": 1,
+    "x00600_t_compare_cs_0": 1,
+    "x00605_t_compare_cs_0": 1,
+    "x00607_t_compare_cs_0": 1,
+    "x00616_t_compare_cs_0": 1,
+    "x00617_t_compare_cs_0": 1,
+    "x00619_t_compare_cs_0": 1,
+    "x00629_t_compare_cs_0": 1,
+    "x00632_t_compare_cs_0": 1,
+    "x00641_t_compare_cs_0": 1,
+    "x00643_t_compare_cs_0": 1,
+    "x00645_t_compare_cs_0": 1,
+    "x00653_t_compare_cs_0": 1,
+    "x00654_t_compare_cs_0": 1,
+    "x00656_t_compare_cs_0": 1,
+    "x00660_t_compare_cs_0": 1,
+    "x00662_t_compare_cs_0": 1,
+    "x00663_t_compare_cs_0": 1,
+    "x00665_t_compare_cs_0": 1,
+    "x00669_t_compare_cs_0": 1,
+    "x00670_t_compare_cs_0": 1,
+    "x00671_t_compare_cs_0": 1,
+    "x00675_t_compare_cs_0": 1,
+    "x00678_t_compare_cs_0": 0,
+    "x00686_t_compare_cs_0": 1,
+    "x00690_t_compare_cs_0": 1,
+    "x00696_t_compare_cs_0": 1,
+    "x00697_t_compare_cs_0": 1,
+    "x00700_t_compare_cs_0": 1,
+    "x00706_t_compare_cs_0": 1,
+    "x00711_t_compare_cs_0": 1,
+    "x00719_t_compare_cs_0": 1,
+    "x00732_t_compare_cs_0": 1,
+    "x00736_t_compare_cs_0": 1,
+    "x00739_t_compare_cs_0": 1,
+    "x00740_t_compare_cs_0": 1,
+    "x00741_t_compare_cs_0": 1,
+    "x00762_t_compare_cs_0": 1,
+    "x00766_t_compare_cs_0": 1,
+    "x00770_t_compare_cs_0": 1,
+    "x00771_t_compare_cs_0": 1,
+    "x00773_t_compare_cs_0": 1,
+    "x00775_t_compare_cs_0": 1,
+    "x00790_t_compare_cs_0": 1,
+    "x00791_t_compare_cs_0": 1,
+    "x00793_t_compare_cs_0": 1,
+    "x00794_t_compare_cs_0": 1,
+    "x00803_t_compare_cs_0": 1,
+    "x00804_t_compare_cs_0": 1,
+    "x00811_t_compare_cs_0": 1,
+    "x00812_t_compare_cs_0": 1,
+    "x00818_t_compare_cs_0": 0,
+    "x00827_t_compare_cs_0": 1,
+    "x00834_t_compare_cs_0": 1,
+    "x00839_t_compare_cs_0": 1,
+    "x00841_t_compare_cs_0": 1,
+    "x00845_t_compare_cs_0": 1,
+    "x00854_t_compare_cs_0": 1,
+    "x00856_t_compare_cs_0": 1,
+    "x00857_t_compare_cs_0": 1,
+    "x00858_t_compare_cs_0": 1,
+    "x00862_t_compare_cs_0": 1,
+    "x00874_t_compare_cs_0": 1,
+    "x00880_t_compare_cs_0": 1,
+    "x00885_t_compare_cs_0": 1,
+    "x00891_t_compare_cs_0": 1,
+    "x00894_t_compare_cs_0": 1,
+    "x00901_t_compare_cs_0": 1,
+    "x00904_t_compare_cs_0": 1,
+    "x00916_t_compare_cs_0": 1,
+    "x00918_t_compare_cs_0": 1,
+    "x00928_t_compare_cs_0": 1,
+    "x00929_t_compare_cs_0": 1,
+    "x00932_t_compare_cs_0": 1,
+    "x00933_t_compare_cs_0": 1,
+    "x00934_t_compare_cs_0": 1,
+    "x00939_t_compare_cs_0": 1,
+    "x00942_t_compare_cs_0": 1,
+    "x00950_t_compare_cs_0": 1,
+    "x00954_t_compare_cs_0": 1,
+    "x00963_t_compare_cs_0": 1,
+    "x00968_t_compare_cs_0": 1,
+    "x00969_t_compare_cs_0": 1,
+    "x00970_t_compare_cs_0": 1,
+    "x00976_t_compare_cs_0": 1,
+    "x00980_t_compare_cs_0": 1,
+    "x00993_t_compare_cs_0": 1,
+    "x00997_t_compare_cs_0": 1,
+    "x01001_t_compare_cs_0": 1,
+    "x01007_t_compare_cs_0": 1,
+    "x01009_t_compare_cs_0": 1,
+    "x01011_t_compare_cs_0": 1,
+    "x01013_t_compare_cs_0": 1,
+    "x01018_t_compare_cs_0": 0,
+    "x01020_t_compare_cs_0": 1,
+    "x01021_t_compare_cs_0": 1,
+    "x01030_t_compare_cs_0": 1,
+    "x01031_t_compare_cs_0": 1,
+    "x01039_t_compare_cs_0": 1,
+    "x01042_t_compare_cs_0": 1,
+    "x01043_t_compare_cs_0": 1,
+    "x01057_t_compare_cs_0": 1,
+    "x01061_t_compare_cs_0": 1,
+    "x01062_t_compare_cs_0": 1,
+    "x01068_t_compare_cs_0": 1,
+    "x01075_t_compare_cs_0": 1,
+    "x01095_t_compare_cs_0": 1,
+    "x01100_t_compare_cs_0": 1,
+    "x01102_t_compare_cs_0": 1,
+    "x01104_t_compare_cs_0": 1,
+    "x01105_t_compare_cs_0": 1,
+    "x01109_t_compare_cs_0": 1,
+    "x01112_t_compare_cs_0": 1,
+    "x01114_t_compare_cs_0": 1,
+    "x01117_t_compare_cs_0": 1,
+    "x01122_t_compare_cs_0": 1,
+    "x01127_t_compare_cs_0": 1,
+    "x01128_t_compare_cs_0": 1,
+    "x01136_t_compare_cs_0": 1,
+    "x01138_t_compare_cs_0": 0,
+    "x01141_t_compare_cs_0": 1,
+    "x01144_t_compare_cs_0": 1,
+    "x01150_t_compare_cs_0": 1,
+    "x01163_t_compare_cs_0": 1,
+    "x01173_t_compare_cs_0": 1,
+    "x01179_t_compare_cs_0": 1,
+    "x01181_t_compare_cs_0": 1,
+    "x01205_t_compare_cs_0": 1,
+    "x01217_t_compare_cs_0": 1,
+    "x01223_t_compare_cs_0": 1,
+    "x01227_t_compare_cs_0": 1,
+    "x01228_t_compare_cs_0": 1,
+    "x01237_t_compare_cs_0": 1,
+    "x01238_t_compare_cs_0": 1,
+    "x01249_t_compare_cs_0": 1,
+    "x01253_t_compare_cs_0": 0,
+    "x01255_t_compare_cs_0": 1,
+    "x01264_t_compare_cs_0": 1,
+    "x01266_t_compare_cs_0": 1,
+    "x01273_t_compare_cs_0": 1,
+    "x01286_t_compare_cs_0": 1,
+    "x01290_t_compare_cs_0": 1,
+    "x01291_t_compare_cs_0": 1,
+    "x01292_t_compare_cs_0": 1,
+    "x01310_t_compare_cs_0": 1,
+    "x01313_t_compare_cs_0": 1,
+    "x01315_t_compare_cs_0": 1,
+    "x01317_t_compare_cs_0": 1,
+    "x01326_t_compare_cs_0": 1,
+    "x01328_t_compare_cs_0": 1,
+    "x01334_t_compare_cs_0": 1,
+    "x01335_t_compare_cs_0": 1,
+    "x01340_t_compare_cs_0": 1,
+    "x01342_t_compare_cs_0": 1,
+    "x01344_t_compare_cs_0": 1,
+    "x01347_t_compare_cs_0": 1,
+    "x01365_t_compare_cs_0": 1,
+    "x01368_t_compare_cs_0": 1,
+    "x01374_t_compare_cs_0": 0,
+    "x01381_t_compare_cs_0": 1,
+    "x01385_t_compare_cs_0": 1,
+    "x01387_t_compare_cs_0": 1,
+    "x01398_t_compare_cs_0": 1,
+    "x01403_t_compare_cs_0": 1,
+    "x01407_t_compare_cs_0": 1,
+    "x01408_t_compare_cs_0": 1,
+    "x01409_t_compare_cs_0": 1,
+    "x01412_t_compare_cs_0": 1,
+    "x01417_t_compare_cs_0": 1,
+    "x01420_t_compare_cs_0": 1,
+    "x01421_t_compare_cs_0": 1,
+    "x01423_t_compare_cs_0": 1,
+    "x01427_t_compare_cs_0": 1,
+    "x01435_t_compare_cs_0": 1,
+    "x01445_t_compare_cs_0": 1,
+    "x01447_t_compare_cs_0": 1,
+    "x01448_t_compare_cs_0": 1,
+    "x01449_t_compare_cs_0": 1,
+    "x01455_t_compare_cs_0": 1,
+    "x01457_t_compare_cs_0": 1,
+    "x01464_t_compare_cs_0": 1,
+    "x01468_t_compare_cs_0": 1,
+    "x01473_t_compare_cs_0": 1,
+    "x01476_t_compare_cs_0": 1,
+    "x01484_t_compare_cs_0": 1,
+    "x01487_t_compare_cs_0": 1,
+    "x01488_t_compare_cs_0": 1,
+    "x01491_t_compare_cs_0": 1,
+    "x01495_t_compare_cs_0": 1,
+    "s00021_t_compare_cs_0": 1,
+    "s00040_t_compare_cs_0": 1,
+    "s00046_t_compare_cs_0": 1,
+    "s00077_t_compare_cs_0": 1,
+    "s00137_t_compare_cs_0": 1,
+    "s00170_t_compare_cs_0": 1,
+    "s00235_t_compare_cs_0": 1,
+    "s00249_t_compare_cs_0": 1,
+    "s00266_t_compare_cs_0": 0,
+    "s00276_t_compare_cs_0": 1,
+    "s00307_t_compare_cs_0": 1,
+    "s00313_t_compare_cs_0": 1,
+    "s00359_t_compare_cs_0": 1,
+    "s00361_t_compare_cs_0": 1,
+    "s00598_t_compare_cs_0": 1,
+    "s00659_t_compare_cs_0": 1,
+    "s00736_t_compare_cs_0": 1,
+    "s00779_t_compare_cs_0": 1,
+    "s00782_t_compare_cs_0": 1,
+    "s00790_t_compare_cs_0": 1,
+    "s00793_t_compare_cs_0": 1,
+    "s00932_t_compare_cs_0": 1,
+    "s00943_t_compare_cs_0": 1,
+    "s00962_t_compare_cs_0": 1,
+    "s01038_t_compare_cs_0": 1,
+    "s01094_t_compare_cs_0": 1,
+    "s01098_t_compare_cs_0": 1,
+    "s01100_t_compare_cs_0": 1,
+    "s01108_t_compare_cs_0": 0,
+    "s01129_t_compare_cs_0": 1,
+    "s01322_t_compare_cs_0": 1,
+    "s01360_t_compare_cs_0": 1,
+    "s01387_t_compare_cs_0": 1,
+    "s01419_t_compare_cs_0": 1,
+    "s01451_t_compare_cs_0": 1,
+    "s01454_t_compare_cs_0": 1,
+    "s01469_t_compare_cs_0": 1,
+    "s01489_t_compare_cs_0": 1,
+    "s01521_t_compare_cs_0": 1,
+    "s01581_t_compare_cs_0": 1,
+    "s01588_t_compare_cs_0": 0,
+    "s01697_t_compare_cs_0": 1,
+    "s01704_t_compare_cs_0": 1,
+    "s01803_t_compare_cs_0": 1,
+    "s01832_t_compare_cs_0": 1,
+    "s01837_t_compare_cs_0": 1,
+    "s01890_t_compare_cs_0": 1,
+    "s01894_t_compare_cs_0": 1,
+    "s01911_t_compare_cs_0": 1,
+    "s02019_t_compare_cs_0": 1,
+    "s02028_t_compare_cs_0": 1,
+    "s02083_t_compare_cs_0": 1,
+    "s02143_t_compare_cs_0": 1,
+    "s02229_t_compare_cs_0": 1,
+    "s02241_t_compare_cs_0": 1,
+    "s02271_t_compare_cs_0": 1,
+    "s02292_t_compare_cs_0": 1,
+    "s02340_t_compare_cs_0": 1,
+    "s02345_t_compare_cs_0": 1,
+    "s02379_t_compare_cs_0": 1,
+    "s02391_t_compare_cs_0": 1,
+    "s02423_t_compare_cs_0": 1,
+    "s02425_t_compare_cs_0": 1,
+    "s02471_t_compare_cs_0": 1,
+    "s02496_t_compare_cs_0": 1,
+    "s02580_t_compare_cs_0": 1,
+    "s02587_t_compare_cs_0": 1,
+    "s02659_t_compare_cs_0": 1,
+    "s02664_t_compare_cs_0": 1,
+    "s02671_t_compare_cs_0": 1,
+    "s02689_t_compare_cs_0": 1,
+    "s02759_t_compare_cs_0": 1,
+    "s02860_t_compare_cs_0": 1,
+    "s03069_t_compare_cs_0": 1,
+    "s03071_t_compare_cs_0": 1,
+    "s03139_t_compare_cs_0": 1,
+    "s03198_t_compare_cs_0": 1,
+    "s03207_t_compare_cs_0": 1,
+    "s03302_t_compare_cs_0": 1,
+    "s03352_t_compare_cs_0": 1,
+    "s03391_t_compare_cs_0": 1,
+    "s03397_t_compare_cs_0": 1,
+    "s03431_t_compare_cs_0": 1,
+    "s03434_t_compare_cs_0": 1,
+    "s03520_t_compare_cs_0": 1,
+    "s03527_t_compare_cs_0": 1,
+    "s03530_t_compare_cs_0": 1,
+    "s03640_t_compare_cs_0": 1,
+    "s03641_t_compare_cs_0": 1,
+    "s03651_t_compare_cs_0": 1,
+    "s03661_t_compare_cs_0": 1,
+    "s03664_t_compare_cs_0": 1,
+    "s03679_t_compare_cs_0": 1,
+    "s03683_t_compare_cs_0": 1,
+    "s03729_t_compare_cs_0": 1,
+    "s03731_t_compare_cs_0": 1,
+    "s03744_t_compare_cs_0": 1,
+    "s03823_t_compare_cs_0": 1,
+    "s03859_t_compare_cs_0": 1,
+    "s03975_t_compare_cs_0": 1
+  },
+  "sec_per_eval_item": 0.0675,
+  "n_eval_items": 10786,
+  "wall_seconds": 772.3,
+  "complete": true
+}
