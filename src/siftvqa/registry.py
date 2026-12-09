@@ -165,10 +165,10 @@ def diversity(ctx):
 # ---- frozen-model score files ---------------------------------------------------------------------------------------------
 
 def save_scores(path, qids, loss, emb):
-    np.savez(path, qids=np.array(qids), loss=np.asarray(loss, dtype=np.float32), emb=np.asarray(emb, dtype=np.float32))
+    np.savez(path, qids=np.array(qids), loss=np.asarray(loss, dtype=np.float32), emb=np.asarray(emb, dtype=np.float16))
 
 
 def load_scores(path):
     z = np.load(path, allow_pickle=False)
     qids = [str(q) for q in z["qids"]]
-    return {"loss": dict(zip(qids, map(float, z["loss"]))), "emb": dict(zip(qids, z["emb"]))}
+    return {"loss": dict(zip(qids, map(float, z["loss"]))), "emb": dict(zip(qids, z["emb"].astype(np.float64)))}
