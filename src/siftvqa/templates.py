@@ -9,6 +9,9 @@ TEMPLATES = ["count_cs", "exists_cs", "compare_shape", "compare_cs"]
 DEV_HELD_OUT = "compare_cc"
 # DEV held-out of the Stage 6c check (PROTOCOL.md version 4 draft). Also kept out of TEMPLATES.
 DEV_HELD_OUT_6C = "compare_cx"
+# Stage 8 headroom candidate (PROTOCOL.md version 5 draft): colour-only count against a colour+shape count, i.e. the colour+shape
+# term is on the RIGHT. Dev only; kept out of TEMPLATES.
+DEV_CANDIDATE_CR = "compare_cr"
 
 
 def _cs(color, shape):
@@ -38,6 +41,8 @@ def build_program(template, params):
         return dsl.GreaterThan(dsl.Count(_color(params["color_a"])), dsl.Count(_color(params["color_b"])))
     if template == DEV_HELD_OUT_6C:  # colour+shape count against a colour-only count: same structure as compare_cs
         return dsl.GreaterThan(dsl.Count(_cs(params["color"], params["shape"])), dsl.Count(_color(params["color_b"])))
+    if template == DEV_CANDIDATE_CR:
+        return dsl.GreaterThan(dsl.Count(_color(params["color_b"])), dsl.Count(_cs(params["color"], params["shape"])))
     raise ValueError(template)
 
 
@@ -78,7 +83,7 @@ def _candidates(template, cfg):
         ]
     if template == DEV_HELD_OUT:
         return [{"color_a": a, "color_b": b} for a in colors for b in colors if a != b]
-    if template == DEV_HELD_OUT_6C:
+    if template in (DEV_HELD_OUT_6C, DEV_CANDIDATE_CR):
         return [{"color": c, "shape": s, "color_b": b} for c in colors for s in shapes for b in colors if b != c]
     raise ValueError(template)
 

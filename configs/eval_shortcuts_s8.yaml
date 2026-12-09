@@ -1,0 +1,12 @@
+# EVALUATOR-ONLY what-if shortcuts for the Stage 8 candidate held-out templates (PROTOCOL.md version 5 draft, DEV / PILOT ONLY).
+# They only LABEL held-out conflict items. No selector, pool, training row or training config reads this file. configs/shortcuts.yaml and
+# configs/eval_shortcuts.yaml (Stage 6c) are untouched. A held-out question is a conflict item if the what-if answer differs from the
+# intended answer.
+#  compare_cx, compare_cs : colour+shape count on the LEFT  (as in Stage 6c)
+#  compare_cc             : single colour count on the left; only dropping the colour changes it
+#  compare_cr             : colour+shape count on the RIGHT (new)
+shortcuts:
+  - {name: cmp_left_ignore_color, templates: [compare_cx, compare_cs, compare_cc], rule: drop_color, term: left}
+  - {name: cmp_left_ignore_shape, templates: [compare_cx, compare_cs], rule: drop_shape, term: left}
+  - {name: cmp_right_ignore_color, templates: [compare_cr], rule: drop_color, term: right}
+  - {name: cmp_right_ignore_shape, templates: [compare_cr], rule: drop_shape, term: right}

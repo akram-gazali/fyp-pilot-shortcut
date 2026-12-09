@@ -1,0 +1,94 @@
+{
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS (Stage 8a)",
+  "candidates": [
+    "compare_cx",
+    "compare_cc",
+    "compare_cs",
+    "compare_cr"
+  ],
+  "questions_per_scene": 2,
+  "eval_scenes": 500,
+  "signatures": {
+    "compare_cx": "gt(count(fc(fs(S))),count(fc(S)))",
+    "compare_cc": "gt(count(fc(S)),count(fc(S)))",
+    "compare_cs": "gt(count(fc(fs(S))),count(fs(S)))",
+    "compare_cr": "gt(count(fc(S)),count(fc(fs(S))))"
+  },
+  "compare_cx_identical_to_stage6c": true,
+  "items_touched_before_any_model": {
+    "compare_cc": {
+      "n_questions": 970,
+      "n_conflict": 449,
+      "conflict_pct": 46.29,
+      "by_rule": {
+        "cmp_left_ignore_color": 449
+      },
+      "conflict_by_intended_answer": {
+        "yes": 0,
+        "no": 449
+      },
+      "intended_answer_counts": {
+        "yes": 482,
+        "no": 488
+      }
+    },
+    "compare_cr": {
+      "n_questions": 995,
+      "n_conflict": 162,
+      "conflict_pct": 16.28,
+      "by_rule": {
+        "cmp_right_ignore_color": 146,
+        "cmp_right_ignore_shape": 23
+      },
+      "conflict_by_intended_answer": {
+        "yes": 162,
+        "no": 0
+      },
+      "intended_answer_counts": {
+        "yes": 491,
+        "no": 504
+      }
+    },
+    "compare_cs": {
+      "n_questions": 954,
+      "n_conflict": 211,
+      "conflict_pct": 22.12,
+      "by_rule": {
+        "cmp_left_ignore_color": 184,
+        "cmp_left_ignore_shape": 41
+      },
+      "conflict_by_intended_answer": {
+        "yes": 0,
+        "no": 211
+      },
+      "intended_answer_counts": {
+        "yes": 468,
+        "no": 486
+      }
+    },
+    "compare_cx": {
+      "n_questions": 986,
+      "n_conflict": 226,
+      "conflict_pct": 22.92,
+      "by_rule": {
+        "cmp_left_ignore_color": 162,
+        "cmp_left_ignore_shape": 81
+      },
+      "conflict_by_intended_answer": {
+        "yes": 0,
+        "no": 226
+      },
+      "intended_answer_counts": {
+        "yes": 490,
+        "no": 496
+      }
+    }
+  },
+  "example_questions": {
+    "compare_cx": "Are there more orange circles than red objects?",
+    "compare_cc": "Are there more purple objects than blue objects?",
+    "compare_cs": "Are there more orange circles than squares?",
+    "compare_cr": "Are there more blue objects than orange circles?"
+  },
+  "images_rendered_this_run": 2255
+}

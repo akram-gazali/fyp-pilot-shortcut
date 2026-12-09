@@ -131,7 +131,7 @@ def eval_set(scenes, dcfg, gcfg, shortcuts):
     return rows, edits, edited
 
 
-def held_out_eval(scenes, template, per_scene, dcfg, gcfg, eval_shortcuts):
+def held_out_eval(scenes, template, per_scene, dcfg, gcfg, eval_shortcuts, with_edits=True):
     """Stage 6c: `per_scene` held-out questions on each dev eval scene, each with its what-if shortcut score and paired edits.
     Identical repeated questions on one scene are dropped. -> (questions, edit records, edited scenes). Dev scenes only."""
     rows, edits, edited = [], [], []
@@ -145,6 +145,8 @@ def held_out_eval(scenes, template, per_scene, dcfg, gcfg, eval_shortcuts):
             seen.add(q["question"])
             q.update(score_what_if(q, sc, eval_shortcuts))
             rows.append(q)
+            if not with_edits:                      # Stage 8a: originals only, no edit search
+                continue
             base = {**sc, "scene_id": q["qid"]}
             pair = make_paired_edits(base, dsl.from_dict(q["program"]), gcfg, make_rng(dcfg["seed_namespace"], "edit", q["qid"]))
             if pair is None:

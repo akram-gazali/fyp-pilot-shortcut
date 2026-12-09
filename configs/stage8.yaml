@@ -1,0 +1,18 @@
+# DEV / PILOT ONLY (Stage 8; PROTOCOL.md version 5 draft). Selector comparison on dev scenes. Fixed before any 8a GPU run.
+# --- Stage 8a: frozen-headroom check (candidates, threshold and floor are fixed here and cannot change after 8a runs) ---
+candidates: [compare_cx, compare_cc, compare_cs, compare_cr]     # all four are scored and reported whether or not they qualify
+questions_per_scene: 2                                            # on the 500 dev eval scenes (same as Stage 6c for compare_cx)
+qualify_max_conflict_pct: 85.0                                    # frozen held-out conflict accuracy must be <= this
+qualify_min_conflict_items: 100                                   # and at least this many conflict items (precision floor)
+eval_shortcuts: eval_shortcuts_s8                                 # evaluator-only what-if rules (configs/eval_shortcuts_s8.yaml)
+# --- Stage 8b: the selector study (templates = the qualifying ones, chosen by the owner after the 8a report) ---
+held_out_templates: null                                          # filled by the owner after 8a, before any 8b run
+study_rate: 0.95                                                  # biased dev pool pool_r95, as in Stages 6b/6c/7
+baseline: matched_random
+arms: [plain_random, matched_random, loss_hard_mining, diversity, d0_only, sift_d030, sift_d100]
+seeds: [0, 1, 2, 3, 4]
+epochs: 1
+batch_size: 4
+lr: 0.00005
+seen_guard_points: 2.0
+yes_guard_points: 1.0

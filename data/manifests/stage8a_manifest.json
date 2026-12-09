@@ -1,0 +1,31 @@
+{
+  "stage": "8a-dev",
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS (Stage 8a)",
+  "stage6_manifest_sha256": "fb1371131177e1baaca4c7090d36cd1a0f7533520ecb7335af968c285b23c8a0",
+  "config_sha256": {
+    "stage8": "947ab3946c262767c90e0a26de426ae2d15505a5fb1d6df53888721a3ed04c1a",
+    "eval_shortcuts_s8": "f12e530bd1c1e836b274bba5ecc2a1aa25614cfb8efa323a93594559687d2796",
+    "dev": "7815fbe19e826a852f8e7d9b212c4e9ef19a7dfd2691e3f41539d43039df7fa3"
+  },
+  "files_sha256": {
+    "eval_candidates": "021508cefe8a7cfa38e258e217813a65e55b1e961ab58000ab91073952bc8f1a"
+  },
+  "counts": {
+    "candidate_questions": 3905,
+    "per_template": {
+      "compare_cc": 970,
+      "compare_cr": 995,
+      "compare_cs": 954,
+      "compare_cx": 986
+    },
+    "conflict_items": {
+      "compare_cc": 449,
+      "compare_cr": 162,
+      "compare_cs": 211,
+      "compare_cx": 226
+    },
+    "pool_questions_to_score": 14400,
+    "pool_scenes_to_score": 9128,
+    "label_audit_mismatches": 0
+  }
+}
