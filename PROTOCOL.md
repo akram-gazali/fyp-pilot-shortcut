@@ -174,3 +174,10 @@ Unchanged: `configs/shortcuts.yaml` (frozen), format `choice` at 224 px, the 500
 3. Five seeds: the paired sd has 4 df (95% interval about 0.6x to 2.9x of the estimate); intervals are wide and the d=1 examples overlap between seeds.
 4. `loss_hard_mining` and `diversity` depend on the fp16 frozen model's scores (stored and hashed, so selection is reproducible); embeddings are randomly projected to 128 dimensions.
 5. Items on one scene are not independent (two questions per scene per template).
+
+## Stage 8b record (2026-12-09, committed before any 8b run)
+- **Templates (owner decision after the 8a report):** `held_out_templates: [compare_cx]` in `configs/stage8.yaml`; it is the only candidate that met the rule fixed before 8a (frozen conflict accuracy 67.7%, 226 conflict items). `compare_cc` (94.2%), `compare_cs` (91.9%) and `compare_cr` (95.1%) do not qualify and are not run. The rule, threshold and candidate list are unchanged.
+- **Evaluation:** 1500 seen-template originals + 986 `compare_cx` originals = 2486 items per run; no edit images. The `compare_cx` items are the Stage 6c set (the build asserts it).
+- **Repeatability check:** seeds 0-4 of `matched_random`, `sift_d030` and `sift_d100` are the Stage 6b/6c selections (`matched_random`, `sa_d030`, `shortcut_aware`); `scripts/build_stage8.py` stops if any of them differs. The 8b report states this and gives the difference to the Stage 6c measurements of the same training sets.
+- **GPU estimate (recomputed for one template):** 35 runs plus one frozen run at 2486 items. Per run 0.094 h (Stage 6c timings: 119 s training, 0.086 s per item) to 0.106 h (Stage 6b timings, 0.098 s per item); runs 3.3 to 3.7 h, frozen 0.06 h, setup 0.25 h per session (ASSUMED). About 3.9 to 4.3 h with two sessions; session 1 (frozen, seeds 0-2, 21 runs) 2.3 to 2.5 h, session 2 (seeds 3-4, 14 runs) 1.6 to 1.7 h. Above the 3 h target, accepted by the owner.
+- **Descriptive diagnosis (dev, frozen model, not part of the study):** `reports/stage8/diagnosis.md` records why `compare_cx` has headroom; it changes no rule.

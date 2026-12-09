@@ -27,7 +27,7 @@ def test_candidates_and_rule_are_fixed():
     assert CFG["candidates"] == ["compare_cx", "compare_cc", "compare_cs", "compare_cr"]
     assert CFG["qualify_max_conflict_pct"] == 85.0 and CFG["qualify_min_conflict_items"] == 100
     assert CFG["arms"] == ["plain_random", "matched_random", "loss_hard_mining", "diversity", "d0_only", "sift_d030", "sift_d100"]
-    assert CFG["seeds"] == [0, 1, 2, 3, 4] and CFG["baseline"] == "matched_random" and CFG["held_out_templates"] is None
+    assert CFG["seeds"] == [0, 1, 2, 3, 4] and CFG["baseline"] == "matched_random" and CFG["held_out_templates"] == ["compare_cx"]
     text = (ROOT / "PROTOCOL.md").read_text()
     assert "Version 5" in text and "compare_cr" in text and "evaluator-only" in text and "85%" in text
 

@@ -1,0 +1,25 @@
+{
+  "stage": "8b-dev",
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS (Stage 8b training selections, nothing scored; PROTOCOL.md version 5 draft)",
+  "stage6_manifest_sha256": "fb1371131177e1baaca4c7090d36cd1a0f7533520ecb7335af968c285b23c8a0",
+  "stage8a_manifest_sha256": "de424daf21775d7540e2ca6bd3318f4b59c732fdfaee8c9962544a183e952f1f",
+  "pool_scores_sha256": "e379bb4e7e1450ff3df859fa872d014eac8aa9539b5ff0c2695c32c73ce99012",
+  "config_sha256": {
+    "stage8": "67f42403a04af814cbdf56e9b0ec18b6c48146560df2979880f4ea3ce26527cf",
+    "selection": "374a9284d955c3dfb63027cb4b3b845b3c8c4cf13c46cd48a136d24f495cebc6"
+  },
+  "files_sha256": {
+    "selection_seed0": "e19e43cba09572e71b6b3e762252a3fccd4eda1380f8bd18f3644920db7774bc",
+    "selection_seed1": "dbf5ae31ff8b91c33cfc30a5c82dc4ac4b5554f653e34a95bed5560f2015e04d",
+    "selection_seed2": "c187a4b76f586e2742b0e0542da13668e1ee706babf159c338653f11ea6bf4b8",
+    "selection_seed3": "05740455c1577e8ee66ded7e1eec056987953edbd2e168006e85f2baea51d2dc",
+    "selection_seed4": "60ef31807698fa0812aa87b9298eecee4dc4ae0539cfeeac4e9e9d5c6f07f0a0"
+  },
+  "counts": {
+    "arms": 7,
+    "seeds": 5,
+    "selected_questions": 5597,
+    "training_scenes": 4708,
+    "label_audit_mismatches": 0
+  }
+}

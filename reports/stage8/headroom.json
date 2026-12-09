@@ -1,0 +1,109 @@
+{
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS (Stage 8a frozen-headroom check; PROTOCOL.md version 5 draft)",
+  "rule": {
+    "max_conflict_accuracy_pct": 85.0,
+    "min_conflict_items": 100
+  },
+  "candidates": [
+    {
+      "template": "compare_cx",
+      "n_questions": 986,
+      "n_conflict_items": 226,
+      "conflict_pct_of_questions": 22.92,
+      "frozen_conflict_accuracy_pct": 67.7,
+      "frozen_plain_accuracy_pct": 91.68,
+      "frozen_non_conflict_yes_pct": 98.16,
+      "conflict_intended_answers": {
+        "yes": 0,
+        "no": 226
+      },
+      "by_rule": {
+        "cmp_left_ignore_color": 162,
+        "cmp_left_ignore_shape": 81
+      },
+      "accuracy_ok": true,
+      "enough_conflict_items": true,
+      "qualifies": true
+    },
+    {
+      "template": "compare_cc",
+      "n_questions": 970,
+      "n_conflict_items": 449,
+      "conflict_pct_of_questions": 46.29,
+      "frozen_conflict_accuracy_pct": 94.21,
+      "frozen_plain_accuracy_pct": 96.29,
+      "frozen_non_conflict_yes_pct": 97.93,
+      "conflict_intended_answers": {
+        "yes": 0,
+        "no": 449
+      },
+      "by_rule": {
+        "cmp_left_ignore_color": 449
+      },
+      "accuracy_ok": false,
+      "enough_conflict_items": true,
+      "qualifies": false
+    },
+    {
+      "template": "compare_cs",
+      "n_questions": 954,
+      "n_conflict_items": 211,
+      "conflict_pct_of_questions": 22.12,
+      "frozen_conflict_accuracy_pct": 91.94,
+      "frozen_plain_accuracy_pct": 94.97,
+      "frozen_non_conflict_yes_pct": 93.38,
+      "conflict_intended_answers": {
+        "yes": 0,
+        "no": 211
+      },
+      "by_rule": {
+        "cmp_left_ignore_color": 184,
+        "cmp_left_ignore_shape": 41
+      },
+      "accuracy_ok": false,
+      "enough_conflict_items": true,
+      "qualifies": false
+    },
+    {
+      "template": "compare_cr",
+      "n_questions": 995,
+      "n_conflict_items": 162,
+      "conflict_pct_of_questions": 16.28,
+      "frozen_conflict_accuracy_pct": 95.06,
+      "frozen_plain_accuracy_pct": 96.28,
+      "frozen_non_conflict_yes_pct": 100.0,
+      "conflict_intended_answers": {
+        "yes": 162,
+        "no": 0
+      },
+      "by_rule": {
+        "cmp_right_ignore_color": 146,
+        "cmp_right_ignore_shape": 23
+      },
+      "accuracy_ok": false,
+      "enough_conflict_items": true,
+      "qualifies": false
+    }
+  ],
+  "qualifying": [
+    "compare_cx"
+  ],
+  "fingerprint": "cdd127ccfb21a449",
+  "dry_run": false,
+  "complete": true,
+  "env": {
+    "python": "3.13.16",
+    "platform": "kaggle",
+    "torch": "2.11.0+cu130",
+    "cuda": true,
+    "gpu": "Tesla T4",
+    "gpu_memory_gb": 14.6,
+    "compute_capability": "7.5",
+    "bf16_supported": true,
+    "transformers": "5.22.1",
+    "peft": "0.21.2"
+  },
+  "sec_per_eval_item": 0.0709,
+  "n_eval_items": 3905,
+  "wall_seconds": 277.6
+}

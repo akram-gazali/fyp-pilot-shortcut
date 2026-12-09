@@ -1,0 +1,358 @@
+{
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS (Stage 8a diagnosis, descriptive; frozen model, dev eval scenes)",
+  "per_template": {
+    "compare_cx": {
+      "n": 986,
+      "acc": 91.7,
+      "intended_yes_pct": 49.7,
+      "pred_yes_pct": 56.2,
+      "conflict_pct_of_questions": 22.9,
+      "acc_conflict": 67.7,
+      "acc_non_conflict": 98.8,
+      "by_gap": {
+        "tie (L=R)": {
+          "n": 344,
+          "acc": 79.4
+        },
+        "|gap|=1": {
+          "n": 186,
+          "acc": 94.6
+        },
+        "|gap|=2": {
+          "n": 73,
+          "acc": 100.0
+        },
+        "|gap|>=3": {
+          "n": 383,
+          "acc": 99.7
+        }
+      },
+      "intended_no_by_cause": {
+        "tie": 344,
+        "left_smaller": 152
+      },
+      "acc_intended_no_tie": 79.4,
+      "acc_intended_no_left_smaller": 98.7,
+      "acc_intended_yes": 98.2,
+      "acc_intended_no": 85.3,
+      "acc_intended_no_by_partial_match": {
+        "compound colour": {
+          "n": 60,
+          "acc": 21.7
+        },
+        "compound colour + compound shape": {
+          "n": 17,
+          "acc": 41.2
+        },
+        "compound shape": {
+          "n": 132,
+          "acc": 89.4
+        },
+        "no partial match": {
+          "n": 135,
+          "acc": 100.0
+        }
+      },
+      "acc_ties_by_count": {
+        "L=R=0": {
+          "n": 344,
+          "acc": 79.4,
+          "pred_yes_pct": 20.6
+        }
+      },
+      "mean_L": 1.61,
+      "mean_R": 0.59,
+      "acc_by_max_term": {
+        "max<=2": {
+          "n": 595,
+          "acc": 86.4
+        },
+        "max=3": {
+          "n": 112,
+          "acc": 100.0
+        },
+        "max>=4": {
+          "n": 279,
+          "acc": 99.6
+        }
+      },
+      "errors": {
+        "n": 82,
+        "pred_yes_share_pct": 89.0,
+        "tie_share_pct": 86.6,
+        "conflict_share_pct": 89.0
+      }
+    },
+    "compare_cc": {
+      "n": 970,
+      "acc": 96.3,
+      "intended_yes_pct": 49.7,
+      "pred_yes_pct": 51.3,
+      "conflict_pct_of_questions": 46.3,
+      "acc_conflict": 94.2,
+      "acc_non_conflict": 98.1,
+      "by_gap": {
+        "tie (L=R)": {
+          "n": 342,
+          "acc": 93.3
+        },
+        "|gap|=1": {
+          "n": 117,
+          "acc": 89.7
+        },
+        "|gap|=2": {
+          "n": 73,
+          "acc": 98.6
+        },
+        "|gap|>=3": {
+          "n": 438,
+          "acc": 100.0
+        }
+      },
+      "intended_no_by_cause": {
+        "tie": 342,
+        "left_smaller": 146
+      },
+      "acc_intended_no_tie": 93.3,
+      "acc_intended_no_left_smaller": 97.9,
+      "acc_intended_yes": 97.9,
+      "acc_intended_no": 94.7,
+      "acc_intended_no_by_partial_match": {
+        "colour term colour + colour term colour": {
+          "n": 1,
+          "acc": 0.0
+        },
+        "no partial match": {
+          "n": 341,
+          "acc": 93.5
+        }
+      },
+      "acc_ties_by_count": {
+        "L=R=0": {
+          "n": 341,
+          "acc": 93.5,
+          "pred_yes_pct": 6.5
+        },
+        "L=R=2": {
+          "n": 1,
+          "acc": 0.0,
+          "pred_yes_pct": 100.0
+        }
+      },
+      "mean_L": 2.05,
+      "mean_R": 0.54,
+      "acc_by_max_term": {
+        "max<=2": {
+          "n": 522,
+          "acc": 93.3
+        },
+        "max=3": {
+          "n": 110,
+          "acc": 99.1
+        },
+        "max>=4": {
+          "n": 338,
+          "acc": 100.0
+        }
+      },
+      "errors": {
+        "n": 36,
+        "pred_yes_share_pct": 72.2,
+        "tie_share_pct": 63.9,
+        "conflict_share_pct": 72.2
+      }
+    },
+    "compare_cs": {
+      "n": 954,
+      "acc": 95.0,
+      "intended_yes_pct": 49.1,
+      "pred_yes_pct": 47.6,
+      "conflict_pct_of_questions": 22.1,
+      "acc_conflict": 91.9,
+      "acc_non_conflict": 95.8,
+      "by_gap": {
+        "tie (L=R)": {
+          "n": 220,
+          "acc": 94.1
+        },
+        "|gap|=1": {
+          "n": 205,
+          "acc": 83.4
+        },
+        "|gap|=2": {
+          "n": 85,
+          "acc": 98.8
+        },
+        "|gap|>=3": {
+          "n": 444,
+          "acc": 100.0
+        }
+      },
+      "intended_no_by_cause": {
+        "tie": 220,
+        "left_smaller": 266
+      },
+      "acc_intended_no_tie": 94.1,
+      "acc_intended_no_left_smaller": 98.5,
+      "acc_intended_yes": 93.4,
+      "acc_intended_no": 96.5,
+      "acc_intended_no_by_partial_match": {
+        "compound colour": {
+          "n": 14,
+          "acc": 71.4
+        },
+        "compound colour + compound shape": {
+          "n": 10,
+          "acc": 60.0
+        },
+        "compound colour + compound shape + shape term shape": {
+          "n": 7,
+          "acc": 85.7
+        },
+        "compound shape": {
+          "n": 122,
+          "acc": 96.7
+        },
+        "no partial match": {
+          "n": 67,
+          "acc": 100.0
+        }
+      },
+      "acc_ties_by_count": {
+        "L=R=0": {
+          "n": 213,
+          "acc": 94.4,
+          "pred_yes_pct": 5.6
+        },
+        "L=R=1": {
+          "n": 5,
+          "acc": 100.0,
+          "pred_yes_pct": 0.0
+        },
+        "L=R=2": {
+          "n": 1,
+          "acc": 100.0,
+          "pred_yes_pct": 0.0
+        },
+        "L=R>=3": {
+          "n": 1,
+          "acc": 0.0,
+          "pred_yes_pct": 100.0
+        }
+      },
+      "mean_L": 1.74,
+      "mean_R": 1.1,
+      "acc_by_max_term": {
+        "max<=2": {
+          "n": 484,
+          "acc": 90.5
+        },
+        "max=3": {
+          "n": 125,
+          "acc": 99.2
+        },
+        "max>=4": {
+          "n": 345,
+          "acc": 99.7
+        }
+      },
+      "errors": {
+        "n": 48,
+        "pred_yes_share_pct": 35.4,
+        "tie_share_pct": 27.1,
+        "conflict_share_pct": 35.4
+      }
+    },
+    "compare_cr": {
+      "n": 995,
+      "acc": 96.3,
+      "intended_yes_pct": 49.3,
+      "pred_yes_pct": 51.5,
+      "conflict_pct_of_questions": 16.3,
+      "acc_conflict": 95.1,
+      "acc_non_conflict": 96.5,
+      "by_gap": {
+        "tie (L=R)": {
+          "n": 425,
+          "acc": 93.4
+        },
+        "|gap|=1": {
+          "n": 109,
+          "acc": 94.5
+        },
+        "|gap|=2": {
+          "n": 54,
+          "acc": 94.4
+        },
+        "|gap|>=3": {
+          "n": 407,
+          "acc": 100.0
+        }
+      },
+      "intended_no_by_cause": {
+        "tie": 425,
+        "left_smaller": 79
+      },
+      "acc_intended_no_tie": 93.4,
+      "acc_intended_no_left_smaller": 98.7,
+      "acc_intended_yes": 98.4,
+      "acc_intended_no": 94.2,
+      "acc_intended_no_by_partial_match": {
+        "colour term colour + compound colour + compound shape": {
+          "n": 2,
+          "acc": 100.0
+        },
+        "compound colour": {
+          "n": 67,
+          "acc": 86.6
+        },
+        "compound colour + compound shape": {
+          "n": 11,
+          "acc": 100.0
+        },
+        "compound shape": {
+          "n": 169,
+          "acc": 94.7
+        },
+        "no partial match": {
+          "n": 176,
+          "acc": 94.3
+        }
+      },
+      "acc_ties_by_count": {
+        "L=R=0": {
+          "n": 423,
+          "acc": 93.4,
+          "pred_yes_pct": 6.6
+        },
+        "L=R=1": {
+          "n": 2,
+          "acc": 100.0,
+          "pred_yes_pct": 0.0
+        }
+      },
+      "mean_L": 2.05,
+      "mean_R": 0.24,
+      "acc_by_max_term": {
+        "max<=2": {
+          "n": 582,
+          "acc": 93.6
+        },
+        "max=3": {
+          "n": 105,
+          "acc": 100.0
+        },
+        "max>=4": {
+          "n": 308,
+          "acc": 100.0
+        }
+      },
+      "errors": {
+        "n": 37,
+        "pred_yes_share_pct": 78.4,
+        "tie_share_pct": 75.7,
+        "conflict_share_pct": 21.6
+      }
+    }
+  }
+}
