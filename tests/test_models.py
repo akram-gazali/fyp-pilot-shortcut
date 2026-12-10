@@ -56,3 +56,20 @@ def test_smolvlm_pins_and_dry_run():
     assert ad.train([], {"lr": 1e-4, "batch_size": 4}, 0)["dry_run"] is True
     d = ad.describe()
     assert d["revision"] == REVISION and d["image_splitting"] is False
+
+
+def test_preflight_import_check_and_pin():
+    import importlib.util
+
+    from siftvqa.config import ROOT
+    spec = importlib.util.spec_from_file_location("stage8c_checks", ROOT / "colab" / "stage8c_checks.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    m.check_imports(("json",))                                   # present: no error
+    with pytest.raises(SystemExit) as e:
+        m.check_imports(("json", "definitely_not_installed_pkg"))
+    assert "definitely_not_installed_pkg" in str(e.value)
+    assert "num2words==0.5.14" in (ROOT / "requirements-gpu.txt").read_text()
+    src = (ROOT / "colab" / "stage8c_checks.py").read_text()
+    assert src.index("check_imports()") < src.index("s8.cmd_prepare(args)")        # before any data build or download
+    assert src.index('"clevr_frozen_headroom_D3"') < src.index('stage("lora_train_and_eval"')   # D3 before the LoRA stage

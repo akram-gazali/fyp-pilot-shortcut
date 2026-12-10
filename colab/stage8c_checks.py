@@ -1,4 +1,4 @@
-"""Stage 8c GPU job (DEV / PILOT ONLY; PROTOCOL.md "Stage 8c"): two feasibility checks, one Kaggle session.
+"""Stage 8c GPU job (DEV / PILOT ONLY; PROTOCOL.md "Stage 8c"): two feasibility checks (+ D3), one Kaggle session.
 
   D1  CLEVR CoGenT frozen headroom: frozen Qwen2.5-VL-3B, choice scoring at 224 px, six yes/no question families defined by program structure,
       conflict items from evaluator-only what-if programs run on the CLEVR scene graphs. valB = held-out composition, valA = reference.
@@ -6,6 +6,9 @@
   D2  SmolVLM2-2.2B-Instruct (pinned id + revision) behind the ModelAdapter interface: fp16 load, finite logits, choice scoring, frozen headroom on
       dev compare_cx and the trained-template conflict items, one 100-step LoRA run (sift_d030, seed 0), seconds per step / per eval item, peak memory.
 
+  D3  (amendment 1) frozen SmolVLM2 on the same CLEVR sample and rule, only if load_frozen succeeds; cannot change the Qwen D1 verdict.
+
+  python colab/stage8c_checks.py smolvlm --out /kaggle/working/stage8c_results_2   # D2 then D3 (D1 skipped)
   python colab/stage8c_checks.py all --out /kaggle/working/stage8c_results
   python colab/stage8c_checks.py all --dry-run --out /tmp/s8c        # CPU: stand-in predictions = truth, placeholder images, no weights
 Log-probs of every yes/no eval item are saved by default (--no-save-logprobs turns that off). The test split is never read. No CLEVR data is committed.
@@ -50,6 +53,19 @@ DEFAULT_OUT = "/kaggle/working/stage8c_results" if s4.ON_KAGGLE else str(ROOT / 
 def fingerprint(args):
     blob = json.dumps({"cfg": CFG, "dry": args.dry_run, "git": "see run_meta"}, sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()[:16]
+
+
+def check_imports(names=("num2words", "torchvision")):
+    """The SmolVLM processor needs these at load time. Stop BEFORE any download, data build or GPU work if one is missing (Stage 8c amendment 1)."""
+    import importlib
+    missing = {}
+    for n in names:
+        try:
+            importlib.import_module(n)
+        except Exception as e:                                          # noqa: BLE001 - reported with its error
+            missing[n] = f"{type(e).__name__}: {str(e)[:120]}"
+    if missing:
+        raise SystemExit(f"STOP: required packages missing or broken: {missing}. Run scripts/install_pinned.py (num2words is pinned in requirements-gpu.txt).")
 
 
 # ----------------------------------------------------------------------------- D1: CLEVR
@@ -104,13 +120,11 @@ def fetch_image(member, dest, dry):
             time.sleep(2 * (attempt + 1))
 
 
-def cmd_clevr(args, out, fp):
+def clevr_sample(args):
+    """The CLEVR valA/valB sample of PROTOCOL Stage 8c (seed, caps, families fixed there): downloads the JSONs and the images of the sampled items.
+    -> (sampled items, sampling report, manifest rows, JSON bytes). Used by D1 and D3 so both score exactly the same items."""
     cc = CFG["clevr"]
-    path = out / "clevr_headroom.json"
-    if s6.done(path, fp):
-        print("skip (complete): clevr_headroom")
-        return
-    t0, manifest = time.time(), []
+    manifest = []
     DATA.mkdir(parents=True, exist_ok=True)
     json_bytes = fetch_json_members(manifest, args.dry_run)
     items_all, reports = [], {}
@@ -134,6 +148,17 @@ def cmd_clevr(args, out, fp):
             manifest.append(fu.result())
             if n % 200 == 0:
                 print(f"  images {n}/{len(imgs)}", flush=True)
+    return items_all, reports, manifest, json_bytes
+
+
+def cmd_clevr(args, out, fp):
+    cc = CFG["clevr"]
+    path = out / "clevr_headroom.json"
+    if s6.done(path, fp):
+        print("skip (complete): clevr_headroom")
+        return
+    t0 = time.time()
+    items_all, reports, manifest, json_bytes = clevr_sample(args)
     write_json_atomic(out / "clevr_manifest.json", {"BANNER": BANNER, "url": cc["url"], "license_note": "CLEVR: dataset CC BY 4.0, code BSD (see LICENSE.txt, COPYRIGHT.txt fetched below); not committed",
                                                     "files": manifest, "total_bytes": sum(m["bytes"] for m in manifest)})
     items = [{"key": i["key"], "path": str(DATA / "images" / i["split"] / i["image_filename"]), "question": i["question"], "template": i["template"],
@@ -159,14 +184,16 @@ def cmd_clevr(args, out, fp):
     print(clevr_md(rec), flush=True)
 
 
-def clevr_md(rec):
-    L = [f"# Stage 8c / D1: CLEVR CoGenT frozen headroom", "", f"**{rec['BANNER']}**", "",
+def clevr_md(rec, title="Stage 8c / D1: CLEVR CoGenT frozen headroom"):
+    L = [f"# {title}", "", f"**{rec['BANNER']}**", "",
          ("**DRY RUN: stand-in predictions equal the true answers; placeholder images.**" if rec["dry_run"] else
           f"Frozen {rec['model']}, choice scoring at {rec['resolution']} px. Rule (fixed before the run): frozen conflict accuracy <= {rec['rule']['max_conflict_pct']}% and >= {rec['rule']['min_conflict_items']} conflict items in the valB sample."), "",
          "| split | family | items | conflict items | plain % | conflict % | non-conflict yes % | non-conflict no % | pred yes share | qualifies (valB) |", "|---|---|---|---|---|---|---|---|---|---|"]
     for r in rec["families"]:
         L.append(f"| {r['split']} | {r['family']} | {r['n_items']} | {r['n_conflict']} | {r['plain_pct']} | {r['conflict_pct']} | {r['non_conflict_yes_pct']} | "
                  f"{r['non_conflict_no_pct']} | {r['pred_yes_share']} | {r.get('qualifies', '')} |")
+    if rec.get("note"):
+        L += ["", f"**{rec['note']}**"]
     L += ["", "Plain accuracy is on a per-family stratified sample (conflict and non-conflict capped separately), not representative; the rule uses conflict accuracy only.",
           f"Sampling and executor check: {json.dumps(rec['sampling'])}"]
     return "\n".join(L) + "\n"
@@ -247,8 +274,31 @@ def cmd_smolvlm(args, out, fp):
         write_json_atomic(out / "smolvlm_trained_preds.json", build_prediction_record(p, items, args.save_logprobs))
         return {**res, "after_training": {"sec_per_eval_item": round(p.seconds_per_item, 4), "nonfinite_batches": p.nonfinite_batches, **score_all(rows, held, p.answers, cfg8)}}
 
-    ok = stage("load_frozen", frozen_load) and stage("frozen_eval", frozen_eval)
-    if ok:
+    def d3():
+        """D3 (amendment 1): the frozen SmolVLM2 on the same CLEVR sample as D1, same rule. Cannot change the Qwen D1 verdict."""
+        cc = CFG["clevr"]
+        items_all, reports, manifest, json_bytes = clevr_sample(args)
+        write_json_atomic(out / "smolvlm_clevr_manifest.json", {"BANNER": BANNER, "url": cc["url"], "files": manifest,
+                                                               "total_bytes": sum(m["bytes"] for m in manifest)})
+        citems = [{"key": i["key"], "path": str(DATA / "images" / i["split"] / i["image_filename"]), "question": i["question"], "template": i["template"],
+                   "truth": i["truth"]} for i in items_all]
+        p = ad.predict(citems, save_logprobs=args.save_logprobs)
+        write_json_atomic(out / "smolvlm_clevr_preds.json", build_prediction_record(p, citems, args.save_logprobs))
+        rule = {"max_conflict_pct": cc["qualify_max_conflict_pct"], "min_conflict_items": cc["qualify_min_conflict_items"]}
+        frows = clevr.family_report(items_all, p.answers, rule, qualify_split=cc["held_out_split"])
+        r3 = {"BANNER": BANNER, "fingerprint": fp, "dry_run": args.dry_run, "rule": rule, "resolution": RES, "model": f"SmolVLM2-2.2B-Instruct (frozen, {ad.dtype_name})",
+              "note": "D3 (amendment 1): the Qwen D1 verdict is final; this cannot change it.", "sampling": reports, "families": frows,
+              "sec_per_eval_item": round(p.seconds_per_item, 4), "n_items": len(citems), "nonfinite_batches": p.nonfinite_batches, "complete": True}
+        write_json_atomic(out / "smolvlm_clevr_headroom.json", r3)
+        (out / "smolvlm_clevr_headroom.md").write_text(clevr_md(r3, "Stage 8c / D3: SmolVLM2 frozen headroom on CLEVR CoGenT"))
+        return {"families_valB": {r["family"]: {"n_conflict": r["n_conflict"], "conflict_pct": r["conflict_pct"], "qualifies": r.get("qualifies")} for r in frows if r["split"] == cc["held_out_split"]},
+                "sec_per_eval_item": r3["sec_per_eval_item"], "nonfinite_batches": p.nonfinite_batches}
+
+    ok_load = stage("load_frozen", frozen_load)
+    ok_eval = ok_load and stage("frozen_eval", frozen_eval)
+    if ok_load:
+        stage("clevr_frozen_headroom_D3", d3)          # needs the frozen weights, so it runs before the LoRA stage replaces the model
+    if ok_eval:
         stage("lora_train_and_eval", train_and_eval)
     rec.update(complete=True, env=s4.env_info() if not args.dry_run else {})
     write_json_atomic(path, rec)
@@ -279,6 +329,8 @@ def main():
     ap.add_argument("--batch-size", type=int, default=16, help="inference batch size (Qwen part)")
     args = ap.parse_args()
     args.save_logprobs = not args.no_save_logprobs
+    if args.cmd in ("smolvlm", "all") and not args.dry_run:
+        check_imports()
     if args.cmd != "prepare":
         s4.require_gpu(args)
     out = Path(args.out)

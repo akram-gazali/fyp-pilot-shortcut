@@ -9,6 +9,7 @@ tokenizers==0.23.3
 pillow==13.0.0
 numpy==2.1.3
 pyyaml==6.0.3
+num2words==0.5.14      # required by the SmolVLM2 processor (Stage 8c amendment 1)
 # torch==2.11.0+cu130   (Kaggle Stage 5 run; Colab Stage 4 had 2.14.1+cu130; informational, never forced)
 # torchvision==0.26.0+cu130 (informational)
 # bitsandbytes and qwen-vl-utils were not installed in the Stage 5 run and are not used (no 4-bit, no qwen-vl-utils).
