@@ -1,0 +1,540 @@
+{
+ "BANNER": "DEV / PILOT ONLY - NOT RESULTS (seeding check, descriptive)",
+ "seeds": {
+  "0": {
+   "plain_random|matched_random": {
+    "shared_examples": 87,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "plain_random|loss_hard_mining": {
+    "shared_examples": 87,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "plain_random|diversity": {
+    "shared_examples": 90,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "plain_random|d0_only": {
+    "shared_examples": 88,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "plain_random|sift_d030": {
+    "shared_examples": 88,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "plain_random|sift_d100": {
+    "shared_examples": 92,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "matched_random|loss_hard_mining": {
+    "shared_examples": 89,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "matched_random|diversity": {
+    "shared_examples": 89,
+    "same_training_step": 81,
+    "same_step_share_of_400": 0.203
+   },
+   "matched_random|d0_only": {
+    "shared_examples": 90,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "matched_random|sift_d030": {
+    "shared_examples": 91,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "matched_random|sift_d100": {
+    "shared_examples": 89,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "loss_hard_mining|diversity": {
+    "shared_examples": 95,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "loss_hard_mining|d0_only": {
+    "shared_examples": 87,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "loss_hard_mining|sift_d030": {
+    "shared_examples": 95,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "loss_hard_mining|sift_d100": {
+    "shared_examples": 111,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "diversity|d0_only": {
+    "shared_examples": 93,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "diversity|sift_d030": {
+    "shared_examples": 96,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "diversity|sift_d100": {
+    "shared_examples": 96,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "d0_only|sift_d030": {
+    "shared_examples": 328,
+    "same_training_step": 328,
+    "same_step_share_of_400": 0.82
+   },
+   "d0_only|sift_d100": {
+    "shared_examples": 160,
+    "same_training_step": 160,
+    "same_step_share_of_400": 0.4
+   },
+   "sift_d030|sift_d100": {
+    "shared_examples": 232,
+    "same_training_step": 232,
+    "same_step_share_of_400": 0.58
+   }
+  },
+  "1": {
+   "plain_random|matched_random": {
+    "shared_examples": 88,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "plain_random|loss_hard_mining": {
+    "shared_examples": 85,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "plain_random|diversity": {
+    "shared_examples": 84,
+    "same_training_step": 81,
+    "same_step_share_of_400": 0.203
+   },
+   "plain_random|d0_only": {
+    "shared_examples": 89,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "plain_random|sift_d030": {
+    "shared_examples": 90,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "plain_random|sift_d100": {
+    "shared_examples": 87,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "matched_random|loss_hard_mining": {
+    "shared_examples": 91,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "matched_random|diversity": {
+    "shared_examples": 86,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "matched_random|d0_only": {
+    "shared_examples": 93,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "matched_random|sift_d030": {
+    "shared_examples": 96,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "matched_random|sift_d100": {
+    "shared_examples": 98,
+    "same_training_step": 81,
+    "same_step_share_of_400": 0.203
+   },
+   "loss_hard_mining|diversity": {
+    "shared_examples": 93,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "loss_hard_mining|d0_only": {
+    "shared_examples": 87,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "loss_hard_mining|sift_d030": {
+    "shared_examples": 90,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "loss_hard_mining|sift_d100": {
+    "shared_examples": 109,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "diversity|d0_only": {
+    "shared_examples": 87,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "diversity|sift_d030": {
+    "shared_examples": 91,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "diversity|sift_d100": {
+    "shared_examples": 97,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "d0_only|sift_d030": {
+    "shared_examples": 328,
+    "same_training_step": 328,
+    "same_step_share_of_400": 0.82
+   },
+   "d0_only|sift_d100": {
+    "shared_examples": 160,
+    "same_training_step": 160,
+    "same_step_share_of_400": 0.4
+   },
+   "sift_d030|sift_d100": {
+    "shared_examples": 232,
+    "same_training_step": 232,
+    "same_step_share_of_400": 0.58
+   }
+  },
+  "2": {
+   "plain_random|matched_random": {
+    "shared_examples": 86,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "plain_random|loss_hard_mining": {
+    "shared_examples": 89,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "plain_random|diversity": {
+    "shared_examples": 91,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "plain_random|d0_only": {
+    "shared_examples": 85,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "plain_random|sift_d030": {
+    "shared_examples": 86,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "plain_random|sift_d100": {
+    "shared_examples": 87,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "matched_random|loss_hard_mining": {
+    "shared_examples": 88,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "matched_random|diversity": {
+    "shared_examples": 90,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "matched_random|d0_only": {
+    "shared_examples": 88,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "matched_random|sift_d030": {
+    "shared_examples": 90,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "matched_random|sift_d100": {
+    "shared_examples": 88,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "loss_hard_mining|diversity": {
+    "shared_examples": 89,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "loss_hard_mining|d0_only": {
+    "shared_examples": 83,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "loss_hard_mining|sift_d030": {
+    "shared_examples": 93,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "loss_hard_mining|sift_d100": {
+    "shared_examples": 111,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "diversity|d0_only": {
+    "shared_examples": 82,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "diversity|sift_d030": {
+    "shared_examples": 86,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "diversity|sift_d100": {
+    "shared_examples": 94,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "d0_only|sift_d030": {
+    "shared_examples": 328,
+    "same_training_step": 328,
+    "same_step_share_of_400": 0.82
+   },
+   "d0_only|sift_d100": {
+    "shared_examples": 160,
+    "same_training_step": 160,
+    "same_step_share_of_400": 0.4
+   },
+   "sift_d030|sift_d100": {
+    "shared_examples": 232,
+    "same_training_step": 232,
+    "same_step_share_of_400": 0.58
+   }
+  },
+  "3": {
+   "plain_random|matched_random": {
+    "shared_examples": 84,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "plain_random|loss_hard_mining": {
+    "shared_examples": 89,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "plain_random|diversity": {
+    "shared_examples": 87,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "plain_random|d0_only": {
+    "shared_examples": 89,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "plain_random|sift_d030": {
+    "shared_examples": 88,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "plain_random|sift_d100": {
+    "shared_examples": 91,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "matched_random|loss_hard_mining": {
+    "shared_examples": 91,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "matched_random|diversity": {
+    "shared_examples": 91,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "matched_random|d0_only": {
+    "shared_examples": 87,
+    "same_training_step": 81,
+    "same_step_share_of_400": 0.203
+   },
+   "matched_random|sift_d030": {
+    "shared_examples": 87,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "matched_random|sift_d100": {
+    "shared_examples": 90,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "loss_hard_mining|diversity": {
+    "shared_examples": 90,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "loss_hard_mining|d0_only": {
+    "shared_examples": 83,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "loss_hard_mining|sift_d030": {
+    "shared_examples": 91,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "loss_hard_mining|sift_d100": {
+    "shared_examples": 114,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "diversity|d0_only": {
+    "shared_examples": 88,
+    "same_training_step": 82,
+    "same_step_share_of_400": 0.205
+   },
+   "diversity|sift_d030": {
+    "shared_examples": 90,
+    "same_training_step": 82,
+    "same_step_share_of_400": 0.205
+   },
+   "diversity|sift_d100": {
+    "shared_examples": 91,
+    "same_training_step": 82,
+    "same_step_share_of_400": 0.205
+   },
+   "d0_only|sift_d030": {
+    "shared_examples": 328,
+    "same_training_step": 328,
+    "same_step_share_of_400": 0.82
+   },
+   "d0_only|sift_d100": {
+    "shared_examples": 160,
+    "same_training_step": 160,
+    "same_step_share_of_400": 0.4
+   },
+   "sift_d030|sift_d100": {
+    "shared_examples": 232,
+    "same_training_step": 232,
+    "same_step_share_of_400": 0.58
+   }
+  },
+  "4": {
+   "plain_random|matched_random": {
+    "shared_examples": 87,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "plain_random|loss_hard_mining": {
+    "shared_examples": 85,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "plain_random|diversity": {
+    "shared_examples": 89,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "plain_random|d0_only": {
+    "shared_examples": 86,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "plain_random|sift_d030": {
+    "shared_examples": 87,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "plain_random|sift_d100": {
+    "shared_examples": 91,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "matched_random|loss_hard_mining": {
+    "shared_examples": 92,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "matched_random|diversity": {
+    "shared_examples": 86,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "matched_random|d0_only": {
+    "shared_examples": 91,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "matched_random|sift_d030": {
+    "shared_examples": 91,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "matched_random|sift_d100": {
+    "shared_examples": 93,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "loss_hard_mining|diversity": {
+    "shared_examples": 92,
+    "same_training_step": 81,
+    "same_step_share_of_400": 0.203
+   },
+   "loss_hard_mining|d0_only": {
+    "shared_examples": 90,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "loss_hard_mining|sift_d030": {
+    "shared_examples": 103,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "loss_hard_mining|sift_d100": {
+    "shared_examples": 124,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "diversity|d0_only": {
+    "shared_examples": 89,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "diversity|sift_d030": {
+    "shared_examples": 92,
+    "same_training_step": 80,
+    "same_step_share_of_400": 0.2
+   },
+   "diversity|sift_d100": {
+    "shared_examples": 97,
+    "same_training_step": 81,
+    "same_step_share_of_400": 0.203
+   },
+   "d0_only|sift_d030": {
+    "shared_examples": 328,
+    "same_training_step": 328,
+    "same_step_share_of_400": 0.82
+   },
+   "d0_only|sift_d100": {
+    "shared_examples": 160,
+    "same_training_step": 160,
+    "same_step_share_of_400": 0.4
+   },
+   "sift_d030|sift_d100": {
+    "shared_examples": 232,
+    "same_training_step": 232,
+    "same_step_share_of_400": 0.58
+   }
+  }
+ }
+}
