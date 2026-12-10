@@ -1,0 +1,25 @@
+# Stage 8c feasibility checks (PROTOCOL.md "Stage 8c"; DEV / PILOT ONLY). Fixed in writing before the GPU run.
+clevr:
+  url: https://dl.fbaipublicfiles.com/clevr/CLEVR_CoGenT_v1.0.zip
+  zip_bytes: 24719655191                 # Content-Length seen 2026-12-09; the job stops if the host reports another size
+  held_out_split: valB                   # condition B validation = the held-out composition
+  reference_split: valA                  # condition A validation = in-distribution reference
+  trainA_downloaded: false               # only fetched later if a family qualifies
+  sample_seed: 0
+  caps:                                  # per family, per split
+    valB: {conflict: 200, non_conflict: 100}
+    valA: {conflict: 100, non_conflict: 60}
+  qualify_max_conflict_pct: 85.0         # same rule as Stage 8a
+  qualify_min_conflict_items: 100
+  resolution: 224
+  max_executor_mismatch_share: 0.005
+smolvlm:
+  model_id: HuggingFaceTB/SmolVLM2-2.2B-Instruct
+  revision: be92141c8d0ceb98596a923c308ac2bbb4a7c466
+  fallback_model: google/paligemma2-3b-pt-224      # NOT run by this job; used only if the owner decides after the report
+  resolution: 384
+  train_arm: sift_d030
+  train_seed: 0
+  train: {epochs: 1, batch_size: 4, lr: 5.0e-5, lora_r: 16, max_steps: 100}
+  eval_batch_size: 8
+save_logprobs_default: true                # owner rule 2026-12-10: yes/no margins for every eval item in every job

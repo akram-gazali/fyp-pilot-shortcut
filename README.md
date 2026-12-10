@@ -86,3 +86,7 @@ GPU run: the single cell in `kaggle/STAGE6C_CELL.md`. Then copy `frozen.json`, `
 `src/siftvqa/` library (dsl, executor, scene, templates, audit, shortcuts, splits, leakage, edits, selectors),
 `configs/` (generator, shortcuts [frozen, hashed], splits, selection), `scripts/` (one CLI per step),
 `tests/`, `reports/`, `data/manifests/` (small tracked manifests with config and shortcut-file hashes).
+
+## Third-party data and models (Stage 8c, dev checks only)
+- **CLEVR / CLEVR-CoGenT** (Johnson et al., Facebook AI Research): used only for a frozen-headroom check. The dataset is released under CC BY 4.0 and the code under BSD (see `LICENSE.txt` and `COPYRIGHT.txt` inside the official zip, fetched by the job and hashed in its manifest). The data is downloaded at run time into git-ignored `data/clevr` (Kaggle: `/kaggle/temp`) and is never committed. Source: https://dl.fbaipublicfiles.com/clevr/CLEVR_CoGenT_v1.0.zip
+- **SmolVLM2-2.2B-Instruct** (Hugging Face, Apache-2.0), pinned by id and revision in `configs/stage8c.yaml`; weights are downloaded at run time and never committed.

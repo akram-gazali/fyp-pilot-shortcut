@@ -112,6 +112,7 @@ def score_run(rows, held, norm, templates):
 def one_run(args, cfg, dcfg, out, name, arm, seed, fp, ev, train=None, extra=None):
     rows, held, items = ev
     res = dcfg["resolution"]
+    keep = None
     t0, rec = time.time(), {"BANNER": BANNER, "fingerprint": fp, "dry_run": args.dry_run, "method": dcfg["method"], "resolution": res,
                             "arm": arm, "seed": seed, **(extra or {})}
     if args.dry_run:
@@ -126,12 +127,17 @@ def one_run(args, cfg, dcfg, out, name, arm, seed, fp, ev, train=None, extra=Non
                        loss_first10=round(sum(tr["losses"][:n10]) / n10, 4), loss_last10=round(sum(tr["losses"][-n10:]) / n10, 4))
         else:
             model, proc, dtype = s4.load_model(args)
-        norm, spe = s4.run_choice(model, proc, items, res, args.batch_size)
+        keep = {} if getattr(args, "save_logprobs", True) else None
+        norm, spe = s4.run_choice(model, proc, items, res, args.batch_size, keep=keep)
         del model
         s6._free()
     rec.update(env=s4.env_info(), **score_run(rows, held, norm, cfg["held_out_templates"]), sec_per_eval_item=round(spe, 4), n_eval_items=len(items),
                wall_seconds=round(time.time() - t0, 1), complete=True)
     write_json_atomic(out / f"preds_{name}.json", {"predictions": norm})                 # kept, not committed
+    if getattr(args, "save_logprobs", True):                                             # owner rule 2026-12-10: yes/no margins for every yes/no eval item
+        lp = keep if not args.dry_run else {i["key"]: {"yes": 0.0, "no": -1.0} for i in items if i["truth"] in ("yes", "no")}
+        write_json_atomic(out / f"logps_{name}.json", {"logps": {k: {a: round(v, 4) for a, v in d.items()} for k, d in lp.items()},
+                                                       "yes_minus_no": {k: round(d["yes"] - d["no"], 4) for k, d in lp.items()}})
     write_json_atomic(out / f"{name}.json", rec)
     t = cfg["held_out_templates"][0]
     print(name, json.dumps({"heldout_conflict_pct": rec["held_out"][t]["conflict_pct"], "plain_seen": rec["plain"]["seen_pct"], "wall_s": rec["wall_seconds"]}), flush=True)
@@ -199,7 +205,9 @@ def main():
     ap.add_argument("--load-4bit", action="store_true")
     ap.add_argument("--lora-r", type=int, default=16)
     ap.add_argument("--batch-size", type=int, default=16, help="inference batch size")
+    ap.add_argument("--no-save-logprobs", action="store_true", help="owner rule: yes/no log-probs of every eval item are saved by default")
     args = ap.parse_args()
+    args.save_logprobs = not args.no_save_logprobs
     if args.cmd in ("run", "all"):
         s4.require_gpu(args)
     steps = ["prepare", "run"] if args.cmd == "all" else [args.cmd]          # `all` does not analyse: it needs both sessions
