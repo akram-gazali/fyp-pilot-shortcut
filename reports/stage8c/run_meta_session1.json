@@ -1,0 +1,66 @@
+{
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS (Stage 8c feasibility checks: CLEVR CoGenT headroom, SmolVLM2 fit)",
+  "config": {
+    "args": {
+      "batch_size": "16",
+      "cmd": "all",
+      "dry_run": "False",
+      "dtype": "auto",
+      "load_4bit": "False",
+      "lora_r": "16",
+      "no_save_logprobs": "False",
+      "out": "/kaggle/working/stage8c_results",
+      "save_logprobs": "True",
+      "skip_version_check": "False"
+    },
+    "stage8c": {
+      "clevr": {
+        "caps": {
+          "valA": {
+            "conflict": 100,
+            "non_conflict": 60
+          },
+          "valB": {
+            "conflict": 200,
+            "non_conflict": 100
+          }
+        },
+        "held_out_split": "valB",
+        "max_executor_mismatch_share": 0.005,
+        "qualify_max_conflict_pct": 85.0,
+        "qualify_min_conflict_items": 100,
+        "reference_split": "valA",
+        "resolution": 224,
+        "sample_seed": 0,
+        "trainA_downloaded": false,
+        "url": "https://dl.fbaipublicfiles.com/clevr/CLEVR_CoGenT_v1.0.zip",
+        "zip_bytes": 24719655191
+      },
+      "save_logprobs_default": true,
+      "smolvlm": {
+        "eval_batch_size": 8,
+        "fallback_model": "google/paligemma2-3b-pt-224",
+        "model_id": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+        "resolution": 384,
+        "revision": "be92141c8d0ceb98596a923c308ac2bbb4a7c466",
+        "train": {
+          "batch_size": 4,
+          "epochs": 1,
+          "lora_r": 16,
+          "lr": 5e-05,
+          "max_steps": 100
+        },
+        "train_arm": "sift_d030",
+        "train_seed": 0
+      }
+    }
+  },
+  "fingerprint": "84c8dd0783534e88",
+  "git": {
+    "commit": "6db0dc294c934c192901cd2cc06de6b7dee0b603",
+    "dirty": false
+  },
+  "python": "3.13.16",
+  "stage": "8c-checks",
+  "written_utc": "2026-12-10T11:13:38+00:00"
+}

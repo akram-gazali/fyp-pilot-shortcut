@@ -1,0 +1,287 @@
+{
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS (Stage 8c feasibility checks: CLEVR CoGenT headroom, SmolVLM2 fit)",
+  "fingerprint": "84c8dd0783534e88",
+  "dry_run": false,
+  "rule": {
+    "max_conflict_pct": 85.0,
+    "min_conflict_items": 100
+  },
+  "resolution": 224,
+  "model": "Qwen2.5-VL-3B-Instruct (frozen)",
+  "sampling": {
+    "valA": {
+      "split": "valA",
+      "family_questions": 6116,
+      "executor_mismatch": 0,
+      "items": 6116,
+      "available_by_family": {
+        "exist_f2": {
+          "all": 1512,
+          "conflict": 511
+        },
+        "cmp_L1_R1": {
+          "all": 36,
+          "conflict": 35
+        },
+        "cmp_L2_R1": {
+          "all": 386,
+          "conflict": 142
+        },
+        "cmp_L1_R2": {
+          "all": 362,
+          "conflict": 157
+        },
+        "cmp_L2_R2": {
+          "all": 2347,
+          "conflict": 1171
+        },
+        "eq_compound": {
+          "all": 1473,
+          "conflict": 636
+        }
+      },
+      "sampled_items": 836,
+      "sampled_images": 828
+    },
+    "valB": {
+      "split": "valB",
+      "family_questions": 6418,
+      "executor_mismatch": 0,
+      "items": 6418,
+      "available_by_family": {
+        "exist_f2": {
+          "all": 1521,
+          "conflict": 504
+        },
+        "cmp_L1_R1": {
+          "all": 54,
+          "conflict": 54
+        },
+        "cmp_L2_R1": {
+          "all": 456,
+          "conflict": 181
+        },
+        "cmp_L1_R2": {
+          "all": 378,
+          "conflict": 154
+        },
+        "cmp_L2_R2": {
+          "all": 2544,
+          "conflict": 1268
+        },
+        "eq_compound": {
+          "all": 1465,
+          "conflict": 643
+        }
+      },
+      "sampled_items": 1489,
+      "sampled_images": 1445
+    }
+  },
+  "families": [
+    {
+      "split": "valA",
+      "family": "exist_f2",
+      "n_items": 160,
+      "n_conflict": 100,
+      "plain_pct": 100.0,
+      "conflict_pct": 100.0,
+      "non_conflict_yes_pct": 100.0,
+      "non_conflict_no_pct": 100.0,
+      "conflict_intended": {
+        "yes": 0,
+        "no": 100
+      },
+      "pred_yes_share": 0.312
+    },
+    {
+      "split": "valA",
+      "family": "cmp_L1_R1",
+      "n_items": 36,
+      "n_conflict": 35,
+      "plain_pct": 97.22,
+      "conflict_pct": 97.14,
+      "non_conflict_yes_pct": null,
+      "non_conflict_no_pct": 100.0,
+      "conflict_intended": {
+        "yes": 20,
+        "no": 15
+      },
+      "pred_yes_share": 0.528
+    },
+    {
+      "split": "valA",
+      "family": "cmp_L2_R1",
+      "n_items": 160,
+      "n_conflict": 100,
+      "plain_pct": 99.38,
+      "conflict_pct": 99.0,
+      "non_conflict_yes_pct": 100.0,
+      "non_conflict_no_pct": 100.0,
+      "conflict_intended": {
+        "yes": 61,
+        "no": 39
+      },
+      "pred_yes_share": 0.512
+    },
+    {
+      "split": "valA",
+      "family": "cmp_L1_R2",
+      "n_items": 160,
+      "n_conflict": 100,
+      "plain_pct": 100.0,
+      "conflict_pct": 100.0,
+      "non_conflict_yes_pct": 100.0,
+      "non_conflict_no_pct": 100.0,
+      "conflict_intended": {
+        "yes": 69,
+        "no": 31
+      },
+      "pred_yes_share": 0.544
+    },
+    {
+      "split": "valA",
+      "family": "cmp_L2_R2",
+      "n_items": 160,
+      "n_conflict": 100,
+      "plain_pct": 99.38,
+      "conflict_pct": 99.0,
+      "non_conflict_yes_pct": 100.0,
+      "non_conflict_no_pct": 100.0,
+      "conflict_intended": {
+        "yes": 65,
+        "no": 35
+      },
+      "pred_yes_share": 0.55
+    },
+    {
+      "split": "valA",
+      "family": "eq_compound",
+      "n_items": 160,
+      "n_conflict": 100,
+      "plain_pct": 98.12,
+      "conflict_pct": 97.0,
+      "non_conflict_yes_pct": null,
+      "non_conflict_no_pct": 100.0,
+      "conflict_intended": {
+        "yes": 0,
+        "no": 100
+      },
+      "pred_yes_share": 0.019
+    },
+    {
+      "split": "valB",
+      "family": "exist_f2",
+      "n_items": 300,
+      "n_conflict": 200,
+      "plain_pct": 100.0,
+      "conflict_pct": 100.0,
+      "non_conflict_yes_pct": 100.0,
+      "non_conflict_no_pct": 100.0,
+      "conflict_intended": {
+        "yes": 0,
+        "no": 200
+      },
+      "pred_yes_share": 0.273,
+      "qualifies": false
+    },
+    {
+      "split": "valB",
+      "family": "cmp_L1_R1",
+      "n_items": 54,
+      "n_conflict": 54,
+      "plain_pct": 98.15,
+      "conflict_pct": 98.15,
+      "non_conflict_yes_pct": null,
+      "non_conflict_no_pct": null,
+      "conflict_intended": {
+        "yes": 29,
+        "no": 25
+      },
+      "pred_yes_share": 0.519,
+      "qualifies": false
+    },
+    {
+      "split": "valB",
+      "family": "cmp_L2_R1",
+      "n_items": 281,
+      "n_conflict": 181,
+      "plain_pct": 100.0,
+      "conflict_pct": 100.0,
+      "non_conflict_yes_pct": 100.0,
+      "non_conflict_no_pct": 100.0,
+      "conflict_intended": {
+        "yes": 124,
+        "no": 57
+      },
+      "pred_yes_share": 0.548,
+      "qualifies": false
+    },
+    {
+      "split": "valB",
+      "family": "cmp_L1_R2",
+      "n_items": 254,
+      "n_conflict": 154,
+      "plain_pct": 99.21,
+      "conflict_pct": 98.7,
+      "non_conflict_yes_pct": 100.0,
+      "non_conflict_no_pct": 100.0,
+      "conflict_intended": {
+        "yes": 98,
+        "no": 56
+      },
+      "pred_yes_share": 0.52,
+      "qualifies": false
+    },
+    {
+      "split": "valB",
+      "family": "cmp_L2_R2",
+      "n_items": 300,
+      "n_conflict": 200,
+      "plain_pct": 99.0,
+      "conflict_pct": 98.5,
+      "non_conflict_yes_pct": 100.0,
+      "non_conflict_no_pct": 100.0,
+      "conflict_intended": {
+        "yes": 134,
+        "no": 66
+      },
+      "pred_yes_share": 0.55,
+      "qualifies": false
+    },
+    {
+      "split": "valB",
+      "family": "eq_compound",
+      "n_items": 300,
+      "n_conflict": 200,
+      "plain_pct": 98.67,
+      "conflict_pct": 98.5,
+      "non_conflict_yes_pct": null,
+      "non_conflict_no_pct": 99.0,
+      "conflict_intended": {
+        "yes": 0,
+        "no": 200
+      },
+      "pred_yes_share": 0.013,
+      "qualifies": false
+    }
+  ],
+  "sec_per_eval_item": 0.0743,
+  "n_items": 2325,
+  "env": {
+    "python": "3.13.16",
+    "platform": "kaggle",
+    "torch": "2.11.0+cu130",
+    "cuda": true,
+    "gpu": "Tesla T4",
+    "gpu_memory_gb": 14.6,
+    "compute_capability": "7.5",
+    "bf16_supported": true,
+    "transformers": "5.22.1",
+    "peft": "0.21.2"
+  },
+  "json_bytes_downloaded": 48694668,
+  "image_bytes": 753526253,
+  "wall_seconds": 390.3,
+  "complete": true
+}

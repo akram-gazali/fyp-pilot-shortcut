@@ -26,3 +26,8 @@ def test_committed_report_has_banner_and_no_pass_fail():
     t = (ROOT / "reports" / "stage8" / "REPORT.md").read_text()
     assert "DEV / PILOT ONLY" in t and "d0_only" in t
     assert "supported" not in t.lower().replace("not supported", "")
+
+
+def test_stage8c_report_states_negative_verdict_and_banner():
+    t = (ROOT / "reports" / "stage8c" / "REPORT.md").read_text()
+    assert "DEV / PILOT ONLY" in t and "negative feasibility result" in t and "0 of 12534" in t and "num2words" in t
