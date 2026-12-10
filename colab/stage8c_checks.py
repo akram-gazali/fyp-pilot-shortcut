@@ -216,10 +216,13 @@ def cmd_smolvlm(args, out, fp):
         bad = finite_probe(ad, items)
         if bad and not args.dry_run:                                     # fp16 overflow: record it, retry once in fp32
             rec["fp16_nonfinite_batches"] = bad
+            import gc
+            ad.model = None
+            gc.collect()
             s6._free()
-            nonlocal_ad = SmolVLM2Adapter("fp32", batch_size=sc["eval_batch_size"], lora_r=sc["train"]["lora_r"])
-            nonlocal_ad.load()
-            ad.__dict__.update(nonlocal_ad.__dict__)
+            fp32 = SmolVLM2Adapter("fp32", batch_size=sc["eval_batch_size"], lora_r=sc["train"]["lora_r"])
+            fp32.load()
+            ad.__dict__.update(fp32.__dict__)
         return {"describe": ad.describe(), "nonfinite_batches_probe_fp16": bad}
 
     def frozen_eval():

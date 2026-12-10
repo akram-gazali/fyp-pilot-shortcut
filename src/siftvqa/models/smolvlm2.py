@@ -111,9 +111,9 @@ class SmolVLM2Adapter(ModelAdapter):
         return self._to_dev(enc)
 
     def train(self, examples, cfg, seed):
-        import torch
         if self.dry:
             return {"steps": 0, "losses": [], "seconds": 0.0, "dry_run": True}
+        import torch
         opt = torch.optim.AdamW([p for p in self.model.parameters() if p.requires_grad], lr=cfg["lr"])
         scaler = torch.amp.GradScaler("cuda", enabled=(self.dtype == torch.float16))
         rng, losses, step, t0 = random.Random(seed), [], 0, time.time()
