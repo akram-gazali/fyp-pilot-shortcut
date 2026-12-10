@@ -1,0 +1,148 @@
+{
+ "BANNER": "DEV / PILOT ONLY - NOT RESULTS (Stage 8 official report, PROTOCOL v5 exploratory; no pass/fail)",
+ "hand_check": [
+  {
+   "claim": "trained-template conflict, sift_d100 minus matched_random: mean",
+   "owner": 3.05,
+   "code": 3.048,
+   "ok": true
+  },
+  {
+   "claim": "  ... CI low",
+   "owner": 0.04,
+   "code": 0.042,
+   "ok": true
+  },
+  {
+   "claim": "  ... CI high",
+   "owner": 6.05,
+   "code": 6.054,
+   "ok": true
+  },
+  {
+   "claim": "trained-template conflict, sift_d030 minus matched_random: mean",
+   "owner": 2.24,
+   "code": 2.238,
+   "ok": true
+  },
+  {
+   "claim": "trained-template conflict, loss_hard_mining minus matched_random: mean",
+   "owner": -0.19,
+   "code": -0.19,
+   "ok": true
+  },
+  {
+   "claim": "compare_cx matched_random lowest seed",
+   "owner": 67.7,
+   "code": 67.7,
+   "ok": true
+  },
+  {
+   "claim": "compare_cx matched_random highest seed",
+   "owner": 96.5,
+   "code": 96.46,
+   "ok": true
+  },
+  {
+   "claim": "compare_cx d0_only minus matched_random: mean",
+   "owner": 6.3,
+   "code": 6.286,
+   "ok": true
+  },
+  {
+   "claim": "loss_hard_mining d=1 share among shortcut-applicable examples (%)",
+   "owner": 29,
+   "code": 29.06,
+   "ok": true
+  },
+  {
+   "claim": "loss_hard_mining d=1 share all 400 (%)",
+   "owner": null,
+   "code": 23.25,
+   "ok": null
+  },
+  {
+   "claim": "loss_hard_mining d=1 share of count_cs (%)",
+   "owner": 54,
+   "code": 53.12,
+   "ok": false
+  }
+ ],
+ "contrasts": {
+  "sift_d030 minus d0_only, compare_cx conflict": {
+   "mean": 1.326,
+   "ci95": [
+    -6.019,
+    8.671
+   ],
+   "paired_sd": 5.916,
+   "per_seed": [
+    3.09,
+    0.0,
+    7.96,
+    3.54,
+    -7.96
+   ]
+  },
+  "sift_d030 minus loss_hard_mining, compare_cx conflict": {
+   "mean": -0.53,
+   "ci95": [
+    -13.151,
+    12.091
+   ],
+   "paired_sd": 10.166,
+   "per_seed": [
+    14.6,
+    3.98,
+    -3.1,
+    -11.5,
+    -6.63
+   ]
+  },
+  "sift_d030 minus loss_hard_mining, trained-template conflict": {
+   "mean": 2.428,
+   "ci95": [
+    1.052,
+    3.804
+   ],
+   "paired_sd": 1.108,
+   "per_seed": [
+    1.67,
+    0.95,
+    3.33,
+    2.62,
+    3.57
+   ]
+  },
+  "sift_d030 minus loss_hard_mining, count_cs conflict": {
+   "mean": 3.366,
+   "ci95": [
+    1.458,
+    5.274
+   ],
+   "paired_sd": 1.537,
+   "per_seed": [
+    2.31,
+    1.32,
+    4.62,
+    3.63,
+    4.95
+   ]
+  },
+  "sift_d100 minus sift_d030, trained-template conflict": {
+   "mean": 0.81,
+   "ci95": [
+    -1.087,
+    2.707
+   ],
+   "paired_sd": 1.528,
+   "per_seed": [
+    1.42,
+    1.67,
+    1.19,
+    1.67,
+    -1.9
+   ]
+  }
+ }
+}
