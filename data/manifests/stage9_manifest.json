@@ -1,0 +1,34 @@
+{
+  "stage": "v6-selections",
+  "BANNER": "PROTOCOL v6 training selections (dev pool), nothing scored",
+  "pool_scores_sha256": "e379bb4e7e1450ff3df859fa872d014eac8aa9539b5ff0c2695c32c73ce99012",
+  "config_sha256": {
+    "stage9": "2532589c6600cd95874432fa89caeee3173f97498adc3774da8e57142206fdff",
+    "selection": "374a9284d955c3dfb63027cb4b3b845b3c8c4cf13c46cd48a136d24f495cebc6"
+  },
+  "files_sha256": {
+    "selection_seed21": "03c9eac19808176645e9a11226ddec06dd0d2b1994d5ccb141518b053870b307",
+    "selection_seed22": "d1a461808b2ab615d1f229f094a9592edfee94922bf2a67a6f111a407b194810",
+    "selection_seed23": "c1928fc48111e8a390ac3ac204e1be6fbfcd23368422f3afaf088aa47d6dde5f",
+    "selection_seed24": "f174710a9d24ac59e774c133a0247ceb70f8332705fa3aa383f65c422aeef585",
+    "selection_seed25": "12bacf8b2c30c276c5a48cfcbe45c097a7ee87debca37bac7b4f03a0aff6bcce",
+    "selection_seed26": "ffac2767b0f022b700ae9bcacd3cd37e2a8e4c18d83aaf42c6b1b6a40fb5f507",
+    "selection_seed27": "e576f0b2004fe832340a94b1915455fb0d403d7ed1e6970dfa03d90014f07f73",
+    "selection_seed28": "479504e3d938833b7948ffc7b5897f5d4e2d3df5f318cde8b1446baf423f8905",
+    "selection_seed29": "250277d1ba9992c4e51501d29d8a69d691413993c4790bd9f94117fc06be7bf3",
+    "selection_seed30": "d520c96a6f0dd421aa2bb91e066d343292cbc7da8c0a5e4ad7e2757c2ddefe25",
+    "selection_seed31": "6eb7974a6b022f0582efe671d42a412bc70ba602c8f24528e70d8299c7be6233",
+    "selection_seed32": "2324786462365999b368154f1b42fd391f70cb6c1b8cce531fd1c39be88bc4cb",
+    "selection_seed33": "bec0b88700ad3009b745b3f23132aa8d33050dfa640c043be2b2ded5ba8c338b",
+    "selection_seed34": "23dfa6541f9bb2c1894ff182674340a3a46889230d7f432c79318a6f488eb692",
+    "selection_seed35": "376f9961c52fdcf33efa73c10c104f2a24d19f7dee565a306561d02812d1545b",
+    "selection_seed36": "9af2e494c65b061cc816424fe7e671c0ac3b93ec44cdee96b0eb534c43733373"
+  },
+  "counts": {
+    "arms": 3,
+    "seeds": 16,
+    "selected_questions": 7336,
+    "training_scenes": 5908,
+    "label_audit_mismatches": 0
+  }
+}

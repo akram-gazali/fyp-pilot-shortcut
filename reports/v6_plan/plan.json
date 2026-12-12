@@ -1,5 +1,5 @@
 {
- "BANNER": "PROTOCOL v6 DRAFT - planning numbers only; nothing run, no test scene scored (DEV / PILOT ONLY data used for planning)",
+ "BANNER": "PROTOCOL v6 - planning numbers only; nothing run, no test scene scored (DEV / PILOT ONLY data used for planning)",
  "selection": {
   "seeds": [
    21,
@@ -28,234 +28,122 @@
   "pool_scores_sha256": "e379bb4e7e1450ff3df859fa872d014eac8aa9539b5ff0c2695c32c73ce99012"
  },
  "psi_assumed": 0.06,
+ "margin_points": 2.0,
+ "test_scenes": 2000,
+ "eval_items_per_run": 9936,
+ "trained_conflict_items": 1703,
  "power": [
   {
    "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
    "planning_sd_value": 1.108,
-   "conflict_items": 880,
+   "conflict_items": 1703,
    "psi": 0.03,
    "delta": 2.0,
-   "se": 0.646,
-   "mdd": 1.937,
-   "power": 0.832
+   "se": 0.503,
+   "mdd": 1.507,
+   "power": 0.968,
+   "power_of_rule": 0.5
   },
   {
    "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
    "planning_sd_value": 1.108,
-   "conflict_items": 880,
+   "conflict_items": 1703,
    "psi": 0.03,
    "delta": 2.43,
-   "se": 0.646,
-   "mdd": 1.937,
-   "power": 0.948
+   "se": 0.503,
+   "mdd": 1.507,
+   "power": 0.997,
+   "power_of_rule": 0.804
   },
   {
    "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
    "planning_sd_value": 1.108,
-   "conflict_items": 880,
+   "conflict_items": 1703,
    "psi": 0.06,
    "delta": 2.0,
-   "se": 0.871,
-   "mdd": 2.61,
-   "power": 0.566
+   "se": 0.655,
+   "mdd": 1.963,
+   "power": 0.822,
+   "power_of_rule": 0.5
   },
   {
    "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
    "planning_sd_value": 1.108,
-   "conflict_items": 880,
+   "conflict_items": 1703,
    "psi": 0.06,
    "delta": 2.43,
-   "se": 0.871,
-   "mdd": 2.61,
-   "power": 0.745
+   "se": 0.655,
+   "mdd": 1.963,
+   "power": 0.943,
+   "power_of_rule": 0.744
   },
   {
-   "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
-   "planning_sd_value": 1.108,
-   "conflict_items": 1760,
+   "planning_sd": "Stage 8 upper-95 of that sd",
+   "planning_sd_value": 3.185,
+   "conflict_items": 1703,
    "psi": 0.03,
    "delta": 2.0,
-   "se": 0.497,
-   "mdd": 1.49,
-   "power": 0.971
+   "se": 0.9,
+   "mdd": 2.698,
+   "power": 0.536,
+   "power_of_rule": 0.5
   },
   {
-   "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
-   "planning_sd_value": 1.108,
-   "conflict_items": 1760,
+   "planning_sd": "Stage 8 upper-95 of that sd",
+   "planning_sd_value": 3.185,
+   "conflict_items": 1703,
    "psi": 0.03,
    "delta": 2.43,
-   "se": 0.497,
-   "mdd": 1.49,
-   "power": 0.997
+   "se": 0.9,
+   "mdd": 2.698,
+   "power": 0.715,
+   "power_of_rule": 0.684
   },
   {
-   "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
-   "planning_sd_value": 1.108,
-   "conflict_items": 1760,
+   "planning_sd": "Stage 8 upper-95 of that sd",
+   "planning_sd_value": 3.185,
+   "conflict_items": 1703,
    "psi": 0.06,
    "delta": 2.0,
-   "se": 0.646,
-   "mdd": 1.937,
-   "power": 0.832
+   "se": 0.993,
+   "mdd": 2.976,
+   "power": 0.453,
+   "power_of_rule": 0.453
   },
   {
-   "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
-   "planning_sd_value": 1.108,
-   "conflict_items": 1760,
+   "planning_sd": "Stage 8 upper-95 of that sd",
+   "planning_sd_value": 3.185,
+   "conflict_items": 1703,
    "psi": 0.06,
    "delta": 2.43,
-   "se": 0.646,
-   "mdd": 1.937,
-   "power": 0.948
-  },
-  {
-   "planning_sd": "Stage 8 upper-95 of that sd",
-   "planning_sd_value": 3.185,
-   "conflict_items": 880,
-   "psi": 0.03,
-   "delta": 2.0,
-   "se": 0.987,
-   "mdd": 2.959,
-   "power": 0.458
-  },
-  {
-   "planning_sd": "Stage 8 upper-95 of that sd",
-   "planning_sd_value": 3.185,
-   "conflict_items": 880,
-   "psi": 0.03,
-   "delta": 2.43,
-   "se": 0.987,
-   "mdd": 2.959,
-   "power": 0.629
-  },
-  {
-   "planning_sd": "Stage 8 upper-95 of that sd",
-   "planning_sd_value": 3.185,
-   "conflict_items": 880,
-   "psi": 0.06,
-   "delta": 2.0,
-   "se": 1.147,
-   "mdd": 3.438,
-   "power": 0.349
-  },
-  {
-   "planning_sd": "Stage 8 upper-95 of that sd",
-   "planning_sd_value": 3.185,
-   "conflict_items": 880,
-   "psi": 0.06,
-   "delta": 2.43,
-   "se": 1.147,
-   "mdd": 3.438,
-   "power": 0.495
-  },
-  {
-   "planning_sd": "Stage 8 upper-95 of that sd",
-   "planning_sd_value": 3.185,
-   "conflict_items": 1760,
-   "psi": 0.03,
-   "delta": 2.0,
-   "se": 0.897,
-   "mdd": 2.688,
-   "power": 0.539
-  },
-  {
-   "planning_sd": "Stage 8 upper-95 of that sd",
-   "planning_sd_value": 3.185,
-   "conflict_items": 1760,
-   "psi": 0.03,
-   "delta": 2.43,
-   "se": 0.897,
-   "mdd": 2.688,
-   "power": 0.718
-  },
-  {
-   "planning_sd": "Stage 8 upper-95 of that sd",
-   "planning_sd_value": 3.185,
-   "conflict_items": 1760,
-   "psi": 0.06,
-   "delta": 2.0,
-   "se": 0.987,
-   "mdd": 2.959,
-   "power": 0.458
-  },
-  {
-   "planning_sd": "Stage 8 upper-95 of that sd",
-   "planning_sd_value": 3.185,
-   "conflict_items": 1760,
-   "psi": 0.06,
-   "delta": 2.43,
-   "se": 0.987,
-   "mdd": 2.959,
-   "power": 0.629
+   "se": 0.993,
+   "mdd": 2.976,
+   "power": 0.624,
+   "power_of_rule": 0.624
   }
  ],
  "gpu": {
-  "500": {
-   "eval_items_per_run": 2500,
-   "hours_per_run": 0.102,
-   "sessions": [
-    {
-     "seeds": "21-25",
-     "runs": 16,
-     "hours": 1.85
-    },
-    {
-     "seeds": "26-30",
-     "runs": 15,
-     "hours": 1.78
-    },
-    {
-     "seeds": "31-36",
-     "runs": 18,
-     "hours": 2.08
-    }
-   ],
-   "total_hours": 5.71
-  },
-  "1000": {
-   "eval_items_per_run": 5000,
-   "hours_per_run": 0.162,
-   "sessions": [
-    {
-     "seeds": "21-25",
-     "runs": 16,
-     "hours": 2.75
-    },
-    {
-     "seeds": "26-30",
-     "runs": 15,
-     "hours": 2.68
-    },
-    {
-     "seeds": "31-36",
-     "runs": 18,
-     "hours": 3.17
-    }
-   ],
-   "total_hours": 8.6
-  },
   "2000": {
-   "eval_items_per_run": 10000,
-   "hours_per_run": 0.282,
+   "eval_items_per_run": 9936,
+   "hours_per_run": 0.281,
    "sessions": [
     {
      "seeds": "21-25",
      "runs": 16,
-     "hours": 4.55
+     "hours": 4.53
     },
     {
      "seeds": "26-30",
      "runs": 15,
-     "hours": 4.48
+     "hours": 4.46
     },
     {
      "seeds": "31-36",
      "runs": 18,
-     "hours": 5.33
+     "hours": 5.3
     }
    ],
-   "total_hours": 14.36
+   "total_hours": 14.29
   }
  }
 }

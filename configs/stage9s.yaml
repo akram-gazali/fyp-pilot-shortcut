@@ -1,0 +1,15 @@
+# Stage 9s (PROTOCOL.md, DRAFT): SmolVLM2 exploratory dev run. Same budget, dose, training sets and training settings as Stage 8b.
+active: false                            # a real run is refused until the owner approves the draft and this is set to true
+held_out_templates: [compare_cx]         # evaluation set of Stage 8b (1500 seen-template + 986 compare_cx originals, dev scenes)
+arms: [matched_random, loss_hard_mining, sift_d030]
+baseline: matched_random
+seeds: [0, 1, 2]
+epochs: 1
+batch_size: 4
+lr: 0.00005
+lora_r: 16
+eval_batch_size: 8
+resolution: 384                          # SmolVLM2 native tile (Qwen used 224)
+dtype: fp16
+seen_guard_points: 2.0
+yes_guard_points: 1.0

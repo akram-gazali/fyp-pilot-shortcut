@@ -1,0 +1,7 @@
+# PROTOCOL v6 test scenes: NEW scenes in their own seed namespace, never scored by any model before Stage 9. Originals only (no edit images).
+seed_namespace: test_ext2
+n_scenes: 2000
+seen_templates: [count_cs, exists_cs, compare_shape]     # one question each per scene
+held_out_template: compare_cx                            # secondary 2 (exploratory)
+held_out_questions_per_scene: 2
+eval_shortcuts: eval_shortcuts_s8                        # evaluator-only what-if rules for compare_cx
