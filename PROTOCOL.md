@@ -185,6 +185,7 @@ Unchanged: `configs/shortcuts.yaml` (frozen), format `choice` at 224 px, the 500
 # Version 6 (ACTIVE from 2026-12-12, test study, confirmatory; drafted 2026-12-10). Approved by the owner on 2026-12-12 with margin 2.0 points and 2000 fresh test scenes; fixed before any Stage 9 GPU run and before any model scored a `test_ext2` scene.
 **Banner for planning outputs: PROTOCOL v6 - planning numbers only.** The owner set the two open values (margin, number of test scenes) on 2026-12-12; nothing else changed against the draft. Planning numbers: `reports/v6_plan/plan.md` (script `scripts/plan_v6.py`); noise evidence: `reports/noise/MEMO.md`. Job `colab/stage9_test.py`, config `configs/stage9.yaml`, analysis `siftvqa/confirm.py` (committed before any run).
 **Amended by version 6.1 (below) before any run: the success rule is margin 1.0, with 2.0 as a non-gating reference.**
+**Amended by version 6.2 (below) before any run: 24 seeds (21-44), 72 training runs, four sessions.**
 
 | Item | Version 6 |
 |---|---|
@@ -210,6 +211,18 @@ Reasons: the Stage 7 lesson (the test estimate on `compare_cs`, +1.13 [-0.01, 2.
 | Success rule | Supported only if ALL hold: (1) mean paired difference `sift_d030` minus `loss_hard_mining` >= **1.0 point**; (2) the two-sided 95% t interval (df 15) excludes 0 (lower bound above 0); (3) both guards of version 6 pass (seen-template plain accuracy no more than 2 points below `loss_hard_mining`; trained-template non-conflict accuracy no more than 1 point below). Otherwise not supported. |
 | 2.0-point reference (pre-declared; **does not gate success**) | The effect and its interval are also reported minus 2.0. The result is called **"practically meaningful"** only if it is supported AND the lower bound of the 95% interval is >= 2.0. Otherwise it is not called that, whatever the point estimate. |
 | Power (`reports/v6_plan/plan.md`; psi 0.03 and 0.06 ASSUMED; guards from the 5 dev seeds, independence ASSUMED) | P(success) with the point sd (1.108), dev-observed guards: at a true gain of 1.0: 0.44 / 0.27; 1.5: 0.80 / 0.56; 2.0: 0.97 / 0.82; 2.43: 1.00 / 0.94 (psi 0.03 / 0.06). With the upper-95 sd (3.19): 0.15 / 0.13; 0.32 / 0.27; 0.54 / 0.45; 0.72 / 0.62. With pessimistic guards (true guard difference 0, upper-95 sd) multiply by 0.88. The interval needs an estimate of about 1.1 to 2.1 points, so the 1.0 margin seldom decides. P("practically meaningful") is at most about 0.10 even at a true gain of 2.43. |
+
+# Version 6.2 (2026-12-12; amends version 6.1 before any Stage 9 GPU run; no `test_ext2` scene has been scored by any model)
+Reason: at the upper estimate of the paired seed sd (3.19 points), the chance of success with 16 seeds was too low. Versions 6 and 6.1 above stay as written; where this section differs from them, this section holds. The success rule of 6.1, the question, arms, data, training settings and guards are unchanged.
+| Item | Version 6.2 |
+|---|---|
+| Seeds | **24 seeds, 21-44** (21-36 as before, their selections unchanged; 37-44 new and never used). **72 training runs** plus the frozen run. |
+| Interval | Two-sided 95% t interval with **df 23** (t = 2.069). MDD uses t(0.80, 23) = 0.858. |
+| Completeness (all or nothing) | Merging and analysis require all 72 runs **and** the frozen run, each exactly once, complete, on **one git commit and one fingerprint**, from an unmodified tree, scored on the same items. Otherwise they refuse and write nothing (`siftvqa/confirm.py` `validate`; `colab/stage9_test.py merge` and `analyse`). No partial result is read. |
+| One commit across sessions | Every session cell checks out the same pinned commit, so a later push cannot split the study. A failed session is rerun on that commit. |
+| Sessions | 4 sessions of 6 seeds (18 runs): 21-26 with the frozen run, 27-32, 33-38, 39-44. |
+| GPU estimate | Measured in Stage 7: 121.5 s training, 0.0887 s per evaluation item, giving 0.28 h per run of 9,936 items. ASSUMED: 0.25 h setup per session. Session 1 5.54 h, sessions 2-4 5.30 h each, **21.4 h in all**. |
+| Power (`reports/v6_plan/plan.md`, 16 -> 24 seeds; psi 0.03 / 0.06 ASSUMED; dev-observed guards) | Point sd 1.108: true gain 1.0: 0.44/0.27 -> 0.50/0.31; 1.5: 0.80/0.56 -> 0.85/0.62; 2.0: 0.97/0.82 -> 0.98/0.86; 2.43: 1.00/0.94 -> 1.00/0.96. Upper sd 3.19: 1.0: 0.15/0.13 -> 0.22/0.18; 1.5: 0.32/0.27 -> 0.45/0.36; 2.0: 0.54/0.45 -> 0.70/0.58; 2.43: 0.72/0.62 -> 0.86/0.76. **At the upper sd, power is still below 0.8 for true gains up to 2.0**, and more seeds cannot remove the item-noise part, which is common to all seeds. |
 
 # Stage 8c: feasibility checks (written 2026-12-10, committed before any Stage 8c GPU run). DEV / PILOT ONLY
 **Banner for every output: DEV / PILOT ONLY - NOT RESULTS (Stage 8c feasibility checks).** No test split, `test_ext` scene or test image is read; no CLEVR data, image, checkpoint or token is committed. Config: `configs/stage8c.yaml`; job: `colab/stage8c_checks.py`. Log-probs of every yes/no evaluation item are saved by default in this and every later job (owner rule, 2026-12-10; `--no-save-logprobs` turns it off).

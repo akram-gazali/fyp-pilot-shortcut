@@ -3,7 +3,7 @@
   "BANNER": "PROTOCOL v6 training selections (dev pool), nothing scored",
   "pool_scores_sha256": "e379bb4e7e1450ff3df859fa872d014eac8aa9539b5ff0c2695c32c73ce99012",
   "config_sha256": {
-    "stage9": "2532589c6600cd95874432fa89caeee3173f97498adc3774da8e57142206fdff",
+    "stage9": "5104c5885f9a1ad8883b48cb696b6ea864865346f4c58aa68647e301ec8de857",
     "selection": "374a9284d955c3dfb63027cb4b3b845b3c8c4cf13c46cd48a136d24f495cebc6"
   },
   "files_sha256": {
@@ -22,13 +22,21 @@
     "selection_seed33": "bec0b88700ad3009b745b3f23132aa8d33050dfa640c043be2b2ded5ba8c338b",
     "selection_seed34": "23dfa6541f9bb2c1894ff182674340a3a46889230d7f432c79318a6f488eb692",
     "selection_seed35": "376f9961c52fdcf33efa73c10c104f2a24d19f7dee565a306561d02812d1545b",
-    "selection_seed36": "9af2e494c65b061cc816424fe7e671c0ac3b93ec44cdee96b0eb534c43733373"
+    "selection_seed36": "9af2e494c65b061cc816424fe7e671c0ac3b93ec44cdee96b0eb534c43733373",
+    "selection_seed37": "777e0e58c02a0d44219158c2955715b649e4db5c788ecd7d51f8e2faf3ceffd8",
+    "selection_seed38": "ecfb7a79ccb28d270a65610173f359e73043260ff552a72b0f748e47261cd6fd",
+    "selection_seed39": "8e6457969b5e233daf259fa7ff9a009d3ac40b80cc8fe2149f06405e3ab54db4",
+    "selection_seed40": "5ab56f408d9add072f57c8444b1b5900fdff5822a9865c0431103fcb1252584c",
+    "selection_seed41": "8daeb40052b70ca01e6feac5a04f8009f6491a99d835ee22ad467141451e16f8",
+    "selection_seed42": "ea814f5e2e80a98b93fdacb47875e8fb59879ad013df5f1a334ba5803c0a1ba0",
+    "selection_seed43": "02b259aa6f6854ae415727750618de7d5d2790f0439d72b4b28e1bb7b0e84b39",
+    "selection_seed44": "78c2b8afaa01fcaca50bea16dea47dd79c3430bb820fae519fc701f708f11e81"
   },
   "counts": {
     "arms": 3,
-    "seeds": 16,
-    "selected_questions": 7336,
-    "training_scenes": 5908,
+    "seeds": 24,
+    "selected_questions": 9038,
+    "training_scenes": 6874,
     "label_audit_mismatches": 0
   }
 }

@@ -1,4 +1,4 @@
-"""PROTOCOL v6 analysis (confirmatory test study). Pure Python; reads per-run result files only. Written and committed before any Stage 9 run.
+"""PROTOCOL v6 / 6.1 / 6.2 analysis (confirmatory test study). Pure Python; reads per-run result files only. Written and committed before any Stage 9 run.
 Primary: conflict accuracy on the trained templates (count_cs + exists_cs), sift_d030 minus loss_hard_mining, paired by seed.
 Success only if ALL hold: mean >= margin; 95% t interval excludes 0; seen guard; trained-template non-conflict guard (version 6.1: margin 1.0).
 Pre-declared reference (does not gate success): the result is called practically meaningful only if it succeeds and the CI lower bound is >= 2.0."""
@@ -9,7 +9,7 @@ from .followup import sign_counts
 from .variance import T975, compare, discordance
 
 BANNER = "TEST STUDY - PROTOCOL v6 - RESULTS (read with the success rule in PROTOCOL.md)"
-T80 = {15: 0.866}
+T80 = {15: 0.866, 23: 0.858}
 PRIMARY = "trained_conflict_all"
 METRICS = {"trained_conflict_all": "conflict accuracy, trained templates (count_cs + exists_cs) (PRIMARY)",
            "trained_conflict_count_cs": "conflict accuracy, count_cs", "trained_conflict_exists_cs": "conflict accuracy, exists_cs",
@@ -55,12 +55,39 @@ def item_report(a_runs, b_runs):
             "first_only_correct_share_mean": round(mean(a_only), 4), "second_only_correct_share_mean": round(mean(b_only), 4)}
 
 
+def validate(runs, frozen, cfg):
+    """Version 6.2: everything or nothing. Raises unless every arm x seed run AND the frozen run are present exactly once, complete, from one
+    commit and one fingerprint, scored on the same items (and, for a real run, from a clean tree)."""
+    want = {(a, s) for a in cfg["arms"] for s in cfg["seeds"]}
+    got = [(r["arm"], r["seed"]) for r in runs]
+    problems = []
+    if want - set(got):
+        problems.append(f"{len(want - set(got))} runs missing, e.g. {sorted(want - set(got))[:3]}")
+    if set(got) - want:
+        problems.append(f"unexpected runs: {sorted(set(got) - want)[:3]}")
+    if len(got) != len(set(got)):
+        problems.append("duplicated runs")
+    if not frozen or frozen.get("arm") != "frozen":
+        problems.append("the frozen run is missing")
+    recs = runs + ([frozen] if frozen else [])
+    for key, label in (("git_commit", "commit"), ("fingerprint", "fingerprint"), ("dry_run", "dry-run setting"), ("n_eval_items", "evaluation item count")):
+        values = {r.get(key) for r in recs}
+        if len(values) > 1 or None in values:
+            problems.append(f"not one {label}: {sorted(map(str, values))[:4]}")
+    if any(not r.get("complete") for r in recs):
+        problems.append("incomplete run record")
+    if any(r.get("git_dirty") and not r.get("dry_run") for r in recs):
+        problems.append("a real run came from a modified tree")
+    if len({tuple(sorted(r.get("trained_conflict_items", {}))) for r in recs}) > 1 or any(not r.get("trained_conflict_items") for r in recs):
+        problems.append("runs were not scored on the same trained-template conflict items")
+    if problems:
+        raise ValueError("refusing to merge or report: " + "; ".join(problems))
+
+
 def analyse(runs, frozen, cfg):
     arms, seeds, held = cfg["arms"], cfg["seeds"], cfg["held_out_template"]
+    validate(runs, frozen, cfg)
     by = {(r["arm"], r["seed"]): r for r in runs}
-    missing = [(a, s) for a in arms for s in seeds if (a, s) not in by]
-    if missing or len(runs) != len(arms) * len(seeds):
-        raise ValueError(f"runs missing, duplicated or unexpected (all must be kept, none dropped); missing: {missing}")
     values = {m: {a: [metrics_of(by[a, s], held)[m] for s in seeds] for a in arms} for m in METRICS}
     out = {"BANNER": BANNER, "arms": arms, "seeds": seeds, "metrics": METRICS, "n_conflict_items_trained": len(runs[0]["trained_conflict_items"]),
            "per_arm": {m: {a: {"per_seed": v, "mean": round(mean(v), 3), "sd": round(stdev(v), 3)} for a, v in values[m].items()} for m in METRICS}}
@@ -75,8 +102,9 @@ def analyse(runs, frozen, cfg):
                     "items": item_report([by[a, s] for s in seeds], [by[base, s] for s in seeds])}
     out["success_rule"] = success_rule(out["primary"]["differences"], cfg)
     out["practical_reference"] = practical(out["primary"]["differences"], cfg, out["success_rule"]["success"])
-    out["frozen_model"] = metrics_of(frozen, held) if frozen else None
-    out["caveats"] = [f"{len(seeds)} seeds; planning sd came from 5 dev seeds",
+    out["frozen_model"] = metrics_of(frozen, held)
+    out["git_commit"], out["fingerprint"], out["n_runs"] = runs[0]["git_commit"], runs[0]["fingerprint"], len(runs)
+    out["caveats"] = [f"{len(seeds)} seeds; planning sd came from 5 dev seeds; item noise does not shrink with more seeds",
                       "compare_cx conflict items are all intended 'no': a bias toward 'no' would look like a gain (read it with non-conflict yes)",
                       "items on one scene are not independent", "the secondaries carry no pass/fail and no multiplicity claim"]
     return out
@@ -84,7 +112,7 @@ def analyse(runs, frozen, cfg):
 
 def summary_md(an):
     L = ["# TEST STUDY (PROTOCOL v6)", "", f"**{an['BANNER']}**", "",
-         f"Seeds {an['seeds']}; {an['n_conflict_items_trained']} trained-template conflict items; accuracy points.", "",
+         f"{an['n_runs']} runs and the frozen run, commit `{an['git_commit'][:7]}`, fingerprint `{an['fingerprint']}`. Seeds {an['seeds']}; {an['n_conflict_items_trained']} trained-template conflict items; accuracy points.", "",
          "## Success rule (primary)", "", "| condition | met |", "|---|---|"]
     L += [f"| {k} | {v} |" for k, v in an["success_rule"].items()]
     r = an["practical_reference"]

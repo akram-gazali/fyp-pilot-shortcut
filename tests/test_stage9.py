@@ -18,7 +18,7 @@ def _load(name, path):
 
 
 def test_config_matches_protocol_v6():
-    assert CFG["seeds"] == list(range(21, 37)) and CFG["margin_points"] == 1.0 and CFG["practical_reference_points"] == 2.0 and CFG["n_test_scenes"] == 2000
+    assert CFG["seeds"] == list(range(21, 45)) and CFG["margin_points"] == 1.0 and CFG["practical_reference_points"] == 2.0 and CFG["n_test_scenes"] == 2000
     assert CFG["arms"] == ["sift_d030", "loss_hard_mining", "matched_random"] and CFG["primary_baseline"] == "loss_hard_mining"
     used = set()
     for name in ("stage6b", "stage6c", "stage7", "stage8"):
@@ -58,7 +58,8 @@ def test_real_run_requires_active_protocol():
 
 def _run(arm, seed, conflict, seen=90.0, consistent=95.0, items=(1, 1, 0, 0)):
     nc = {"pct": 90.0}
-    return {"arm": arm, "seed": seed, "conflict": {"all_with_a_shortcut": {"conflict_pct": conflict, "consistent_pct": consistent},
+    return {"arm": arm, "seed": seed, "git_commit": "c" * 40, "git_dirty": False, "fingerprint": "f", "dry_run": False, "complete": True,
+            "n_eval_items": 9936, "conflict": {"all_with_a_shortcut": {"conflict_pct": conflict, "consistent_pct": consistent},
                                                    "by_template": {t: {"conflict_pct": conflict} for t in ("count_cs", "exists_cs")}},
             "plain": {"seen_pct": seen}, "held_out": {"compare_cx": {"conflict_pct": 70.0, "non_conflict_yes": nc, "non_conflict_no": nc}},
             "trained_conflict_items": {f"q{i}": v for i, v in enumerate(items)}}
@@ -73,19 +74,69 @@ def _runs(gain, seen_drop=0.0, noise=0.1):
     return out
 
 
+def _frozen():
+    return _run("frozen", None, 70.0)
+
+
+def _analyse(runs):
+    return confirm.analyse(runs, _frozen(), CFG)
+
+
 def test_success_rule_needs_margin_interval_and_both_guards():
-    ok = confirm.analyse(_runs(2.5), None, CFG)
+    ok = _analyse(_runs(2.5))
     assert ok["success_rule"]["success"] and ok["primary"]["items"]["discordant_share_mean"] == 0.25
-    assert confirm.analyse(_runs(1.5), None, CFG)["success_rule"]["success"]                         # above the 1.0 margin (version 6.1)
-    assert not confirm.analyse(_runs(0.8), None, CFG)["success_rule"]["success"]                     # below the margin
-    assert not confirm.analyse(_runs(2.5, seen_drop=3.0), None, CFG)["success_rule"]["success"]      # seen guard
+    assert _analyse(_runs(1.5))["success_rule"]["success"]                         # above the 1.0 margin (version 6.1)
+    assert not _analyse(_runs(0.8))["success_rule"]["success"]                     # below the margin
+    assert not _analyse(_runs(2.5, seen_drop=3.0))["success_rule"]["success"]      # seen guard
     assert ok["replication"]["comparison"] == "sift_d030 minus matched_random"
     assert "Success rule" in confirm.summary_md(ok)
 
 
-def test_analysis_refuses_a_missing_run():
-    with pytest.raises(ValueError):
-        confirm.analyse(_runs(2.5)[:-1], None, CFG)
+def test_analysis_refuses_anything_incomplete_or_mixed():
+    runs = _runs(2.5)
+    assert len(runs) == 72
+    bad = {"missing": (runs[:-1], _frozen()), "no frozen": (runs, None), "duplicate": (runs + [runs[0]], _frozen())}
+    for key, value in (("git_commit", "d" * 40), ("fingerprint", "g"), ("git_commit", None), ("git_dirty", True), ("complete", False),
+                       ("dry_run", True), ("n_eval_items", 1), ("trained_conflict_items", {"other": 1})):
+        bad[f"{key}={value}"] = ([{**runs[0], key: value}, *runs[1:]], _frozen())
+    bad["frozen from another commit"] = (runs, {**_frozen(), "git_commit": "d" * 40})
+    for name, (r, f) in bad.items():
+        with pytest.raises(ValueError, match="refusing"):
+            confirm.analyse(r, f, CFG)
+
+
+def test_merge_copies_nothing_unless_complete_and_report_writes_nothing(tmp_path):
+    job = _load("stage9_job", "colab/stage9_test.py")
+    runs = _runs(2.5)
+    folders = [tmp_path / f"s{i}" for i in range(1, 5)]
+    for d in folders:
+        d.mkdir()
+    (folders[0] / "frozen.json").write_text(json.dumps(_frozen()))
+    for r in runs:
+        i = next(i for i, (lo, hi) in enumerate(CFG["sessions"]) if lo <= r["seed"] <= hi)
+        (folders[i] / f"run_{r['arm']}_seed{r['seed']}.json").write_text(json.dumps(r))
+    out = tmp_path / "merged"
+    with pytest.raises(ValueError, match="missing"):
+        job.merge(folders[:3], out)
+    assert not out.exists()
+    with pytest.raises(ValueError, match="is in both"):
+        job.merge(folders + [folders[1]], out)
+    job.merge(folders, out)
+    job.run_analysis(out)
+    assert (out / "summary.md").exists()
+    (out / f"run_sift_d030_seed21.json").unlink()
+    (out / "summary.md").unlink()
+    (out / "analysis.json").unlink()
+    with pytest.raises(ValueError, match="missing"):
+        job.run_analysis(out)
+    assert not (out / "summary.md").exists() and not (out / "analysis.json").exists()
+
+
+def test_v62_is_written_and_keeps_v61_visible():
+    t = (ROOT / "PROTOCOL.md").read_text()
+    assert t.index("# Version 6 (ACTIVE") < t.index("# Version 6.1") < t.index("# Version 6.2")
+    v = t[t.index("# Version 6.2"):t.index("# Stage 8c: feasibility")]
+    assert "**24 seeds, 21-44**" in v and "one git commit and one fingerprint" in v and "df 23" in v
 
 
 def test_stage9s_is_a_draft_with_stage8b_settings():
@@ -101,11 +152,11 @@ def test_stage9s_is_a_draft_with_stage8b_settings():
 
 
 def test_reference_of_2_points_never_gates_success():
-    low = confirm.analyse(_runs(1.5), None, CFG)
+    low = _analyse(_runs(1.5))
     assert low["success_rule"]["success"] and not low["practical_reference"]["practically_meaningful"]
-    high = confirm.analyse(_runs(3.0), None, CFG)
+    high = _analyse(_runs(3.0))
     assert high["practical_reference"]["practically_meaningful"] and high["practical_reference"]["mean_minus_reference"] == 1.05
-    guarded = confirm.analyse(_runs(3.0, seen_drop=3.0), None, CFG)          # large gain but a failed guard: not supported, not "meaningful"
+    guarded = _analyse(_runs(3.0, seen_drop=3.0))          # large gain but a failed guard: not supported, not "meaningful"
     assert not guarded["practical_reference"]["practically_meaningful"] and guarded["practical_reference"]["ci_lower_at_least_reference"]
     assert "does not gate success" in confirm.summary_md(high)
 
@@ -124,3 +175,16 @@ def test_9s_hard_mining_uses_its_own_scores_and_qwen_arm_is_the_8b_set(tmp_path,
     for arm in ("loss_hard_mining", "loss_hard_mining_qwen", "sift_d030"):
         m.training_set({}, None, arm, 0, tmp_path)
     assert calls == ["own", "loss_hard_mining", "sift_d030"]
+
+
+def test_session_cells_pin_one_commit_and_cover_every_seed_once():
+    m = _load("cells", "scripts/make_stage9_cells.py")
+    gpu = json.loads((ROOT / "reports" / "v6_plan" / "plan.json").read_text())["gpu"]
+    text = m.build("a" * 40, CFG, gpu)
+    assert text.count("C=" + "a" * 40) == 4 and "reset --hard origin/main" not in text
+    seeds = []
+    for line in text.splitlines():
+        if line.startswith("python colab/stage9_test.py all --seeds"):
+            lo, hi = line.split()[4].split("-")
+            seeds += range(int(lo), int(hi) + 1)
+    assert seeds == CFG["seeds"]

@@ -1,12 +1,12 @@
-"""TEST STUDY GPU job (PROTOCOL.md version 6, ACTIVE). sift_d030, loss_hard_mining, matched_random x seeds 21-36, trained on the biased dev pool
+"""TEST STUDY GPU job (PROTOCOL.md versions 6, 6.1, 6.2). sift_d030, loss_hard_mining, matched_random x seeds 21-44, trained on the biased dev pool
 (1 epoch, lr 5e-5, batch 4, 400 examples) and scored on the 2000 fresh test_ext2 scenes (originals only); the frozen model is scored once.
 The 500 existing test scenes and the test_ext scenes are never read.
 
-  python colab/stage9_test.py all --seeds 21-25 --out /kaggle/working/stage9_results_s1     # session 1 (with the frozen model)
-  python colab/stage9_test.py all --seeds 26-30 --out /kaggle/working/stage9_results_s2     # session 2
-  python colab/stage9_test.py all --seeds 31-36 --out /kaggle/working/stage9_results_s3     # session 3
+  python colab/stage9_test.py all --seeds 21-26 --out /kaggle/working/stage9_results_s1     # session 1 (with the frozen model)
+  python colab/stage9_test.py all --seeds 27-32 --out /kaggle/working/stage9_results_s2     # sessions 3 and 4: 33-38 and 39-44
   python colab/stage9_test.py run --dry-run --seeds 21-21 --out /tmp/s9                     # CPU: stand-in predictions = truth
-  python colab/stage9_test.py analyse --out <merged dir>                                    # needs all 48 runs
+  python colab/stage9_test.py merge --from s1 s2 s3 s4 --out merged                         # refuses unless all 72 + frozen are there
+  python colab/stage9_test.py analyse --out merged                                          # same checks again, then the report
 
 Every run writes its own file when it finishes; a rerun skips completed runs with the same fingerprint; no run is dropped or re-seeded.
 """
@@ -14,6 +14,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import shutil
 import subprocess
 import sys
 import time
@@ -37,7 +38,7 @@ from siftvqa import confirm  # noqa: E402
 from siftvqa.config import load_config, sha256_file  # noqa: E402
 from siftvqa.devdata import d1_report  # noqa: E402
 from siftvqa.formats import write_json_atomic  # noqa: E402
-from siftvqa.runmeta import write_run_meta  # noqa: E402
+from siftvqa.runmeta import git_info, write_run_meta  # noqa: E402
 from siftvqa.splits import template_signature  # noqa: E402
 
 MANIFESTS = ROOT / "data" / "manifests"
@@ -138,7 +139,11 @@ def cmd_run(args):
         s4.preflight(args)
         s4.login_hf()
     score_cfg = {**cfg, "held_out_templates": [cfg["held_out_template"]]}
-    tag = {"BANNER": BANNER}
+    git = git_info()
+    if git["dirty"] and not args.dry_run:
+        sys.exit("STOP: the working tree is modified; a test run must come from a clean checkout of one commit")
+    print(f"commit {git['commit']} (dirty: {git['dirty']}); fingerprint {fp}", flush=True)
+    tag = {"BANNER": BANNER, "git_commit": git["commit"], "git_dirty": git["dirty"]}
     if cfg["seeds"][0] in seeds:
         if not s6.done(out / "frozen.json", fp):
             s8.one_run(args, score_cfg, dcfg, out, "frozen", "frozen", None, fp, ev, extra=tag)
@@ -158,13 +163,40 @@ def cmd_run(args):
                    extra={"BANNER": BANNER, "fingerprint": fp})
 
 
+def read_runs(dirs):
+    """Run records of one or more session folders. -> (runs, frozen, {name: path}). The same run in two folders is refused."""
+    paths = {}
+    for d in dirs:
+        for p in [*sorted(Path(d).glob("run_*_seed*.json")), *Path(d).glob("frozen.json")]:
+            if p.name in paths:
+                raise ValueError(f"refusing to merge or report: {p.name} is in both {paths[p.name].parent} and {p.parent}")
+            paths[p.name] = p
+    recs = {n: json.loads(p.read_text()) for n, p in paths.items()}
+    return [r for n, r in sorted(recs.items()) if n != "frozen.json"], recs.get("frozen.json"), paths
+
+
+def merge(dirs, dest):
+    """Check EVERYTHING first; copy only if all 72 runs and the frozen run are present, from one commit and fingerprint."""
+    cfg, _ = configs()
+    dest = Path(dest)
+    runs, frozen, paths = read_runs(dirs)
+    confirm.validate(runs, frozen, cfg)
+    if dest.exists() and any(dest.glob("run_*_seed*.json")):
+        raise ValueError(f"refusing to merge into {dest}: it already holds runs")
+    dest.mkdir(parents=True, exist_ok=True)
+    for n, p in paths.items():
+        shutil.copyfile(p, dest / n)
+    for i, d in enumerate(dirs, 1):
+        if (Path(d) / "run_meta.json").exists():
+            shutil.copyfile(Path(d) / "run_meta.json", dest / f"run_meta_s{i}.json")
+    print(f"merged {len(runs)} runs and the frozen run into {dest}")
+
+
 def run_analysis(runs_dir, dest=None):
-    """Needs every arm x seed (merge the session folders into one directory first). Refuses otherwise."""
+    """All-or-nothing: confirm.analyse refuses (and nothing is written) unless every run and the frozen run are present and consistent."""
     cfg, _ = configs()
     runs_dir, dest = Path(runs_dir), Path(dest or runs_dir)
-    runs = [json.loads(p.read_text()) for p in sorted(runs_dir.glob("run_*_seed*.json"))]
-    frozen = json.loads((runs_dir / "frozen.json").read_text()) if (runs_dir / "frozen.json").exists() else None
-    assert len({r["fingerprint"] for r in runs}) <= 1, "runs from different fingerprints cannot be merged"
+    runs, frozen, _paths = read_runs([runs_dir])
     an = confirm.analyse(runs, frozen, cfg)
     an["dry_run"] = any(r["dry_run"] for r in runs)
     dest.mkdir(parents=True, exist_ok=True)
@@ -178,7 +210,8 @@ def run_analysis(runs_dir, dest=None):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["prepare", "run", "analyse", "all"])
+    ap.add_argument("cmd", choices=["prepare", "run", "merge", "analyse", "all"])
+    ap.add_argument("--from", dest="sources", nargs="+", help="merge: the session folders")
     ap.add_argument("--out", default=DEFAULT_OUT)
     ap.add_argument("--seeds", default=None, help="inclusive range, e.g. 21-25 (default: all)")
     ap.add_argument("--dry-run", action="store_true")
@@ -194,7 +227,7 @@ def main():
         s4.require_gpu(args)
     steps = ["prepare", "run"] if args.cmd == "all" else [args.cmd]
     for step in steps:
-        {"prepare": cmd_prepare, "run": cmd_run, "analyse": lambda a: run_analysis(a.out)}[step](args)
+        {"prepare": cmd_prepare, "run": cmd_run, "merge": lambda a: merge(a.sources, a.out), "analyse": lambda a: run_analysis(a.out)}[step](args)
 
 
 if __name__ == "__main__":

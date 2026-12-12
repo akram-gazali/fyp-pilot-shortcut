@@ -17,23 +17,276 @@
    33,
    34,
    35,
-   36
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44
   ],
   "d1_pct_mean": {
    "sift_d030": 18.0,
-   "loss_hard_mining": 23.47,
-   "matched_random": 6.19
+   "loss_hard_mining": 23.38,
+   "matched_random": 5.9
   },
   "sift_d030_identical_share_between_seeds_mean": 0.051,
   "pool_scores_sha256": "e379bb4e7e1450ff3df859fa872d014eac8aa9539b5ff0c2695c32c73ce99012"
  },
  "psi_assumed": 0.06,
  "margin_points": 1.0,
+ "practical_reference_points": 2.0,
  "test_scenes": 2000,
  "eval_items_per_run": 9936,
  "trained_conflict_items": 1703,
+ "seeds": 24,
  "power": [
   {
+   "seeds": 24,
+   "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
+   "planning_sd_value": 1.108,
+   "conflict_items": 1703,
+   "psi": 0.03,
+   "delta": 1.0,
+   "se": 0.477,
+   "mdd": 1.396,
+   "power": 0.511,
+   "power_of_rule": 0.5,
+   "success_dev_guards": 0.5,
+   "success_pessimistic_guards": 0.463,
+   "p_practically_meaningful": 0.0
+  },
+  {
+   "seeds": 24,
+   "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
+   "planning_sd_value": 1.108,
+   "conflict_items": 1703,
+   "psi": 0.03,
+   "delta": 1.5,
+   "se": 0.477,
+   "mdd": 1.396,
+   "power": 0.859,
+   "power_of_rule": 0.853,
+   "success_dev_guards": 0.853,
+   "success_pessimistic_guards": 0.789,
+   "p_practically_meaningful": 0.001
+  },
+  {
+   "seeds": 24,
+   "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
+   "planning_sd_value": 1.108,
+   "conflict_items": 1703,
+   "psi": 0.03,
+   "delta": 2.0,
+   "se": 0.477,
+   "mdd": 1.396,
+   "power": 0.983,
+   "power_of_rule": 0.982,
+   "success_dev_guards": 0.982,
+   "success_pessimistic_guards": 0.908,
+   "p_practically_meaningful": 0.019
+  },
+  {
+   "seeds": 24,
+   "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
+   "planning_sd_value": 1.108,
+   "conflict_items": 1703,
+   "psi": 0.03,
+   "delta": 2.43,
+   "se": 0.477,
+   "mdd": 1.396,
+   "power": 0.999,
+   "power_of_rule": 0.999,
+   "success_dev_guards": 0.999,
+   "success_pessimistic_guards": 0.924,
+   "p_practically_meaningful": 0.122
+  },
+  {
+   "seeds": 24,
+   "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
+   "planning_sd_value": 1.108,
+   "conflict_items": 1703,
+   "psi": 0.06,
+   "delta": 1.0,
+   "se": 0.635,
+   "mdd": 1.859,
+   "power": 0.31,
+   "power_of_rule": 0.31,
+   "success_dev_guards": 0.31,
+   "success_pessimistic_guards": 0.287,
+   "p_practically_meaningful": 0.0
+  },
+  {
+   "seeds": 24,
+   "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
+   "planning_sd_value": 1.108,
+   "conflict_items": 1703,
+   "psi": 0.06,
+   "delta": 1.5,
+   "se": 0.635,
+   "mdd": 1.859,
+   "power": 0.615,
+   "power_of_rule": 0.615,
+   "success_dev_guards": 0.615,
+   "success_pessimistic_guards": 0.569,
+   "p_practically_meaningful": 0.002
+  },
+  {
+   "seeds": 24,
+   "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
+   "planning_sd_value": 1.108,
+   "conflict_items": 1703,
+   "psi": 0.06,
+   "delta": 2.0,
+   "se": 0.635,
+   "mdd": 1.859,
+   "power": 0.86,
+   "power_of_rule": 0.86,
+   "success_dev_guards": 0.86,
+   "success_pessimistic_guards": 0.795,
+   "p_practically_meaningful": 0.019
+  },
+  {
+   "seeds": 24,
+   "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
+   "planning_sd_value": 1.108,
+   "conflict_items": 1703,
+   "psi": 0.06,
+   "delta": 2.43,
+   "se": 0.635,
+   "mdd": 1.859,
+   "power": 0.961,
+   "power_of_rule": 0.961,
+   "success_dev_guards": 0.961,
+   "success_pessimistic_guards": 0.888,
+   "p_practically_meaningful": 0.082
+  },
+  {
+   "seeds": 24,
+   "planning_sd": "Stage 8 upper-95 of that sd",
+   "planning_sd_value": 3.185,
+   "conflict_items": 1703,
+   "psi": 0.03,
+   "delta": 1.0,
+   "se": 0.774,
+   "mdd": 2.265,
+   "power": 0.219,
+   "power_of_rule": 0.219,
+   "success_dev_guards": 0.219,
+   "success_pessimistic_guards": 0.202,
+   "p_practically_meaningful": 0.0
+  },
+  {
+   "seeds": 24,
+   "planning_sd": "Stage 8 upper-95 of that sd",
+   "planning_sd_value": 3.185,
+   "conflict_items": 1703,
+   "psi": 0.03,
+   "delta": 1.5,
+   "se": 0.774,
+   "mdd": 2.265,
+   "power": 0.448,
+   "power_of_rule": 0.448,
+   "success_dev_guards": 0.448,
+   "success_pessimistic_guards": 0.414,
+   "p_practically_meaningful": 0.003
+  },
+  {
+   "seeds": 24,
+   "planning_sd": "Stage 8 upper-95 of that sd",
+   "planning_sd_value": 3.185,
+   "conflict_items": 1703,
+   "psi": 0.03,
+   "delta": 2.0,
+   "se": 0.774,
+   "mdd": 2.265,
+   "power": 0.697,
+   "power_of_rule": 0.697,
+   "success_dev_guards": 0.697,
+   "success_pessimistic_guards": 0.645,
+   "p_practically_meaningful": 0.019
+  },
+  {
+   "seeds": 24,
+   "planning_sd": "Stage 8 upper-95 of that sd",
+   "planning_sd_value": 3.185,
+   "conflict_items": 1703,
+   "psi": 0.03,
+   "delta": 2.43,
+   "se": 0.774,
+   "mdd": 2.265,
+   "power": 0.858,
+   "power_of_rule": 0.858,
+   "success_dev_guards": 0.858,
+   "success_pessimistic_guards": 0.794,
+   "p_practically_meaningful": 0.065
+  },
+  {
+   "seeds": 24,
+   "planning_sd": "Stage 8 upper-95 of that sd",
+   "planning_sd_value": 3.185,
+   "conflict_items": 1703,
+   "psi": 0.06,
+   "delta": 1.0,
+   "se": 0.88,
+   "mdd": 2.577,
+   "power": 0.175,
+   "power_of_rule": 0.175,
+   "success_dev_guards": 0.175,
+   "success_pessimistic_guards": 0.162,
+   "p_practically_meaningful": 0.001
+  },
+  {
+   "seeds": 24,
+   "planning_sd": "Stage 8 upper-95 of that sd",
+   "planning_sd_value": 3.185,
+   "conflict_items": 1703,
+   "psi": 0.06,
+   "delta": 1.5,
+   "se": 0.88,
+   "mdd": 2.577,
+   "power": 0.358,
+   "power_of_rule": 0.358,
+   "success_dev_guards": 0.358,
+   "success_pessimistic_guards": 0.331,
+   "p_practically_meaningful": 0.004
+  },
+  {
+   "seeds": 24,
+   "planning_sd": "Stage 8 upper-95 of that sd",
+   "planning_sd_value": 3.185,
+   "conflict_items": 1703,
+   "psi": 0.06,
+   "delta": 2.0,
+   "se": 0.88,
+   "mdd": 2.577,
+   "power": 0.58,
+   "power_of_rule": 0.58,
+   "success_dev_guards": 0.58,
+   "success_pessimistic_guards": 0.537,
+   "p_practically_meaningful": 0.019
+  },
+  {
+   "seeds": 24,
+   "planning_sd": "Stage 8 upper-95 of that sd",
+   "planning_sd_value": 3.185,
+   "conflict_items": 1703,
+   "psi": 0.06,
+   "delta": 2.43,
+   "se": 0.88,
+   "mdd": 2.577,
+   "power": 0.755,
+   "power_of_rule": 0.755,
+   "success_dev_guards": 0.755,
+   "success_pessimistic_guards": 0.699,
+   "p_practically_meaningful": 0.057
+  }
+ ],
+ "power_16_seeds": [
+  {
+   "seeds": 16,
    "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
    "planning_sd_value": 1.108,
    "conflict_items": 1703,
@@ -48,6 +301,7 @@
    "p_practically_meaningful": 0.0
   },
   {
+   "seeds": 16,
    "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
    "planning_sd_value": 1.108,
    "conflict_items": 1703,
@@ -62,6 +316,7 @@
    "p_practically_meaningful": 0.001
   },
   {
+   "seeds": 16,
    "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
    "planning_sd_value": 1.108,
    "conflict_items": 1703,
@@ -76,6 +331,7 @@
    "p_practically_meaningful": 0.017
   },
   {
+   "seeds": 16,
    "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
    "planning_sd_value": 1.108,
    "conflict_items": 1703,
@@ -90,6 +346,7 @@
    "p_practically_meaningful": 0.101
   },
   {
+   "seeds": 16,
    "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
    "planning_sd_value": 1.108,
    "conflict_items": 1703,
@@ -104,6 +361,7 @@
    "p_practically_meaningful": 0.0
   },
   {
+   "seeds": 16,
    "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
    "planning_sd_value": 1.108,
    "conflict_items": 1703,
@@ -118,6 +376,7 @@
    "p_practically_meaningful": 0.002
   },
   {
+   "seeds": 16,
    "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
    "planning_sd_value": 1.108,
    "conflict_items": 1703,
@@ -132,6 +391,7 @@
    "p_practically_meaningful": 0.017
   },
   {
+   "seeds": 16,
    "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
    "planning_sd_value": 1.108,
    "conflict_items": 1703,
@@ -146,6 +406,7 @@
    "p_practically_meaningful": 0.07
   },
   {
+   "seeds": 16,
    "planning_sd": "Stage 8 upper-95 of that sd",
    "planning_sd_value": 3.185,
    "conflict_items": 1703,
@@ -160,6 +421,7 @@
    "p_practically_meaningful": 0.001
   },
   {
+   "seeds": 16,
    "planning_sd": "Stage 8 upper-95 of that sd",
    "planning_sd_value": 3.185,
    "conflict_items": 1703,
@@ -174,6 +436,7 @@
    "p_practically_meaningful": 0.004
   },
   {
+   "seeds": 16,
    "planning_sd": "Stage 8 upper-95 of that sd",
    "planning_sd_value": 3.185,
    "conflict_items": 1703,
@@ -188,6 +451,7 @@
    "p_practically_meaningful": 0.017
   },
   {
+   "seeds": 16,
    "planning_sd": "Stage 8 upper-95 of that sd",
    "planning_sd_value": 3.185,
    "conflict_items": 1703,
@@ -202,6 +466,7 @@
    "p_practically_meaningful": 0.049
   },
   {
+   "seeds": 16,
    "planning_sd": "Stage 8 upper-95 of that sd",
    "planning_sd_value": 3.185,
    "conflict_items": 1703,
@@ -216,6 +481,7 @@
    "p_practically_meaningful": 0.001
   },
   {
+   "seeds": 16,
    "planning_sd": "Stage 8 upper-95 of that sd",
    "planning_sd_value": 3.185,
    "conflict_items": 1703,
@@ -230,6 +496,7 @@
    "p_practically_meaningful": 0.004
   },
   {
+   "seeds": 16,
    "planning_sd": "Stage 8 upper-95 of that sd",
    "planning_sd_value": 3.185,
    "conflict_items": 1703,
@@ -244,6 +511,7 @@
    "p_practically_meaningful": 0.017
   },
   {
+   "seeds": 16,
    "planning_sd": "Stage 8 upper-95 of that sd",
    "planning_sd_value": 3.185,
    "conflict_items": 1703,
@@ -274,35 +542,75 @@
     "dev_sd": 1.186,
     "upper_sd": 3.41,
     "p_pass_dev": 1.0,
+    "p_pass_pessimistic": 0.925
+   }
+  },
+  "dev": 1.0,
+  "pessimistic": 0.925
+ },
+ "guard_power_16_seeds": {
+  "guards": {
+   "seen plain accuracy": {
+    "limit": 2.0,
+    "dev_mean": 1.878,
+    "dev_sd": 0.507,
+    "upper_sd": 1.458,
+    "p_pass_dev": 1.0,
+    "p_pass_pessimistic": 1.0
+   },
+   "trained non-conflict accuracy": {
+    "limit": 1.0,
+    "dev_mean": 3.416,
+    "dev_sd": 1.186,
+    "upper_sd": 3.41,
+    "p_pass_dev": 1.0,
     "p_pass_pessimistic": 0.88
    }
   },
   "dev": 1.0,
   "pessimistic": 0.88
  },
- "practical_reference_points": 2.0,
  "gpu": {
-  "2000": {
-   "eval_items_per_run": 9936,
-   "hours_per_run": 0.281,
-   "sessions": [
-    {
-     "seeds": "21-25",
-     "runs": 16,
-     "hours": 4.53
-    },
-    {
-     "seeds": "26-30",
-     "runs": 15,
-     "hours": 4.46
-    },
-    {
-     "seeds": "31-36",
-     "runs": 18,
-     "hours": 5.3
-    }
-   ],
-   "total_hours": 14.29
-  }
+  "eval_items_per_run": 9936,
+  "hours_per_run": 0.28,
+  "sessions": [
+   {
+    "session": 1,
+    "seeds": "21-26",
+    "training_runs": 18,
+    "frozen": true,
+    "measured_hours": 5.29,
+    "assumed_setup_hours": 0.25,
+    "hours": 5.54
+   },
+   {
+    "session": 2,
+    "seeds": "27-32",
+    "training_runs": 18,
+    "frozen": false,
+    "measured_hours": 5.05,
+    "assumed_setup_hours": 0.25,
+    "hours": 5.3
+   },
+   {
+    "session": 3,
+    "seeds": "33-38",
+    "training_runs": 18,
+    "frozen": false,
+    "measured_hours": 5.05,
+    "assumed_setup_hours": 0.25,
+    "hours": 5.3
+   },
+   {
+    "session": 4,
+    "seeds": "39-44",
+    "training_runs": 18,
+    "frozen": false,
+    "measured_hours": 5.05,
+    "assumed_setup_hours": 0.25,
+    "hours": 5.3
+   }
+  ],
+  "total_hours": 21.44
  }
 }
