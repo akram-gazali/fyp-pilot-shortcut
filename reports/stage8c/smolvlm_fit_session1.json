@@ -1,0 +1,29 @@
+{
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS (Stage 8c feasibility checks: CLEVR CoGenT headroom, SmolVLM2 fit)",
+  "fingerprint": "84c8dd0783534e88",
+  "dry_run": false,
+  "model_id": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+  "revision": "be92141c8d0ceb98596a923c308ac2bbb4a7c466",
+  "resolution": 384,
+  "n_eval_items": 2486,
+  "stages": {
+    "load_frozen": {
+      "ok": false,
+      "error": "ImportError: Package `num2words` is required to run SmolVLM processor. Install it with `pip install num2words`.",
+      "seconds": 1.2
+    }
+  },
+  "complete": true,
+  "env": {
+    "python": "3.13.16",
+    "platform": "kaggle",
+    "torch": "2.11.0+cu130",
+    "cuda": true,
+    "gpu": "Tesla T4",
+    "gpu_memory_gb": 14.6,
+    "compute_capability": "7.5",
+    "bf16_supported": true,
+    "transformers": "5.22.1",
+    "peft": "0.21.2"
+  }
+}

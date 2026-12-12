@@ -1,0 +1,68 @@
+{
+ "BANNER": "DEV / PILOT ONLY - NOT RESULTS (Stage 8c SmolVLM2 fit check; dev compare_cx)",
+ "eval_candidates_sha256": "021508cefe8a7cfa38e258e217813a65e55b1e961ab58000ab91073952bc8f1a",
+ "models": {
+  "frozen": {
+   "n": 986,
+   "n_conflict": 226,
+   "conflict_intended_answers": {
+    "yes": 0,
+    "no": 226
+   },
+   "conflict_pct": 99.12,
+   "non_conflict_yes": {
+    "n": 490,
+    "pct": 54.69
+   },
+   "non_conflict_no": {
+    "n": 270,
+    "pct": 99.63
+   },
+   "pred_share_all_pct": {
+    "yes": 27.48,
+    "no": 72.52
+   },
+   "pred_share_conflict_pct": {
+    "yes": 0.88,
+    "no": 99.12
+   },
+   "pred_share_non_conflict_pct": {
+    "yes": 35.39,
+    "no": 64.61
+   },
+   "intended_yes_share_pct": 49.7,
+   "preds_sha256": "f27fe3862ae9469cac5ca67e15f2b1c5c506cbfc263e95a6679d37b2bbb8ea01"
+  },
+  "trained": {
+   "n": 986,
+   "n_conflict": 226,
+   "conflict_intended_answers": {
+    "yes": 0,
+    "no": 226
+   },
+   "conflict_pct": 99.56,
+   "non_conflict_yes": {
+    "n": 490,
+    "pct": 68.37
+   },
+   "non_conflict_no": {
+    "n": 270,
+    "pct": 100.0
+   },
+   "pred_share_all_pct": {
+    "yes": 34.08,
+    "no": 65.92
+   },
+   "pred_share_conflict_pct": {
+    "yes": 0.44,
+    "no": 99.56
+   },
+   "pred_share_non_conflict_pct": {
+    "yes": 44.08,
+    "no": 55.92
+   },
+   "intended_yes_share_pct": 49.7,
+   "preds_sha256": "7bdf014e29abc7b7939c5d15ab0f7eb66bc50706d0df6b25a1f0eef8bfa144a7"
+  }
+ }
+}
