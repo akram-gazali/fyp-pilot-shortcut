@@ -10,7 +10,8 @@ sessions: [[21, 25], [26, 30], [31, 36]]          # inclusive; the frozen run go
 epochs: 1
 batch_size: 4
 lr: 0.00005
-margin_points: 2.0                       # success rule: mean paired difference (sift_d030 - loss_hard_mining) >= this AND 95% t interval excludes 0
+margin_points: 1.0                       # success rule (version 6.1): mean paired difference (sift_d030 - loss_hard_mining) >= this AND 95% t interval excludes 0
+practical_reference_points: 2.0          # pre-declared reference, does NOT gate success: 'practically meaningful' only if the CI lower bound is >= this
 seen_guard_points: 2.0                   # seen-template plain accuracy of sift_d030 no more than this below loss_hard_mining
 consistent_guard_points: 1.0             # trained-template non-conflict accuracy no more than this below loss_hard_mining
 n_test_scenes: 2000

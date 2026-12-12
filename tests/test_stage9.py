@@ -18,7 +18,7 @@ def _load(name, path):
 
 
 def test_config_matches_protocol_v6():
-    assert CFG["seeds"] == list(range(21, 37)) and CFG["margin_points"] == 2.0 and CFG["n_test_scenes"] == 2000
+    assert CFG["seeds"] == list(range(21, 37)) and CFG["margin_points"] == 1.0 and CFG["practical_reference_points"] == 2.0 and CFG["n_test_scenes"] == 2000
     assert CFG["arms"] == ["sift_d030", "loss_hard_mining", "matched_random"] and CFG["primary_baseline"] == "loss_hard_mining"
     used = set()
     for name in ("stage6b", "stage6c", "stage7", "stage8"):
@@ -76,7 +76,8 @@ def _runs(gain, seen_drop=0.0, noise=0.1):
 def test_success_rule_needs_margin_interval_and_both_guards():
     ok = confirm.analyse(_runs(2.5), None, CFG)
     assert ok["success_rule"]["success"] and ok["primary"]["items"]["discordant_share_mean"] == 0.25
-    assert not confirm.analyse(_runs(1.5), None, CFG)["success_rule"]["success"]                     # below the margin
+    assert confirm.analyse(_runs(1.5), None, CFG)["success_rule"]["success"]                         # above the 1.0 margin (version 6.1)
+    assert not confirm.analyse(_runs(0.8), None, CFG)["success_rule"]["success"]                     # below the margin
     assert not confirm.analyse(_runs(2.5, seen_drop=3.0), None, CFG)["success_rule"]["success"]      # seen guard
     assert ok["replication"]["comparison"] == "sift_d030 minus matched_random"
     assert "Success rule" in confirm.summary_md(ok)
@@ -89,10 +90,37 @@ def test_analysis_refuses_a_missing_run():
 
 def test_stage9s_is_a_draft_with_stage8b_settings():
     s9s, s8b = load_config(ROOT / "configs" / "stage9s.yaml"), load_config(ROOT / "configs" / "stage8.yaml")
-    assert s9s["active"] is False and s9s["seeds"] == [0, 1, 2] and set(s9s["arms"]) <= set(s8b["arms"])
+    assert s9s["active"] is False and s9s["seeds"] == [0, 1, 2]
+    assert s9s["arms"] == ["matched_random", "loss_hard_mining", "sift_d030", "loss_hard_mining_qwen"]
     for k in ("epochs", "batch_size", "lr", "baseline", "held_out_templates", "seen_guard_points", "yes_guard_points"):
         assert s9s[k] == s8b[k], k
     assert "# Stage 9s (DRAFT" in (ROOT / "PROTOCOL.md").read_text()
     src = (ROOT / "colab" / "stage9s_smolvlm.py").read_text()
     assert src.index('if not cfg["active"]') < src.index("s4.require_gpu(args)")
     assert src.index("s4.seed_all(seed)") < src.index("ad.load(trainable")
+
+
+def test_reference_of_2_points_never_gates_success():
+    low = confirm.analyse(_runs(1.5), None, CFG)
+    assert low["success_rule"]["success"] and not low["practical_reference"]["practically_meaningful"]
+    high = confirm.analyse(_runs(3.0), None, CFG)
+    assert high["practical_reference"]["practically_meaningful"] and high["practical_reference"]["mean_minus_reference"] == 1.05
+    guarded = confirm.analyse(_runs(3.0, seen_drop=3.0), None, CFG)          # large gain but a failed guard: not supported, not "meaningful"
+    assert not guarded["practical_reference"]["practically_meaningful"] and guarded["practical_reference"]["ci_lower_at_least_reference"]
+    assert "does not gate success" in confirm.summary_md(high)
+
+
+def test_v61_is_written_in_the_protocol():
+    t = (ROOT / "PROTOCOL.md").read_text()
+    v = t[t.index("# Version 6.1"):t.index("# Stage 8c: feasibility")]
+    assert "**1.0 point**" in v and "does not gate success" in v and "before any Stage 9 GPU run" in v
+
+
+def test_9s_hard_mining_uses_its_own_scores_and_qwen_arm_is_the_8b_set(tmp_path, monkeypatch):
+    m = _load("stage9s", "colab/stage9s_smolvlm.py")
+    calls = []
+    monkeypatch.setattr(m.s8, "training_rows", lambda cfg, arm, seed: calls.append(arm) or ([], "sha"))
+    monkeypatch.setattr(m, "own_hard_mining", lambda *a: calls.append("own") or ([], "sha"))
+    for arm in ("loss_hard_mining", "loss_hard_mining_qwen", "sift_d030"):
+        m.training_set({}, None, arm, 0, tmp_path)
+    assert calls == ["own", "loss_hard_mining", "sift_d030"]

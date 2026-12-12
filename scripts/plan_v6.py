@@ -5,7 +5,7 @@ import importlib.util
 import json
 from itertools import combinations
 from math import sqrt
-from statistics import NormalDist, mean
+from statistics import NormalDist, mean, stdev
 
 from siftvqa.config import ROOT, load_config, sha256_file
 from siftvqa.registry import SelectionContext, load_scores, select
@@ -15,7 +15,10 @@ BANNER = "PROTOCOL v6 - planning numbers only; nothing run, no test scene scored
 SEEDS = list(range(21, 37))
 ARMS = ["sift_d030", "loss_hard_mining", "matched_random"]
 T80_15 = 0.866
-MARGIN = 2.0                       # owner, 2026-12-12
+MARGIN = 1.0                       # owner, 2026-12-12 (version 6.1; 2.0 before)
+REFERENCE = 2.0                    # pre-declared reference, does not gate success
+GAINS = (1.0, 1.5, 2.0, 2.43)
+GUARDS = {"seen plain accuracy": ("plain", "seen_pct", 2.0), "trained non-conflict accuracy": ("conflict", "consistent_pct", 1.0)}
 PSI_ASSUMED = 0.06                 # ASSUMED share of conflict items on which sift_d030 and loss_hard_mining disagree (not measured: per-item data not saved)
 
 
@@ -51,18 +54,41 @@ def rule_power(delta, margin, se, t=None):
     return NormalDist().cdf((delta - max(margin, (t or T975[15]) * se)) / se)
 
 
+def guard_power():
+    """P(both guards pass) from the Stage 8 (5 dev seeds) paired differences sift_d030 - loss_hard_mining at 16 seeds.
+    `dev`: true difference and sd as observed. `pessimistic`: true difference 0 and the upper-95 sd. Guards taken as independent (ASSUMED)."""
+    runs = {a: [json.loads((ROOT / "reports" / "stage8" / f"run_{a}_seed{s}.json").read_text()) for s in range(5)] for a in ARMS[:2]}
+    out = {"guards": {}, "dev": 1.0, "pessimistic": 1.0}
+    for name, (block, key, limit) in GUARDS.items():
+        get = (lambda r: r["plain"][key]) if block == "plain" else (lambda r: r["conflict"]["all_with_a_shortcut"][key])
+        d = [get(a) - get(b) for a, b in zip(runs["sift_d030"], runs["loss_hard_mining"])]
+        sd = stdev(d)
+        up = sd * sqrt(4 / CHI2[4][0])
+        p_dev = NormalDist().cdf((mean(d) + limit) / (sd / 4))
+        p_bad = NormalDist().cdf(limit / (up / 4))
+        out["guards"][name] = {"limit": limit, "dev_mean": round(mean(d), 3), "dev_sd": round(sd, 3), "upper_sd": round(up, 3),
+                               "p_pass_dev": round(p_dev, 3), "p_pass_pessimistic": round(p_bad, 3)}
+        out["dev"] *= p_dev
+        out["pessimistic"] *= p_bad
+    out["dev"], out["pessimistic"] = round(out["dev"], 3), round(out["pessimistic"], 3)
+    return out
+
+
 def power_table(n_conflict_items):
-    rows, nd = [], NormalDist()
+    rows, nd, g = [], NormalDist(), guard_power()
     for sd_name, sd in (("Stage 8 point (sift_d030 - loss_hard_mining, df 4)", 1.108),
                         ("Stage 8 upper-95 of that sd", round(1.108 * sqrt(4 / CHI2[4][0]), 3))):
         for n in n_conflict_items:
             for psi in (0.03, PSI_ASSUMED):
                 se = sqrt(sd ** 2 / 16 + psi / n * 1e4)          # points; item part sqrt(psi/n) in proportion units x 100
                 mdd = (T975[15] + T80_15) * se
-                for delta in (2.0, 2.43):
+                for delta in GAINS:
                     rows.append({"planning_sd": sd_name, "planning_sd_value": sd, "conflict_items": n, "psi": psi, "delta": delta, "se": round(se, 3),
                                  "mdd": round(mdd, 3), "power": round(nd.cdf(delta / se - T975[15]), 3),
-                                 "power_of_rule": round(rule_power(delta, MARGIN, se), 3)})
+                                 "power_of_rule": round(rule_power(delta, MARGIN, se), 3),
+                                 "success_dev_guards": round(rule_power(delta, MARGIN, se) * g["dev"], 3),
+                                 "success_pessimistic_guards": round(rule_power(delta, MARGIN, se) * g["pessimistic"], 3),
+                                 "p_practically_meaningful": round(nd.cdf((delta - REFERENCE - T975[15] * se) / se) * g["dev"], 3)})
     return rows
 
 
@@ -83,6 +109,8 @@ def main():
     out = {"BANNER": BANNER, "selection": selections(), "psi_assumed": PSI_ASSUMED, "margin_points": MARGIN,
            "test_scenes": counts["scenes"], "eval_items_per_run": counts["questions"], "trained_conflict_items": n_conf}
     out["power"] = power_table([n_conf])
+    out["guard_power"] = guard_power()
+    out["practical_reference_points"] = REFERENCE
     out["gpu"] = {str(counts["scenes"]): gpu(counts["scenes"], counts["questions"])}
     d = ROOT / "reports" / "v6_plan"
     d.mkdir(exist_ok=True)
@@ -93,11 +121,14 @@ def main():
          f"Test scenes `test_ext2`: {counts['scenes']} scenes, {counts['questions']} questions per run, {n_conf} trained-template conflict items (count_cs "
          f"{counts['trained_conflict_by_template']['count_cs']}, exists_cs {counts['trained_conflict_by_template']['exists_cs']}), {counts['heldout_conflict_items']} compare_cx conflict items.", "",
          f"Power: normal approximation, SE = sqrt(paired_seed_sd^2/16 + psi/n_items) (points), psi (share of conflict items on which the two arms disagree) 0.03 and 0.06, both ASSUMED. "
-         f"MDD = (t975(15)+t80(15)) x SE. `power CI` = P(95% interval excludes 0). `power rule` = P(estimate >= max({MARGIN}, t975 x SE)), i.e. both statistical conditions of the success rule "
-         "(guards not included). With a true difference equal to the margin, `power rule` is at most 0.5.", "",
-         "| planning sd | sd | conflict items | psi | true diff | SE | MDD | power CI | power rule |", "|---|---|---|---|---|---|---|---|---|"]
-    for r in out["power"]:
-        L.append(f"| {r['planning_sd']} | {r['planning_sd_value']} | {r['conflict_items']} | {r['psi']} | {r['delta']} | {r['se']} | {r['mdd']} | {r['power']} | {r['power_of_rule']} |")
+         f"`CI` = P(95% interval excludes 0). `rule` = P(estimate >= max({MARGIN}, t975 x SE)): both statistical conditions. `success` = `rule` x P(both guards pass), once with the dev-observed "
+         "guard differences and once pessimistic (true guard difference 0, upper-95 sd); guards taken as independent of the primary (ASSUMED). "
+         f"`meaningful` = P(CI lower bound >= {REFERENCE}) x P(guards, dev). At a true gain equal to the margin, `rule` is at most 0.5.", "",
+         "| true gain | planning sd | psi | SE | MDD | CI | rule | success (dev guards) | success (pessimistic guards) | meaningful |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for r in sorted(out["power"], key=lambda r: (r["delta"], r["planning_sd_value"], r["psi"])):
+        L.append(f"| {r['delta']} | {r['planning_sd_value']} | {r['psi']} | {r['se']} | {r['mdd']} | {r['power']} | {r['power_of_rule']} | {r['success_dev_guards']} | {r['success_pessimistic_guards']} | {r['p_practically_meaningful']} |")
+    L += ["", f"Guards (Stage 8, sift_d030 minus loss_hard_mining, 5 dev seeds): `{out['guard_power']['guards']}`. P(both pass): dev {out['guard_power']['dev']}, pessimistic {out['guard_power']['pessimistic']}.",
+          "Planning sd 1.108 is the Stage 8 point paired sd (df 4); 3.185 its upper-95 bound."]
     L += ["", "## GPU estimate (Stage 7 timings: 120 s training, 0.0866 s per eval item; 30 s model load per run and 0.25 h setup per session ASSUMED)", "",
           "| test scenes | eval items per run | h per run | sessions (seeds: runs, hours) | total h |", "|---|---|---|---|---|"]
     for n, g in out["gpu"].items():

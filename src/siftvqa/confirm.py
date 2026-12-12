@@ -1,6 +1,7 @@
 """PROTOCOL v6 analysis (confirmatory test study). Pure Python; reads per-run result files only. Written and committed before any Stage 9 run.
 Primary: conflict accuracy on the trained templates (count_cs + exists_cs), sift_d030 minus loss_hard_mining, paired by seed.
-Success only if ALL hold: mean >= margin; 95% t interval excludes 0; seen guard; trained-template non-conflict guard."""
+Success only if ALL hold: mean >= margin; 95% t interval excludes 0; seen guard; trained-template non-conflict guard (version 6.1: margin 1.0).
+Pre-declared reference (does not gate success): the result is called practically meaningful only if it succeeds and the CI lower bound is >= 2.0."""
 from math import sqrt
 from statistics import mean, stdev
 
@@ -34,6 +35,14 @@ def success_rule(diffs, cfg):
     return c
 
 
+def practical(diffs, cfg, success):
+    """The 2.0-point reference of version 6.1: effect and interval against it. Never changes `success`."""
+    p, ref = diffs[PRIMARY], cfg["practical_reference_points"]
+    return {"reference_points": ref, "mean_minus_reference": round(p["mean"] - ref, 3),
+            "ci95_minus_reference": [round(x - ref, 3) for x in p["ci95"]], "ci_lower_at_least_reference": p["ci95"][0] >= ref,
+            "practically_meaningful": bool(success and p["ci95"][0] >= ref)}
+
+
 def item_report(a_runs, b_runs):
     """Item-level paired report on the trained-template conflict items, averaged over seeds: share on which the arms differ, and each direction."""
     psi, a_only, b_only = [], [], []
@@ -65,6 +74,7 @@ def analyse(runs, frozen, cfg):
                     "mdd_observed_points": round((T975[k - 1] + T80.get(k - 1, 0.866)) * d[PRIMARY]["sd"] / sqrt(k), 3),
                     "items": item_report([by[a, s] for s in seeds], [by[base, s] for s in seeds])}
     out["success_rule"] = success_rule(out["primary"]["differences"], cfg)
+    out["practical_reference"] = practical(out["primary"]["differences"], cfg, out["success_rule"]["success"])
     out["frozen_model"] = metrics_of(frozen, held) if frozen else None
     out["caveats"] = [f"{len(seeds)} seeds; planning sd came from 5 dev seeds",
                       "compare_cx conflict items are all intended 'no': a bias toward 'no' would look like a gain (read it with non-conflict yes)",
@@ -77,6 +87,10 @@ def summary_md(an):
          f"Seeds {an['seeds']}; {an['n_conflict_items_trained']} trained-template conflict items; accuracy points.", "",
          "## Success rule (primary)", "", "| condition | met |", "|---|---|"]
     L += [f"| {k} | {v} |" for k, v in an["success_rule"].items()]
+    r = an["practical_reference"]
+    L += ["", f"## Reference of {r['reference_points']} points (pre-declared; does not gate success)", "",
+          f"Effect minus reference: {r['mean_minus_reference']}; CI minus reference: [{r['ci95_minus_reference'][0]}, {r['ci95_minus_reference'][1]}]. "
+          f"Practically meaningful (success and CI lower bound >= {r['reference_points']}): **{r['practically_meaningful']}**."]
     for key, title in (("primary", "Primary comparison"), ("replication", "Secondary 1: replication (descriptive)")):
         c = an[key]
         L += ["", f"## {title}: {c['comparison']}", "", "| metric | mean [95% CI] | paired sd | signs +/0/- |", "|---|---|---|---|"]

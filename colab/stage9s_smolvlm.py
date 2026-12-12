@@ -1,5 +1,6 @@
-"""Stage 9s GPU job (DEV / PILOT ONLY; PROTOCOL.md "Stage 9s", DRAFT). SmolVLM2: matched_random, loss_hard_mining, sift_d030 x seeds 0-2, the
-Stage 8b training sets and settings, scored on the Stage 8 dev evaluation set; the frozen model once. Yes/no log-probs saved. No test scene is read.
+"""Stage 9s GPU job (DEV / PILOT ONLY; PROTOCOL.md "Stage 9s", DRAFT). SmolVLM2: matched_random, loss_hard_mining, sift_d030,
+loss_hard_mining_qwen x seeds 0-2 with the Stage 8b settings, scored on the Stage 8 dev evaluation set; the frozen model once.
+loss_hard_mining is selected here from SmolVLM2's own frozen losses on the pool; the other three are the Stage 8b training sets. Yes/no log-probs saved. No test scene is read.
 A real run is refused while configs/stage9s.yaml says active: false.
 
   python colab/stage9s_smolvlm.py all --out /kaggle/working/stage9s_results
@@ -29,15 +30,18 @@ s8 = _load("stage8_selectors", "colab/stage8_selectors.py")      # loads Stage 4
 c8 = _load("stage8c_checks", "colab/stage8c_checks.py")
 s6, s4 = s8.s6, s8.s4
 
-from siftvqa.config import load_config  # noqa: E402
+from siftvqa.config import load_config, sha256_file  # noqa: E402
 from siftvqa.devdata import d1_report  # noqa: E402
 from siftvqa.formats import write_json_atomic  # noqa: E402
 from siftvqa.models.base import build_prediction_record  # noqa: E402
 from siftvqa.models.smolvlm2 import MODEL_ID, REVISION, RES, SmolVLM2Adapter  # noqa: E402
+from siftvqa.registry import SelectionContext, load_scores, save_scores, select  # noqa: E402
 from siftvqa.runmeta import write_run_meta  # noqa: E402
 from siftvqa.selectorstudy import analyse_selectors, summary_md  # noqa: E402
 
 BANNER = "DEV / PILOT ONLY - NOT RESULTS (Stage 9s: SmolVLM2 exploratory selector run)"
+SELECTABLE = ("count_cs", "exists_cs")
+PART = 1800
 DEFAULT_OUT = "/kaggle/working/stage9s_results" if s4.ON_KAGGLE else str(ROOT / "runs" / "stage9s")
 
 
@@ -50,6 +54,63 @@ def fingerprint(cfg, args):
     blob = json.dumps({"manifests": [json.loads(p.read_text())["files_sha256"] for p in paths], "cfg": {k: v for k, v in cfg.items() if k != "active"},
                        "model": [MODEL_ID, REVISION, RES], "dry": args.dry_run}, sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()[:16]
+
+
+def read_pool(s8cfg):
+    return s6.read_jsonl(s6.DEV / f"pool_r{round(s8cfg['study_rate'] * 100):02d}.jsonl")
+
+
+def score_pool(args, cfg, s8cfg, out, fp):
+    """SmolVLM2 frozen loss on every selectable pool question (the same questions Qwen scored in Stage 8a). Written in parts; -> the npz path."""
+    path = out / "pool_scores_smolvlm2.npz"
+    rows = [{**r, "image_path": s6.image(r["scene_id"])} for r in read_pool(s8cfg) if r["template"] in SELECTABLE]
+    missing = [r["qid"] for r in rows if not r["image_path"].exists()]
+    assert not missing, f"{len(missing)} pool images missing; run `prepare` first"
+    ad = None
+    qids, loss = [], []
+    for n in range(0, len(rows), PART):
+        part, pp = rows[n:n + PART], out / f"pool_scores_part{n // PART:02d}.json"
+        if not s6.done(pp, fp):
+            t0 = time.time()
+            if args.dry_run:
+                values = [hashlib.sha256(r["qid"].encode()).digest()[0] / 255 for r in part]       # stand-in, NOT model output
+            else:
+                if ad is None:
+                    ad = SmolVLM2Adapter(cfg["dtype"], batch_size=cfg["eval_batch_size"], lora_r=cfg["lora_r"])
+                    ad.load()
+                values = ad.pool_loss(part)
+            write_json_atomic(pp, {"fingerprint": fp, "complete": True, "dry_run": args.dry_run, "qids": [r["qid"] for r in part], "loss": values})
+            print(f"pool loss part {n // PART} ({len(part)} questions, {time.time() - t0:.0f} s)", flush=True)
+        d = json.loads(pp.read_text())
+        qids += d["qids"]
+        loss += d["loss"]
+    assert qids == [r["qid"] for r in rows], "pool scores do not cover the pool in order"
+    save_scores(path, qids, loss, [[0.0]] * len(qids))             # no embedding: no diversity arm here
+    if ad is not None:
+        ad.model = None
+        gc.collect()
+        s6._free()
+    return path
+
+
+def own_hard_mining(s8cfg, scores_path, seed, out):
+    """loss_hard_mining selected from SmolVLM2's own losses: same pool, shared base, label quota and budget as the other arms."""
+    pool = read_pool(s8cfg)
+    by_id = {r["qid"]: r for r in pool}
+    scfg = load_config(ROOT / "configs" / "selection.yaml")
+    ids, _ = select("loss_hard_mining", SelectionContext(pool, scfg, seed, load_scores(scores_path)))
+    sel = out / f"selection_smolvlm2_seed{seed}.json"
+    sel.write_text(json.dumps(ids))
+    rows = [{**by_id[q], "image_path": s6.image(by_id[q]["scene_id"])} for q in ids]
+    missing = [r["qid"] for r in rows if not r["image_path"].exists()]
+    assert not missing, f"{len(missing)} training images missing"
+    return rows, sha256_file(sel)
+
+
+def training_set(s8cfg, scores_path, arm, seed, out):
+    if arm == "loss_hard_mining":
+        return own_hard_mining(s8cfg, scores_path, seed, out)
+    return s8.training_rows(s8cfg, "loss_hard_mining" if arm == "loss_hard_mining_qwen" else arm, seed)      # Stage 8b sets, hash-checked
 
 
 def one_run(args, cfg, out, name, arm, seed, fp, ev, train=None, extra=None):
@@ -90,7 +151,7 @@ def analyse(out):
     an["BANNER"] = BANNER
     an["dry_run"] = any(r["dry_run"] for r in runs)
     an["caveats"] = ["3 seeds per arm (2 df): intervals are very wide; exploratory, no pass/fail",
-                     "loss_hard_mining uses the frozen Qwen pool scores (the Stage 8b training sets), not SmolVLM2's own losses",
+                     "loss_hard_mining uses SmolVLM2's own frozen pool losses; loss_hard_mining_qwen uses Qwen's (the Stage 8b set)",
                      "resolution 384 px (Qwen runs used 224): no cross-model comparison of accuracy levels",
                      "compare_cx conflict items are all intended 'no' and frozen SmolVLM2 has a 'no' bias (Stage 8c report): read it with non-conflict yes"]
     write_json_atomic(out / "analysis.json", an)
@@ -130,6 +191,7 @@ def main():
             s4.preflight(args)
             s4.login_hf()
         print(f"{BANNER}\neval items per run: {len(ev[2])}; seeds {cfg['seeds']}; {len(cfg['arms']) * len(cfg['seeds'])} runs", flush=True)
+        scores_path = score_pool(args, cfg, s8cfg, out, fp)
         if not s6.done(out / "frozen.json", fp):
             one_run(args, cfg, out, "frozen", "frozen", None, fp, ev)
         for seed in cfg["seeds"]:
@@ -138,7 +200,7 @@ def main():
                 if s6.done(out / f"{name}.json", fp):
                     print("skip (complete):", name)
                     continue
-                train, sel_sha = s8.training_rows(s8cfg, arm, seed)          # the Stage 8b training set, hash-checked
+                train, sel_sha = training_set(s8cfg, scores_path, arm, seed, out)
                 one_run(args, cfg, out, name, arm, seed, fp, ev, train=train,
                         extra={"n_train": len(train), "selection_sha256": sel_sha, "selected_d1": d1_report(train), "epochs": cfg["epochs"],
                                "train_batch": cfg["batch_size"], "lr": cfg["lr"]})

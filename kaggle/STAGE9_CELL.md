@@ -1,4 +1,4 @@
-# Stage 9 Kaggle job (TEST STUDY, PROTOCOL.md version 6 ACTIVE): three sessions
+# Stage 9 Kaggle job (TEST STUDY, PROTOCOL.md version 6 ACTIVE, success rule amended by 6.1): three sessions
 Three separate notebook sessions, each: Accelerator **GPU T4** (T4 x2 also works; one GPU is used), Internet **On**. **Check the Accelerator before you save.**
 Three arms (sift_d030, loss_hard_mining, matched_random) x seeds 21-36 = 48 training runs plus one frozen run, 9,936 evaluation items per run.
 Estimated GPU time (per-item and training times measured in Stage 7; load and setup ASSUMED): session 1 about 4.5 h, session 2 about 4.5 h, session 3 about 5.3 h, about 14.3 h in all.

@@ -1,7 +1,10 @@
-# Stage 9s (PROTOCOL.md, DRAFT): SmolVLM2 exploratory dev run. Same budget, dose, training sets and training settings as Stage 8b.
+# Stage 9s (PROTOCOL.md, DRAFT): SmolVLM2 exploratory dev run. Same budget, dose and training settings as Stage 8b; matched_random, sift_d030 and
+# loss_hard_mining_qwen are the Stage 8b training sets.
 active: false                            # a real run is refused until the owner approves the draft and this is set to true
 held_out_templates: [compare_cx]         # evaluation set of Stage 8b (1500 seen-template + 986 compare_cx originals, dev scenes)
-arms: [matched_random, loss_hard_mining, sift_d030]
+arms: [matched_random, loss_hard_mining, sift_d030, loss_hard_mining_qwen]
+#   loss_hard_mining      = selected with SmolVLM2's OWN frozen losses on the pool (scored by this job)
+#   loss_hard_mining_qwen = the Stage 8b set, selected with Qwen's frozen losses
 baseline: matched_random
 seeds: [0, 1, 2]
 epochs: 1

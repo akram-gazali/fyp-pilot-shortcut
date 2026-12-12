@@ -73,3 +73,45 @@ def test_preflight_import_check_and_pin():
     src = (ROOT / "colab" / "stage8c_checks.py").read_text()
     assert src.index("check_imports()") < src.index("s8.cmd_prepare(args)")        # before any data build or download
     assert src.index('"clevr_frozen_headroom_D3"') < src.index('stage("lora_train_and_eval"')   # D3 before the LoRA stage
+
+
+def test_smolvlm_pool_loss_is_the_mean_cross_entropy_of_the_target_tokens():
+    torch = pytest.importorskip("torch")
+    from siftvqa.models.smolvlm2 import END, SmolVLM2Adapter
+    vocab = {" yes": 5, " no": 6, "yes": 7, "no": 8, END: 9}
+
+    class Fake:
+        """Tokenizer + processor + model: left-padded ids; logits depend only on the position, so the loss is known by hand."""
+        device = "cpu"
+
+        class tokenizer:
+            padding_side = "right"
+
+        def __call__(self, text=None, images=None, input_ids=None, attention_mask=None, logits_to_keep=None, **kw):
+            if input_ids is not None:
+                logits = torch.zeros(*input_ids.shape, 12)
+                logits[:, -3, 5] = 2.0                        # predicts the first target token (" yes")
+                logits[:, -2, 9] = 1.0                        # predicts the end token
+                return type("O", (), {"logits": logits})()
+            seqs = []
+            for t in text:
+                body, ans = t[: t.index(" ", 1)], t[t.index(" ", 1):-len(END)]
+                seqs.append([1] * len(body) + [vocab[ans], vocab[END]])
+            n = max(map(len, seqs))
+            return {"input_ids": torch.tensor([[0] * (n - len(s)) + s for s in seqs]), "attention_mask": torch.ones(len(seqs), n, dtype=torch.long)}
+
+        def eval(self):
+            return self
+
+    f = Fake()
+    ad = SmolVLM2Adapter(batch_size=2)
+    ad.model, ad.proc, ad.dtype = f, f, torch.float32
+    ad.encode = lambda s: [vocab[END]] if s == END else ([vocab[s[:-len(END)]], vocab[END]] if s.endswith(END) else [vocab[s]])
+    ad.chat_text = lambda q, t: "Qxx"
+    ad.load_image = lambda p: None
+    rows = [{"question": "q", "template": "exists_cs", "answer": a, "image_path": "p"} for a in ("yes", "no")]
+    got = ad.pool_loss(rows)
+    lp_yes = torch.log_softmax(torch.eye(12)[5] * 2.0, 0)
+    lp_end = torch.log_softmax(torch.eye(12)[9], 0)[9]
+    want = [float(-(lp_yes[5] + lp_end) / 2), float(-(lp_yes[6] + lp_end) / 2)]
+    assert got == pytest.approx(want, abs=1e-5) and got[0] < got[1]

@@ -142,6 +142,39 @@ class SmolVLM2Adapter(ModelAdapter):
         return {"steps": step, "losses": losses, "seconds": time.time() - t0, "seconds_per_step": (time.time() - t0) / max(1, step),
                 "peak_gpu_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2), "lora": getattr(self, "lora_summary", None)}
 
+    # ------------------------------------------------------------------ pool loss (for loss_hard_mining)
+    def pool_loss(self, rows):
+        """Frozen-model loss of each row's true answer: mean CE over the same target tokens as training (answer + end token). Left padding,
+        so the target tokens are the last positions. rows: dicts with question, template, answer, image_path. -> list of floats."""
+        import torch
+
+        from siftvqa.scoring import answer_loss
+        self.proc.tokenizer.padding_side = "left"
+        self.model.eval()
+        targets = {a: first_single_token_form(self.encode, a) for a in {r["answer"] for r in rows}}
+        tail = {a: self.encode(t + END) for a, t in targets.items()}
+        n = {len(v) for v in tail.values()}
+        if len(n) != 1:
+            raise RuntimeError(f"answer targets differ in length: {tail}")
+        n, out = n.pop(), []
+        for i in range(0, len(rows), self.bs):
+            chunk = rows[i:i + self.bs]
+            texts = [self.chat_text(r["question"], r["template"]) + targets[r["answer"]] + END for r in chunk]
+            enc = self._to_dev(self.proc(text=texts, images=[[self.load_image(r["image_path"])] for r in chunk], return_tensors="pt", padding=True))
+            ids = enc["input_ids"][:, -n:]
+            if ids.tolist() != [tail[r["answer"]] for r in chunk]:
+                raise RuntimeError("the last tokens are not the target tokens")
+            with torch.no_grad():
+                try:
+                    logits = self.model(**enc, logits_to_keep=n + 1).logits
+                except TypeError:
+                    logits = self.model(**enc).logits
+                loss = answer_loss(logits[:, -(n + 1):], ids)
+            if not torch.isfinite(loss).all():
+                raise RuntimeError("non-finite pool loss")
+            out += loss.cpu().tolist()
+        return out
+
     # ------------------------------------------------------------------ predict
     def predict(self, items, method="choice", save_logprobs=True):
         """items: dicts with key, path, question, template, truth. Candidate log-probs at the first answer position; the log-prob stored for an

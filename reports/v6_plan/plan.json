@@ -28,7 +28,7 @@
   "pool_scores_sha256": "e379bb4e7e1450ff3df859fa872d014eac8aa9539b5ff0c2695c32c73ce99012"
  },
  "psi_assumed": 0.06,
- "margin_points": 2.0,
+ "margin_points": 1.0,
  "test_scenes": 2000,
  "eval_items_per_run": 9936,
  "trained_conflict_items": 1703,
@@ -38,11 +38,42 @@
    "planning_sd_value": 1.108,
    "conflict_items": 1703,
    "psi": 0.03,
+   "delta": 1.0,
+   "se": 0.503,
+   "mdd": 1.507,
+   "power": 0.443,
+   "power_of_rule": 0.443,
+   "success_dev_guards": 0.443,
+   "success_pessimistic_guards": 0.39,
+   "p_practically_meaningful": 0.0
+  },
+  {
+   "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
+   "planning_sd_value": 1.108,
+   "conflict_items": 1703,
+   "psi": 0.03,
+   "delta": 1.5,
+   "se": 0.503,
+   "mdd": 1.507,
+   "power": 0.803,
+   "power_of_rule": 0.803,
+   "success_dev_guards": 0.803,
+   "success_pessimistic_guards": 0.707,
+   "p_practically_meaningful": 0.001
+  },
+  {
+   "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
+   "planning_sd_value": 1.108,
+   "conflict_items": 1703,
+   "psi": 0.03,
    "delta": 2.0,
    "se": 0.503,
    "mdd": 1.507,
    "power": 0.968,
-   "power_of_rule": 0.5
+   "power_of_rule": 0.968,
+   "success_dev_guards": 0.968,
+   "success_pessimistic_guards": 0.851,
+   "p_practically_meaningful": 0.017
   },
   {
    "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
@@ -53,7 +84,38 @@
    "se": 0.503,
    "mdd": 1.507,
    "power": 0.997,
-   "power_of_rule": 0.804
+   "power_of_rule": 0.997,
+   "success_dev_guards": 0.997,
+   "success_pessimistic_guards": 0.877,
+   "p_practically_meaningful": 0.101
+  },
+  {
+   "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
+   "planning_sd_value": 1.108,
+   "conflict_items": 1703,
+   "psi": 0.06,
+   "delta": 1.0,
+   "se": 0.655,
+   "mdd": 1.963,
+   "power": 0.273,
+   "power_of_rule": 0.273,
+   "success_dev_guards": 0.273,
+   "success_pessimistic_guards": 0.24,
+   "p_practically_meaningful": 0.0
+  },
+  {
+   "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
+   "planning_sd_value": 1.108,
+   "conflict_items": 1703,
+   "psi": 0.06,
+   "delta": 1.5,
+   "se": 0.655,
+   "mdd": 1.963,
+   "power": 0.563,
+   "power_of_rule": 0.563,
+   "success_dev_guards": 0.563,
+   "success_pessimistic_guards": 0.496,
+   "p_practically_meaningful": 0.002
   },
   {
    "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
@@ -64,7 +126,10 @@
    "se": 0.655,
    "mdd": 1.963,
    "power": 0.822,
-   "power_of_rule": 0.5
+   "power_of_rule": 0.822,
+   "success_dev_guards": 0.822,
+   "success_pessimistic_guards": 0.723,
+   "p_practically_meaningful": 0.017
   },
   {
    "planning_sd": "Stage 8 point (sift_d030 - loss_hard_mining, df 4)",
@@ -75,7 +140,38 @@
    "se": 0.655,
    "mdd": 1.963,
    "power": 0.943,
-   "power_of_rule": 0.744
+   "power_of_rule": 0.943,
+   "success_dev_guards": 0.943,
+   "success_pessimistic_guards": 0.83,
+   "p_practically_meaningful": 0.07
+  },
+  {
+   "planning_sd": "Stage 8 upper-95 of that sd",
+   "planning_sd_value": 3.185,
+   "conflict_items": 1703,
+   "psi": 0.03,
+   "delta": 1.0,
+   "se": 0.9,
+   "mdd": 2.698,
+   "power": 0.154,
+   "power_of_rule": 0.154,
+   "success_dev_guards": 0.154,
+   "success_pessimistic_guards": 0.135,
+   "p_practically_meaningful": 0.001
+  },
+  {
+   "planning_sd": "Stage 8 upper-95 of that sd",
+   "planning_sd_value": 3.185,
+   "conflict_items": 1703,
+   "psi": 0.03,
+   "delta": 1.5,
+   "se": 0.9,
+   "mdd": 2.698,
+   "power": 0.321,
+   "power_of_rule": 0.321,
+   "success_dev_guards": 0.321,
+   "success_pessimistic_guards": 0.283,
+   "p_practically_meaningful": 0.004
   },
   {
    "planning_sd": "Stage 8 upper-95 of that sd",
@@ -86,7 +182,10 @@
    "se": 0.9,
    "mdd": 2.698,
    "power": 0.536,
-   "power_of_rule": 0.5
+   "power_of_rule": 0.536,
+   "success_dev_guards": 0.536,
+   "success_pessimistic_guards": 0.472,
+   "p_practically_meaningful": 0.017
   },
   {
    "planning_sd": "Stage 8 upper-95 of that sd",
@@ -97,7 +196,38 @@
    "se": 0.9,
    "mdd": 2.698,
    "power": 0.715,
-   "power_of_rule": 0.684
+   "power_of_rule": 0.715,
+   "success_dev_guards": 0.715,
+   "success_pessimistic_guards": 0.629,
+   "p_practically_meaningful": 0.049
+  },
+  {
+   "planning_sd": "Stage 8 upper-95 of that sd",
+   "planning_sd_value": 3.185,
+   "conflict_items": 1703,
+   "psi": 0.06,
+   "delta": 1.0,
+   "se": 0.993,
+   "mdd": 2.976,
+   "power": 0.13,
+   "power_of_rule": 0.13,
+   "success_dev_guards": 0.13,
+   "success_pessimistic_guards": 0.115,
+   "p_practically_meaningful": 0.001
+  },
+  {
+   "planning_sd": "Stage 8 upper-95 of that sd",
+   "planning_sd_value": 3.185,
+   "conflict_items": 1703,
+   "psi": 0.06,
+   "delta": 1.5,
+   "se": 0.993,
+   "mdd": 2.976,
+   "power": 0.267,
+   "power_of_rule": 0.267,
+   "success_dev_guards": 0.267,
+   "success_pessimistic_guards": 0.235,
+   "p_practically_meaningful": 0.004
   },
   {
    "planning_sd": "Stage 8 upper-95 of that sd",
@@ -108,7 +238,10 @@
    "se": 0.993,
    "mdd": 2.976,
    "power": 0.453,
-   "power_of_rule": 0.453
+   "power_of_rule": 0.453,
+   "success_dev_guards": 0.453,
+   "success_pessimistic_guards": 0.399,
+   "p_practically_meaningful": 0.017
   },
   {
    "planning_sd": "Stage 8 upper-95 of that sd",
@@ -119,9 +252,35 @@
    "se": 0.993,
    "mdd": 2.976,
    "power": 0.624,
-   "power_of_rule": 0.624
+   "power_of_rule": 0.624,
+   "success_dev_guards": 0.624,
+   "success_pessimistic_guards": 0.549,
+   "p_practically_meaningful": 0.045
   }
  ],
+ "guard_power": {
+  "guards": {
+   "seen plain accuracy": {
+    "limit": 2.0,
+    "dev_mean": 1.878,
+    "dev_sd": 0.507,
+    "upper_sd": 1.458,
+    "p_pass_dev": 1.0,
+    "p_pass_pessimistic": 1.0
+   },
+   "trained non-conflict accuracy": {
+    "limit": 1.0,
+    "dev_mean": 3.416,
+    "dev_sd": 1.186,
+    "upper_sd": 3.41,
+    "p_pass_dev": 1.0,
+    "p_pass_pessimistic": 0.88
+   }
+  },
+  "dev": 1.0,
+  "pessimistic": 0.88
+ },
+ "practical_reference_points": 2.0,
  "gpu": {
   "2000": {
    "eval_items_per_run": 9936,
