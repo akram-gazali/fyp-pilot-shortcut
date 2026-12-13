@@ -1,0 +1,127 @@
+{
+  "BANNER": "TEST STUDY - PROTOCOL v6",
+  "config": {
+    "args": {
+      "batch_size": "16",
+      "cmd": "all",
+      "dry_run": "False",
+      "dtype": "auto",
+      "load_4bit": "False",
+      "lora_r": "16",
+      "out": "/kaggle/working/stage9_results_s4",
+      "save_logprobs": "True",
+      "seeds": "39-44",
+      "skip_version_check": "False",
+      "sources": "None"
+    },
+    "dev": {
+      "arms": [
+        "matched_random",
+        "shortcut_aware"
+      ],
+      "batch_size": 4,
+      "consistency_rates": [
+        0.9,
+        0.95
+      ],
+      "epochs": 3,
+      "exists_yes_share": 0.5,
+      "held_out_template": "compare_cc",
+      "lr": 0.0001,
+      "method": "choice",
+      "min_d1_supply_multiple": 2.0,
+      "n_eval_scenes": 500,
+      "n_pool_scenes": 14000,
+      "pool_size": {
+        "compare_shape": 1000,
+        "count_cs": 9600,
+        "exists_cs": 4800
+      },
+      "questions_per_pool_scene": {
+        "compare_shape": 1,
+        "count_cs": 3,
+        "exists_cs": 2
+      },
+      "resolution": 224,
+      "seed_namespace": "dev",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "study_rate": 0.95
+    },
+    "stage9": {
+      "arms": [
+        "sift_d030",
+        "loss_hard_mining",
+        "matched_random"
+      ],
+      "batch_size": 4,
+      "consistent_guard_points": 1.0,
+      "epochs": 1,
+      "held_out_template": "compare_cx",
+      "lr": 5e-05,
+      "margin_points": 1.0,
+      "n_test_scenes": 2000,
+      "practical_reference_points": 2.0,
+      "primary_arm": "sift_d030",
+      "primary_baseline": "loss_hard_mining",
+      "replication_baseline": "matched_random",
+      "seeds": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "seen_guard_points": 2.0,
+      "sessions": [
+        [
+          21,
+          26
+        ],
+        [
+          27,
+          32
+        ],
+        [
+          33,
+          38
+        ],
+        [
+          39,
+          44
+        ]
+      ],
+      "study_rate": 0.95
+    }
+  },
+  "fingerprint": "29781ae675260af7",
+  "git": {
+    "commit": "917df5d53e6cf8fe75791e137744fd6d200ac6cb",
+    "dirty": false
+  },
+  "python": "3.13.16",
+  "stage": "9-test-study",
+  "written_utc": "2026-12-13T05:46:11+00:00"
+}
