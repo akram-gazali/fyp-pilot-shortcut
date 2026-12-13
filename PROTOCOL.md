@@ -276,3 +276,17 @@ It runs only after the owner approves it in writing and `configs/stage9s.yaml` i
 | Evaluation | The Stage 8 dev set (1,500 seen-template and 986 `compare_cx` originals). Yes/no log-probs of every item saved. No test, `test_ext` or `test_ext2` scene is read. |
 | Report | Trained-template conflict accuracy, seen-template plain accuracy (guard, 2 points) and `compare_cx` non-conflict "yes" accuracy (guard, 1 point, as in Stage 8b), each arm minus `matched_random` paired by seed with 95% t intervals (df 2). Guards are flags. **No pass/fail, no success claim.** |
 | GPU estimate (measured in Stage 8c unless marked) | Pool scoring 14,400 questions at an ASSUMED 0.09 s = 0.36 h; per run 123 s training + 2,486 items at 0.105 s + load about 4 s = about 390 s, 12 runs 1.30 h; frozen run with first download/load 0.08 h; setup 0.25 h (ASSUMED). **About 2.0 h in one session.** |
+
+# Stage 9 exploratory addendum: bias-free compare_cx (written before computing; 2026-12-13)
+Every `compare_cx` conflict item is intended "no", so plain accuracy rewards a model that leans towards "no". Version 6 allows a calibrated or AUC version as a further exploratory secondary but did not define it; this section does. **It was written after the Stage 9 plain `compare_cx` accuracy had been seen (commit `188c20f`), and before any AUC or margin statistic was computed.**
+| Item | Rule |
+|---|---|
+| Status | **Exploratory only. No pass/fail. It cannot change the Stage 9 success result or any claim.** No GPU and no new model scoring. |
+| Score | `yes_minus_no` from the saved `logps` files of Stage 9. |
+| Labels | Intended answers of the `test_ext2` items, rebuilt with `scripts/build_test_ext2.py`; refuse if the rebuilt questions do not match the hash in `data/manifests/test_ext2_manifest.json`. Conflict flags: each run's `held_out_conflict_items`. |
+| Measure A | Per run, ROC AUC over ALL `compare_cx` items (intended yes against intended no). A uniform shift towards "no" does not change it. |
+| Measure B | Per run, AUC of `compare_cx` non-conflict intended-yes items against conflict items (all intended no): does the model rank a real "yes" above a shortcut-trap "no"? |
+| AUC | Rank formula, ties counted as half. Reported x 100 (points; 50 = chance). |
+| Report | For each measure: per-arm mean and sd, per-seed values, the frozen value, and paired differences `sift_d030` minus `loss_hard_mining` and minus `matched_random` (mean, paired sd, 95% t interval with df 23, signs). Also the share of "yes" predictions on `compare_cx` per arm. No multiplicity correction. |
+| Completeness | All or nothing, as `confirm.validate`: all 72 runs plus the frozen run, commit `917df5d`, one fingerprint; else refuse and write nothing. |
+| Provenance check | `logps` files carry no commit, so each is tied to its run: the saved predictions and the rebuilt labels must reproduce the run's `compare_cx` accuracies and per-item flags, and the sign of the margin must agree with the prediction. Margins are stored rounded to 4 decimals: \|`yes_minus_no`\| < 0.001 agrees with either prediction, the number of items in that band is reported per run (expected near 0), and only a disagreement outside the band refuses. |
