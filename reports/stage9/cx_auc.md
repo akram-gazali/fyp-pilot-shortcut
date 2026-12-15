@@ -38,3 +38,7 @@ Margin check: items with |yes_minus_no| < 0.001 per run: total 85, largest in on
 | yes_share | sift_d030 | [51.372, 51.9817, 57.622, 51.8547, 55.1067, 51.3974, 56.9868, 53.5315, 54.3445, 54.8018, 56.6819, 51.2449, 52.9472, 53.2774, 54.8272, 56.6311, 51.7785, 57.0122, 54.2175, 51.9309, 58.689, 65.9807, 53.5061, 63.872] |
 | yes_share | loss_hard_mining | [50.7368, 50.7876, 53.4045, 52.185, 52.998, 50.7114, 52.1341, 52.5661, 57.0884, 51.1941, 59.0701, 52.998, 56.0722, 57.2917, 54.9543, 57.5965, 52.8709, 53.7348, 52.8709, 51.6514, 54.3699, 56.5549, 51.7276, 66.7937] |
 | yes_share | matched_random | [53.0996, 54.7256, 57.6982, 50.8892, 57.1138, 52.998, 55.1829, 52.6677, 54.3953, 50.6098, 55.1067, 52.9217, 56.3008, 54.8018, 52.6931, 57.5711, 53.7093, 63.6433, 53.8618, 51.7785, 57.9776, 64.6596, 54.3953, 61.001] |
+
+## Reading (exploratory)
+
+Every arm and the frozen model rank compare_cx answers almost perfectly (AUC 98.75 frozen, about 99.8 trained), so the lower plain conflict accuracy came from a lean towards 'yes', not a missing skill. compare_cx therefore had no real headroom and cannot test transfer. The reported paired differences (`sift_d030` against each other arm) are under 0.25 points; the largest gap between any two arm means is 0.36 (Measure B, `loss_hard_mining` against `matched_random`). Transfer remains untested.
