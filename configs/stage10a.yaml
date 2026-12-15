@@ -1,0 +1,16 @@
+# Stage 10a (PROTOCOL.md, ACTIVE from 2026-12-15, approved by the owner): training-length sweep on SmolVLM2. DEV / PILOT ONLY.
+# Same setup as Stage 9s except the arms (d0_only, matched_random, sift_d030: the Stage 8 training sets) and two training lengths.
+active: true                             # owner approval 2026-12-15; a real run is refused while this is false
+held_out_templates: [compare_cx]         # reported, not read
+arms: [d0_only, matched_random, sift_d030]
+baseline: matched_random
+seeds: [0, 1, 2]
+epochs_list: [1, 4]                      # 100 and 400 steps; each epoch reshuffles the same 400 examples
+batch_size: 4
+lr: 0.00005
+lora_r: 16
+eval_batch_size: 8
+resolution: 384
+dtype: fp16
+rule_harm_points: 2.0                    # next-step rule (a): d0_only minus matched_random <= -2.0 at the longest length, all seeds below 0
+rule_min_seeds_b: 2                      # next-step rule (b): sift gain larger at 4 than at 1 epoch in at least 2 of 3 seeds

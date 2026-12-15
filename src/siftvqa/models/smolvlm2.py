@@ -120,22 +120,25 @@ class SmolVLM2Adapter(ModelAdapter):
         targets = {a: first_single_token_form(self.encode, a) for a in {r["answer"] for r in examples}}
         torch.cuda.reset_peak_memory_stats()
         self.model.train()
-        order = examples[:]
-        rng.shuffle(order)
         bs, max_steps = cfg["batch_size"], cfg.get("max_steps")
-        for i in range(0, len(order), bs):
-            rows = order[i:i + bs]
-            batch = self._train_batch(rows, [targets[r["answer"]] for r in rows])
-            with torch.autocast("cuda", dtype=self.dtype):
-                loss = self.model(**batch).loss
-            scaler.scale(loss).backward()
-            scaler.step(opt)
-            scaler.update()
-            opt.zero_grad(set_to_none=True)
-            losses.append(loss.item())
-            step += 1
-            if step % 10 == 0:
-                print(f"  step {step} loss {sum(losses[-10:]) / 10:.4f}", flush=True)
+        for _ep in range(cfg.get("epochs", 1)):             # Stage 10a: each epoch reshuffles the same examples; epoch 1 = the one-pass order
+            order = examples[:]
+            rng.shuffle(order)
+            for i in range(0, len(order), bs):
+                rows = order[i:i + bs]
+                batch = self._train_batch(rows, [targets[r["answer"]] for r in rows])
+                with torch.autocast("cuda", dtype=self.dtype):
+                    loss = self.model(**batch).loss
+                scaler.scale(loss).backward()
+                scaler.step(opt)
+                scaler.update()
+                opt.zero_grad(set_to_none=True)
+                losses.append(loss.item())
+                step += 1
+                if step % 10 == 0:
+                    print(f"  step {step} loss {sum(losses[-10:]) / 10:.4f}", flush=True)
+                if max_steps and step >= max_steps:
+                    break
             if max_steps and step >= max_steps:
                 break
         torch.cuda.synchronize()
