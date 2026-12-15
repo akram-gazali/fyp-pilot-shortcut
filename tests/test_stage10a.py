@@ -159,3 +159,10 @@ def test_job_uses_stage8_sets_names_runs_per_length_and_gates_before_the_gpu(tmp
     args = type("A", (), {"dry_run": True})()
     a1, a2 = m.fingerprint(CFG, args), m.fingerprint({**CFG, "epochs_list": [1, 3]}, args)
     assert a1 != a2 and a1 == m.fingerprint({**CFG, "active": False}, args)
+
+
+def test_cell_is_pinned_to_one_full_commit():
+    t = (ROOT / "kaggle" / "STAGE10A_CELL.md").read_text()
+    c = re.findall(r"^C=([0-9a-f]{40})$", t, re.M)
+    assert len(c) == 1 and "git checkout -q -f $C" in t and "reset --hard" not in t and "DO NOT RUN" not in t
+    assert "python colab/stage10a_length.py all --out $O" in t and "python -m zipfile -c stage10a_results.zip" in t
