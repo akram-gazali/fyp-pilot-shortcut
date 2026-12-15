@@ -188,3 +188,11 @@ def test_session_cells_pin_one_commit_and_cover_every_seed_once():
             lo, hi = line.split()[4].split("-")
             seeds += range(int(lo), int(hi) + 1)
     assert seeds == CFG["seeds"]
+
+
+def test_9s_cell_is_pinned_to_one_full_commit():
+    t = (ROOT / "kaggle" / "STAGE9S_CELL.md").read_text()
+    import re
+    c = re.findall(r"^C=([0-9a-f]{40})$", t, re.M)
+    assert len(c) == 1 and "git checkout -q -f $C" in t and "reset --hard" not in t and "DO NOT RUN" not in t
+    assert "python colab/stage9s_smolvlm.py all --out $O" in t and "python -m zipfile -c stage9s_results.zip" in t
