@@ -264,9 +264,9 @@ Qwen frozen scoring 0.068 s per item (measured in 6c); about 2,325 CLEVR items =
 | Outputs | `smolvlm_clevr_headroom.{json,md}`, `smolvlm_clevr_preds.json` (answers and yes/no log-probs, not committed), banner as above. |
 | GPU estimate for the `smolvlm` run (measured vs ASSUMED) | Setup and data checks 0.25 h (ASSUMED); CLEVR JSON and image fetch about 0.06 h (measured upper bound: D1's 390 s wall time included this fetch plus Qwen load and 2,325 scored items); SmolVLM2 weight download about 9 GB 0.1 h (ASSUMED), load 0.05 h (ASSUMED); frozen Stage 8 evaluation 2,486 items at an ASSUMED 0.07 s = 0.05 h; D3 2,325 items at an ASSUMED 0.07 s = 0.045 h; LoRA 100 steps at an ASSUMED 1.5 s = 0.04 h, reload 0.05 h, post-training evaluation 0.05 h. Expected about 0.8 to 0.9 h; worst case (fp16 not finite, fp32 retry) about 1.7 h; cap 4 h. |
 
-# Stage 9s (DRAFT, 2026-12-12). NOT ACTIVE: SmolVLM2 exploratory dev run. DEV / PILOT ONLY
-It runs only after the owner approves it in writing and `configs/stage9s.yaml` is set to `active: true` (the job refuses a real run before that). Nothing in it has been run.
-| Item | Draft |
+# Stage 9s (ACTIVE from 2026-12-13, approved by the owner). SmolVLM2 exploratory dev run. DEV / PILOT ONLY
+Approved by the owner on 2026-12-13 (drafted 2026-12-12); `configs/stage9s.yaml` is set to `active: true` (the job refuses a real run while it is false). Nothing in it has been run yet.
+| Item | Rule |
 |---|---|
 | Question | Descriptive: does the selector ordering seen with Qwen on the trained templates look similar with a second model family? |
 | Model | SmolVLM2-2.2B-Instruct, revision `be92141c8d0ceb98596a923c308ac2bbb4a7c466`, 384 px, fp16, the adapter and LoRA modules of Stage 8c (r=16). |

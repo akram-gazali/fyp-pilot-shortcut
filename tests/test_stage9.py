@@ -139,13 +139,13 @@ def test_v62_is_written_and_keeps_v61_visible():
     assert "**24 seeds, 21-44**" in v and "one git commit and one fingerprint" in v and "df 23" in v
 
 
-def test_stage9s_is_a_draft_with_stage8b_settings():
+def test_stage9s_is_active_with_stage8b_settings():
     s9s, s8b = load_config(ROOT / "configs" / "stage9s.yaml"), load_config(ROOT / "configs" / "stage8.yaml")
-    assert s9s["active"] is False and s9s["seeds"] == [0, 1, 2]
+    assert s9s["active"] is True and s9s["seeds"] == [0, 1, 2]
     assert s9s["arms"] == ["matched_random", "loss_hard_mining", "sift_d030", "loss_hard_mining_qwen"]
     for k in ("epochs", "batch_size", "lr", "baseline", "held_out_templates", "seen_guard_points", "yes_guard_points"):
         assert s9s[k] == s8b[k], k
-    assert "# Stage 9s (DRAFT" in (ROOT / "PROTOCOL.md").read_text()
+    assert "# Stage 9s (ACTIVE from 2026-12-13, approved by the owner)" in (ROOT / "PROTOCOL.md").read_text()
     src = (ROOT / "colab" / "stage9s_smolvlm.py").read_text()
     assert src.index('if not cfg["active"]') < src.index("s4.require_gpu(args)")
     assert src.index("s4.seed_all(seed)") < src.index("ad.load(trainable")
