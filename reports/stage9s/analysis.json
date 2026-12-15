@@ -1,0 +1,810 @@
+{
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS (Stage 9s: SmolVLM2 exploratory selector run)",
+  "baseline": "matched_random",
+  "arms": [
+    "matched_random",
+    "loss_hard_mining",
+    "sift_d030",
+    "loss_hard_mining_qwen"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "held_out_templates": [
+    "compare_cx"
+  ],
+  "config": {
+    "epochs": 1,
+    "batch_size": 4,
+    "lr": 5e-05
+  },
+  "metrics": {
+    "heldout_conflict[compare_cx]": "held-out conflict accuracy, compare_cx",
+    "heldout_plain[compare_cx]": "plain accuracy, all compare_cx questions",
+    "non_conflict_yes[compare_cx]": "compare_cx non-conflict items, intended yes (guard)",
+    "non_conflict_no[compare_cx]": "compare_cx non-conflict items, intended no",
+    "trained_conflict_count_cs": "conflict accuracy, count_cs (trained template, frozen shortcuts)",
+    "trained_conflict_all": "conflict accuracy, count_cs and exists_cs (trained templates)",
+    "plain_seen": "plain accuracy, seen templates (guard)"
+  },
+  "per_arm": {
+    "heldout_conflict[compare_cx]": {
+      "matched_random": {
+        "per_seed": [
+          100.0,
+          90.27,
+          96.02
+        ],
+        "mean": 95.43,
+        "sd": 4.892
+      },
+      "loss_hard_mining": {
+        "per_seed": [
+          100.0,
+          97.35,
+          96.02
+        ],
+        "mean": 97.79,
+        "sd": 2.026
+      },
+      "sift_d030": {
+        "per_seed": [
+          99.56,
+          90.27,
+          96.9
+        ],
+        "mean": 95.577,
+        "sd": 4.784
+      },
+      "loss_hard_mining_qwen": {
+        "per_seed": [
+          99.12,
+          91.59,
+          97.35
+        ],
+        "mean": 96.02,
+        "sd": 3.937
+      }
+    },
+    "heldout_plain[compare_cx]": {
+      "matched_random": {
+        "per_seed": [
+          82.25,
+          92.8,
+          90.47
+        ],
+        "mean": 88.507,
+        "sd": 5.542
+      },
+      "loss_hard_mining": {
+        "per_seed": [
+          83.67,
+          91.28,
+          94.32
+        ],
+        "mean": 89.757,
+        "sd": 5.486
+      },
+      "sift_d030": {
+        "per_seed": [
+          83.98,
+          93.31,
+          91.78
+        ],
+        "mean": 89.69,
+        "sd": 5.004
+      },
+      "loss_hard_mining_qwen": {
+        "per_seed": [
+          88.03,
+          93.61,
+          90.06
+        ],
+        "mean": 90.567,
+        "sd": 2.824
+      }
+    },
+    "non_conflict_yes[compare_cx]": {
+      "matched_random": {
+        "per_seed": [
+          64.29,
+          90.41,
+          82.86
+        ],
+        "mean": 79.187,
+        "sd": 13.442
+      },
+      "loss_hard_mining": {
+        "per_seed": [
+          67.14,
+          83.67,
+          90.61
+        ],
+        "mean": 80.473,
+        "sd": 12.057
+      },
+      "sift_d030": {
+        "per_seed": [
+          67.96,
+          91.43,
+          85.1
+        ],
+        "mean": 81.497,
+        "sd": 12.143
+      },
+      "loss_hard_mining_qwen": {
+        "per_seed": [
+          76.33,
+          91.43,
+          81.43
+        ],
+        "mean": 83.063,
+        "sd": 7.681
+      }
+    },
+    "non_conflict_no[compare_cx]": {
+      "matched_random": {
+        "per_seed": [
+          100.0,
+          99.26,
+          99.63
+        ],
+        "mean": 99.63,
+        "sd": 0.37
+      },
+      "loss_hard_mining": {
+        "per_seed": [
+          100.0,
+          100.0,
+          99.63
+        ],
+        "mean": 99.877,
+        "sd": 0.214
+      },
+      "sift_d030": {
+        "per_seed": [
+          100.0,
+          99.26,
+          99.63
+        ],
+        "mean": 99.63,
+        "sd": 0.37
+      },
+      "loss_hard_mining_qwen": {
+        "per_seed": [
+          100.0,
+          99.26,
+          99.63
+        ],
+        "mean": 99.63,
+        "sd": 0.37
+      }
+    },
+    "trained_conflict_count_cs": {
+      "matched_random": {
+        "per_seed": [
+          87.13,
+          82.84,
+          84.16
+        ],
+        "mean": 84.71,
+        "sd": 2.197
+      },
+      "loss_hard_mining": {
+        "per_seed": [
+          75.58,
+          71.29,
+          69.64
+        ],
+        "mean": 72.17,
+        "sd": 3.066
+      },
+      "sift_d030": {
+        "per_seed": [
+          85.48,
+          85.48,
+          86.47
+        ],
+        "mean": 85.81,
+        "sd": 0.572
+      },
+      "loss_hard_mining_qwen": {
+        "per_seed": [
+          79.21,
+          80.2,
+          82.84
+        ],
+        "mean": 80.75,
+        "sd": 1.876
+      }
+    },
+    "trained_conflict_all": {
+      "matched_random": {
+        "per_seed": [
+          90.24,
+          87.14,
+          88.1
+        ],
+        "mean": 88.493,
+        "sd": 1.587
+      },
+      "loss_hard_mining": {
+        "per_seed": [
+          81.9,
+          79.05,
+          77.62
+        ],
+        "mean": 79.523,
+        "sd": 2.179
+      },
+      "sift_d030": {
+        "per_seed": [
+          89.05,
+          89.05,
+          89.76
+        ],
+        "mean": 89.287,
+        "sd": 0.41
+      },
+      "loss_hard_mining_qwen": {
+        "per_seed": [
+          84.52,
+          85.24,
+          87.14
+        ],
+        "mean": 85.633,
+        "sd": 1.354
+      }
+    },
+    "plain_seen": {
+      "matched_random": {
+        "per_seed": [
+          94.07,
+          94.0,
+          93.6
+        ],
+        "mean": 93.89,
+        "sd": 0.254
+      },
+      "loss_hard_mining": {
+        "per_seed": [
+          91.87,
+          89.87,
+          89.4
+        ],
+        "mean": 90.38,
+        "sd": 1.312
+      },
+      "sift_d030": {
+        "per_seed": [
+          93.8,
+          94.87,
+          94.33
+        ],
+        "mean": 94.333,
+        "sd": 0.535
+      },
+      "loss_hard_mining_qwen": {
+        "per_seed": [
+          92.87,
+          93.13,
+          93.07
+        ],
+        "mean": 93.023,
+        "sd": 0.136
+      }
+    }
+  },
+  "minus_baseline": {
+    "loss_hard_mining": {
+      "heldout_conflict[compare_cx]": {
+        "per_seed": [
+          0.0,
+          7.08,
+          0.0
+        ],
+        "mean": 2.36,
+        "sd": 4.088,
+        "ci95": [
+          -7.795,
+          12.515
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 1,
+          "zero": 2,
+          "negative": 0,
+          "sign_test_p": 1.0
+        }
+      },
+      "heldout_plain[compare_cx]": {
+        "per_seed": [
+          1.42,
+          -1.52,
+          3.85
+        ],
+        "mean": 1.25,
+        "sd": 2.689,
+        "ci95": [
+          -5.43,
+          7.93
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 2,
+          "zero": 0,
+          "negative": 1,
+          "sign_test_p": 1.0
+        }
+      },
+      "non_conflict_yes[compare_cx]": {
+        "per_seed": [
+          2.85,
+          -6.74,
+          7.75
+        ],
+        "mean": 1.287,
+        "sd": 7.37,
+        "ci95": [
+          -17.024,
+          19.597
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 2,
+          "zero": 0,
+          "negative": 1,
+          "sign_test_p": 1.0
+        }
+      },
+      "non_conflict_no[compare_cx]": {
+        "per_seed": [
+          0.0,
+          0.74,
+          0.0
+        ],
+        "mean": 0.247,
+        "sd": 0.427,
+        "ci95": [
+          -0.815,
+          1.308
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 1,
+          "zero": 2,
+          "negative": 0,
+          "sign_test_p": 1.0
+        }
+      },
+      "trained_conflict_count_cs": {
+        "per_seed": [
+          -11.55,
+          -11.55,
+          -14.52
+        ],
+        "mean": -12.54,
+        "sd": 1.715,
+        "ci95": [
+          -16.8,
+          -8.28
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 0,
+          "zero": 0,
+          "negative": 3,
+          "sign_test_p": 0.25
+        }
+      },
+      "trained_conflict_all": {
+        "per_seed": [
+          -8.34,
+          -8.09,
+          -10.48
+        ],
+        "mean": -8.97,
+        "sd": 1.314,
+        "ci95": [
+          -12.234,
+          -5.706
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 0,
+          "zero": 0,
+          "negative": 3,
+          "sign_test_p": 0.25
+        }
+      },
+      "plain_seen": {
+        "per_seed": [
+          -2.2,
+          -4.13,
+          -4.2
+        ],
+        "mean": -3.51,
+        "sd": 1.135,
+        "ci95": [
+          -6.33,
+          -0.69
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 0,
+          "zero": 0,
+          "negative": 3,
+          "sign_test_p": 0.25
+        }
+      }
+    },
+    "sift_d030": {
+      "heldout_conflict[compare_cx]": {
+        "per_seed": [
+          -0.44,
+          0.0,
+          0.88
+        ],
+        "mean": 0.147,
+        "sd": 0.672,
+        "ci95": [
+          -1.523,
+          1.816
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 1,
+          "zero": 1,
+          "negative": 1,
+          "sign_test_p": 1.0
+        }
+      },
+      "heldout_plain[compare_cx]": {
+        "per_seed": [
+          1.73,
+          0.51,
+          1.31
+        ],
+        "mean": 1.183,
+        "sd": 0.62,
+        "ci95": [
+          -0.356,
+          2.723
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 3,
+          "zero": 0,
+          "negative": 0,
+          "sign_test_p": 0.25
+        }
+      },
+      "non_conflict_yes[compare_cx]": {
+        "per_seed": [
+          3.67,
+          1.02,
+          2.24
+        ],
+        "mean": 2.31,
+        "sd": 1.326,
+        "ci95": [
+          -0.985,
+          5.605
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 3,
+          "zero": 0,
+          "negative": 0,
+          "sign_test_p": 0.25
+        }
+      },
+      "non_conflict_no[compare_cx]": {
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 0,
+          "zero": 3,
+          "negative": 0,
+          "sign_test_p": null
+        }
+      },
+      "trained_conflict_count_cs": {
+        "per_seed": [
+          -1.65,
+          2.64,
+          2.31
+        ],
+        "mean": 1.1,
+        "sd": 2.387,
+        "ci95": [
+          -4.831,
+          7.031
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 2,
+          "zero": 0,
+          "negative": 1,
+          "sign_test_p": 1.0
+        }
+      },
+      "trained_conflict_all": {
+        "per_seed": [
+          -1.19,
+          1.91,
+          1.66
+        ],
+        "mean": 0.793,
+        "sd": 1.722,
+        "ci95": [
+          -3.485,
+          5.072
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 2,
+          "zero": 0,
+          "negative": 1,
+          "sign_test_p": 1.0
+        }
+      },
+      "plain_seen": {
+        "per_seed": [
+          -0.27,
+          0.87,
+          0.73
+        ],
+        "mean": 0.443,
+        "sd": 0.622,
+        "ci95": [
+          -1.101,
+          1.988
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 2,
+          "zero": 0,
+          "negative": 1,
+          "sign_test_p": 1.0
+        }
+      }
+    },
+    "loss_hard_mining_qwen": {
+      "heldout_conflict[compare_cx]": {
+        "per_seed": [
+          -0.88,
+          1.32,
+          1.33
+        ],
+        "mean": 0.59,
+        "sd": 1.273,
+        "ci95": [
+          -2.573,
+          3.753
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 2,
+          "zero": 0,
+          "negative": 1,
+          "sign_test_p": 1.0
+        }
+      },
+      "heldout_plain[compare_cx]": {
+        "per_seed": [
+          5.78,
+          0.81,
+          -0.41
+        ],
+        "mean": 2.06,
+        "sd": 3.279,
+        "ci95": [
+          -6.086,
+          10.206
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 2,
+          "zero": 0,
+          "negative": 1,
+          "sign_test_p": 1.0
+        }
+      },
+      "non_conflict_yes[compare_cx]": {
+        "per_seed": [
+          12.04,
+          1.02,
+          -1.43
+        ],
+        "mean": 3.877,
+        "sd": 7.175,
+        "ci95": [
+          -13.948,
+          21.702
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 2,
+          "zero": 0,
+          "negative": 1,
+          "sign_test_p": 1.0
+        }
+      },
+      "non_conflict_no[compare_cx]": {
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 0,
+          "zero": 3,
+          "negative": 0,
+          "sign_test_p": null
+        }
+      },
+      "trained_conflict_count_cs": {
+        "per_seed": [
+          -7.92,
+          -2.64,
+          -1.32
+        ],
+        "mean": -3.96,
+        "sd": 3.492,
+        "ci95": [
+          -12.636,
+          4.716
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 0,
+          "zero": 0,
+          "negative": 3,
+          "sign_test_p": 0.25
+        }
+      },
+      "trained_conflict_all": {
+        "per_seed": [
+          -5.72,
+          -1.9,
+          -0.96
+        ],
+        "mean": -2.86,
+        "sd": 2.521,
+        "ci95": [
+          -9.123,
+          3.403
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 0,
+          "zero": 0,
+          "negative": 3,
+          "sign_test_p": 0.25
+        }
+      },
+      "plain_seen": {
+        "per_seed": [
+          -1.2,
+          -0.87,
+          -0.53
+        ],
+        "mean": -0.867,
+        "sd": 0.335,
+        "ci95": [
+          -1.699,
+          -0.034
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 0,
+          "zero": 0,
+          "negative": 3,
+          "sign_test_p": 0.25
+        }
+      }
+    }
+  },
+  "guard_flags": {
+    "loss_hard_mining": {
+      "seen_plain_within_guard": false,
+      "non_conflict_yes_within_guard[compare_cx]": true
+    },
+    "sift_d030": {
+      "seen_plain_within_guard": true,
+      "non_conflict_yes_within_guard[compare_cx]": true
+    },
+    "loss_hard_mining_qwen": {
+      "seen_plain_within_guard": true,
+      "non_conflict_yes_within_guard[compare_cx]": true
+    }
+  },
+  "frozen_model": {
+    "trained_conflict_count_cs": 54.79,
+    "trained_conflict_all": 66.67,
+    "plain_seen": 83.93,
+    "heldout_conflict[compare_cx]": 99.12,
+    "heldout_plain[compare_cx]": 77.18,
+    "non_conflict_yes[compare_cx]": 54.69,
+    "non_conflict_no[compare_cx]": 99.63
+  },
+  "training": {
+    "matched_random": {
+      "realised_d1_pct_all": [
+        5.0,
+        6.75,
+        4.5
+      ],
+      "loss_last10": [
+        0.038,
+        0.0968,
+        0.0482
+      ]
+    },
+    "loss_hard_mining": {
+      "realised_d1_pct_all": [
+        13.25,
+        13.75,
+        12.75
+      ],
+      "loss_last10": [
+        0.0303,
+        0.0475,
+        0.1325
+      ]
+    },
+    "sift_d030": {
+      "realised_d1_pct_all": [
+        18.0,
+        18.0,
+        18.0
+      ],
+      "loss_last10": [
+        0.0664,
+        0.0579,
+        0.0809
+      ]
+    },
+    "loss_hard_mining_qwen": {
+      "realised_d1_pct_all": [
+        23.5,
+        23.75,
+        21.5
+      ],
+      "loss_last10": [
+        0.0352,
+        0.1016,
+        0.1348
+      ]
+    }
+  },
+  "selection_report": null,
+  "repeatability_vs_stage6c": null,
+  "caveats": [
+    "3 seeds per arm (2 df): intervals are very wide; exploratory, no pass/fail",
+    "loss_hard_mining uses SmolVLM2's own frozen pool losses; loss_hard_mining_qwen uses Qwen's (the Stage 8b set)",
+    "resolution 384 px (Qwen runs used 224): no cross-model comparison of accuracy levels",
+    "compare_cx conflict items are all intended 'no' and frozen SmolVLM2 has a 'no' bias (Stage 8c report): read it with non-conflict yes"
+  ],
+  "dry_run": false
+}

@@ -1,0 +1,48 @@
+{
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS (Stage 9s: SmolVLM2 exploratory selector run)",
+  "config": {
+    "args": {
+      "cmd": "all",
+      "dry_run": "False",
+      "dtype": "auto",
+      "load_4bit": "False",
+      "out": "/kaggle/working/stage9s_results",
+      "skip_version_check": "False"
+    },
+    "stage9s": {
+      "active": true,
+      "arms": [
+        "matched_random",
+        "loss_hard_mining",
+        "sift_d030",
+        "loss_hard_mining_qwen"
+      ],
+      "baseline": "matched_random",
+      "batch_size": 4,
+      "dtype": "fp16",
+      "epochs": 1,
+      "eval_batch_size": 8,
+      "held_out_templates": [
+        "compare_cx"
+      ],
+      "lora_r": 16,
+      "lr": 5e-05,
+      "resolution": 384,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "seen_guard_points": 2.0,
+      "yes_guard_points": 1.0
+    }
+  },
+  "fingerprint": "4614dddf684f8120",
+  "git": {
+    "commit": "dc0a73865d2611ec290dc7ede83d3084ad58f124",
+    "dirty": false
+  },
+  "python": "3.13.16",
+  "stage": "9s-smolvlm",
+  "written_utc": "2026-12-15T14:29:04+00:00"
+}
