@@ -1,0 +1,50 @@
+{
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS (Stage 10a: training-length sweep, SmolVLM2)",
+  "config": {
+    "args": {
+      "cmd": "all",
+      "dry_run": "False",
+      "dtype": "auto",
+      "load_4bit": "False",
+      "out": "/kaggle/working/stage10a_results",
+      "skip_version_check": "False"
+    },
+    "stage10a": {
+      "active": true,
+      "arms": [
+        "d0_only",
+        "matched_random",
+        "sift_d030"
+      ],
+      "baseline": "matched_random",
+      "batch_size": 4,
+      "dtype": "fp16",
+      "epochs_list": [
+        1,
+        4
+      ],
+      "eval_batch_size": 8,
+      "held_out_templates": [
+        "compare_cx"
+      ],
+      "lora_r": 16,
+      "lr": 5e-05,
+      "resolution": 384,
+      "rule_harm_points": 2.0,
+      "rule_min_seeds_b": 2,
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "fingerprint": "29fd034a92b559dc",
+  "git": {
+    "commit": "546cef6505972fa22544b524dce131514e8213e8",
+    "dirty": false
+  },
+  "python": "3.13.16",
+  "stage": "10a-length",
+  "written_utc": "2026-12-15T19:36:52+00:00"
+}
