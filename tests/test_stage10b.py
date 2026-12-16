@@ -223,3 +223,10 @@ def test_job_gates_before_the_gpu_seeds_before_lora_and_passes_epochs():
     args = type("A", (), {"dry_run": True})()
     a1, a2 = m.fingerprint(CFG, args), m.fingerprint({**CFG, "epochs_list": [1, 3]}, args)
     assert a1 != a2 and a1 == m.fingerprint({**CFG, "active": True}, args)
+
+
+def test_cell_is_pinned_to_one_full_commit():
+    t = (ROOT / "kaggle" / "STAGE10B_CELL.md").read_text()
+    c = re.findall(r"^C=([0-9a-f]{40})$", t, re.M)
+    assert len(c) == 1 and "git checkout -q -f $C" in t and "reset --hard" not in t and "DO NOT RUN" not in t
+    assert "python colab/stage10b_planted.py all --out $O" in t and "python -m zipfile -c stage10b_results.zip" in t
