@@ -1,0 +1,37 @@
+{
+  "stage": "10b-tint",
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS (Stage 10b: planted tint shortcut, SmolVLM2)",
+  "stage6_manifest_sha256": "fb1371131177e1baaca4c7090d36cd1a0f7533520ecb7335af968c285b23c8a0",
+  "config_sha256": {
+    "stage10b": "80653a17e03d056cf021f4bfbe81a22e2d16038189a8803fa7b64decd07481d3",
+    "dev": "7815fbe19e826a852f8e7d9b212c4e9ef19a7dfd2691e3f41539d43039df7fa3",
+    "generator": "372ed56b10ce753513b2587ec0b718796ac8e14b51df6ce002c1b2f6c9957456",
+    "selection": "374a9284d955c3dfb63027cb4b3b845b3c8c4cf13c46cd48a136d24f495cebc6"
+  },
+  "files_sha256": {
+    "eval_tint": "f924080810b6c43b738fee41c136ff8ead82c50bc74260c76b47d4588ecddaf7",
+    "pool_tint": "38d9e07527c4cd5782420689191171aa427d813579b8c87f5c9d912709fdac7a",
+    "selection_seed0": "d170f343b0c9e9b37c9f31c1039c91f36c591ce315cfa11da5ce9907e402e412",
+    "selection_seed1": "bedc7025c83cf7af6f9b789d484fb89dc3abca70e4736cdeab3a730247ed9762",
+    "selection_seed2": "42b479ef4c979e560f750e31388254b86c600eb758bae28e74d937a7f5f17fd2"
+  },
+  "counts": {
+    "pool_questions": 4000,
+    "pool_d1": 200,
+    "d1_supply": {
+      "yes": {
+        "d1_available": 99,
+        "d1_taken": 30,
+        "multiple": 3.3
+      },
+      "no": {
+        "d1_available": 101,
+        "d1_taken": 30,
+        "multiple": 3.37
+      }
+    },
+    "tinted_eval_items": 1000,
+    "selected_pool_images": 1472,
+    "label_audit_mismatches": 0
+  }
+}

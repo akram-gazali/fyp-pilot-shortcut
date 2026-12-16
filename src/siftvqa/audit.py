@@ -17,7 +17,7 @@ from .scene import BACKGROUND, COLOR_RGB
 _RGB_TO_COLOR = {v: k for k, v in COLOR_RGB.items()}
 
 
-def objects_from_pixels(img):
+def objects_from_pixels(img, background=BACKGROUND):
     a = np.asarray(img.convert("RGB"))
     H, W, _ = a.shape
     seen = np.zeros((H, W), bool)
@@ -45,7 +45,7 @@ def objects_from_pixels(img):
     known = np.zeros((H, W), bool)
     for rgb in _RGB_TO_COLOR:
         known |= np.all(a == np.array(rgb), axis=2)
-    stray = int(np.sum(~known & ~np.all(a == np.array(BACKGROUND), axis=2)))
+    stray = int(np.sum(~known & ~np.all(a == np.array(background), axis=2)))
     return found, stray
 
 
@@ -73,10 +73,10 @@ def answer_from_params(template, params, objs):
     raise ValueError(template)
 
 
-def audit_scene(img, scene, questions):
+def audit_scene(img, scene, questions, background=BACKGROUND):
     """Return a list of mismatch descriptions (empty = all labels verified)."""
     problems = []
-    objs, stray = objects_from_pixels(img)
+    objs, stray = objects_from_pixels(img, background)
     if stray:
         problems.append(f"{stray} stray pixels of unknown colour")
     key = lambda o: (o["color"], o["shape"])

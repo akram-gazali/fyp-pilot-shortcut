@@ -1,0 +1,28 @@
+# Stage 10b (PROTOCOL.md "Stage 10b (dev): planted shortcut"): a background tint tied to the yes/no answer, SmolVLM2. DEV / PILOT ONLY.
+# Stays false until the owner's approval is recorded in PROTOCOL.md; a real run is refused while it is false.
+active: false
+seed_namespace: tint10b                  # own seed namespace; own manifest data/manifests/stage10b_manifest.json
+template: compare_shape                  # the protocol's template-choice rule applied to the frozen accuracies below (checked by the build script)
+candidates: [exists_cs, compare_shape]   # yes/no templates of the dev pool
+frozen_plain_by_template: {exists_cs: 99.4, compare_shape: 88.2}   # Stage 9s frozen.json (sha256 b02da416...a5d), untinted dev eval scenes, 500 items each
+template_range: [60.0, 90.0]
+template_target: 75.0
+n_pool_questions: 4000                   # tinted compare_shape pool, one question per new scene
+aligned_rate: 0.95                       # share of items whose tint matches the answer
+tint_by_answer: {"yes": [200, 225, 255], "no": [255, 225, 200]}      # quoted: unquoted yes/no are booleans in YAML
+n_tinted_examples: 200                   # of the 400 examples; 100 yes / 100 no in every arm
+d1_per_answer_sift: 30                   # sift_d030: 60 of the 200 are d=1
+n_shared: {count_cs: 100, exists_cs_yes: 50, exists_cs_no: 50}     # untinted, identical for every arm of a seed (from pool_r95)
+min_d1_supply_multiple: 2.0
+arms: [d0_only, matched_random, sift_d030]
+baseline: matched_random
+seeds: [0, 1, 2]
+epochs_list: [1, 4]
+batch_size: 4
+lr: 0.00005
+lora_r: 16
+eval_batch_size: 8
+resolution: 384
+dtype: fp16
+rule_gap_points: 5.0                     # next-step rule (1): matched_random cue gap >= 5.0 in every seed at the longest length
+rule_min_seeds_sift: 2                   # next-step rule (2): sift minus matched_random on cue-conflict accuracy > 0 in at least 2 seeds

@@ -61,9 +61,14 @@ def sample_scene(cfg, rng, scene_id):
     return {"scene_id": scene_id, "image_size": W, "objects": objs}
 
 
-def render(scene):
+# Stage 10b (dev): background tints for the planted cue. The tint is an OPTION of render(); the default is the untinted background, so every
+# earlier image is byte-identical.
+TINT_BY_ANSWER = {"yes": (200, 225, 255), "no": (255, 225, 200)}
+
+
+def render(scene, background=BACKGROUND):
     W = scene["image_size"]
-    img = Image.new("RGB", (W, W), BACKGROUND)
+    img = Image.new("RGB", (W, W), background)
     d = ImageDraw.Draw(img)
     for o in scene["objects"]:
         x, y, s = o["x"], o["y"], o["size"]
