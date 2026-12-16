@@ -204,6 +204,7 @@ def test_config_matches_the_protocol_and_stage10a_settings():
     sec = t[t.index("# Stage 10b (dev)"):]
     assert "at least 5.0 points in all 3 seeds" in sec and "(200, 225, 255)" in sec and "(255, 225, 200)" in sec and "18 runs plus the frozen model" in sec
     assert "Change recorded before any code, data or run" in sec and "tint10b" in sec
+    assert CFG["active"] is True and "ACTIVE from 2026-12-16, approved by the owner" in sec
 
 
 def test_committed_manifest_records_the_pool_and_eval_counts():

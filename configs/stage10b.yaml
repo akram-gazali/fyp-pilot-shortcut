@@ -1,6 +1,6 @@
 # Stage 10b (PROTOCOL.md "Stage 10b (dev): planted shortcut"): a background tint tied to the yes/no answer, SmolVLM2. DEV / PILOT ONLY.
-# Stays false until the owner's approval is recorded in PROTOCOL.md; a real run is refused while it is false.
-active: false
+# ACTIVE from 2026-12-16 (owner approval, PROTOCOL.md); a real run is refused while this is false.
+active: true
 seed_namespace: tint10b                  # own seed namespace; own manifest data/manifests/stage10b_manifest.json
 template: compare_shape                  # the protocol's template-choice rule applied to the frozen accuracies below (checked by the build script)
 candidates: [exists_cs, compare_shape]   # yes/no templates of the dev pool
