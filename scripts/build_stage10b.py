@@ -54,7 +54,7 @@ def main():
     pool95, ev_rows = read_jsonl(bd.DEV / "pool_r95.jsonl"), read_jsonl(bd.DEV / "eval.jsonl")
 
     forbidden = main_scene_hashes(gcfg)
-    dev_scenes(gcfg, dcfg["seed_namespace"], "pool", dcfg["n_pool_scenes"], forbidden)          # their hashes join `forbidden`
+    pool_scenes, _ = dev_scenes(gcfg, dcfg["seed_namespace"], "pool", dcfg["n_pool_scenes"], forbidden)          # their hashes join `forbidden`
     ev_scenes, _ = dev_scenes(gcfg, dcfg["seed_namespace"], "eval", dcfg["n_eval_scenes"], forbidden)
     scenes = tint_scenes(gcfg, cfg["seed_namespace"], cfg["n_pool_questions"], forbidden)
     rows = [make_question(sc, chosen, gcfg, make_rng(cfg["seed_namespace"], "q", sc["scene_id"]), f"{sc['scene_id']}_{chosen}", []) for sc in scenes]
@@ -68,12 +68,13 @@ def main():
     files = {"pool_tint": OUT / "pool_tint.jsonl", "eval_tint": OUT / "eval_tint.jsonl"}
     bd.write_jsonl(files["pool_tint"], pool)
     bd.write_jsonl(files["eval_tint"], ev_t)
-    sel_report, wanted = {}, {}
+    sel_report, wanted, shared_ids = {}, {}, set()
     for seed in cfg["seeds"]:
         sel = select_tinted(pool, seed, cfg, scfg["n_objects_buckets"])
         sel["shared"] = select_shared(pool95, seed, cfg)
         files[f"selection_seed{seed}"] = OUT / f"selection_seed{seed}.json"
         files[f"selection_seed{seed}"].write_text(json.dumps(sel))
+        shared_ids.update(sel["shared"])
         sel_report[seed] = {a: {"n": len(ids), "d1": sum(by_id[i]["d"] for i in ids), "yes": sum(by_id[i]["answer"] == "yes" for i in ids)}
                             for a, ids in sel.items() if a != "shared"}
         wanted.update({i: by_id[i] for a, ids in sel.items() if a != "shared" for i in ids})
@@ -98,6 +99,16 @@ def main():
             n_rendered += 1
         if not args.no_audit:
             bad += audit_scene(img, sc, [base_by_qid[r["base_qid"]]], background=bg)
+    # the shared untinted examples are drawn from the whole pool_r95, but build_dev renders only the scenes earlier stages selected (run 1 crashed on
+    # 115 missing images): render the missing ones here, plain background, same file names as build_dev. Images only: no manifest hash involved.
+    pool95_by_qid = {r["qid"]: r for r in pool95}
+    pool_sc = {sc["scene_id"]: sc for sc in pool_scenes}
+    need = sorted({pool95_by_qid[q]["scene_id"] for q in shared_ids} - {p.stem for p in (bd.DEV / "images").glob("*.png")}) if (bd.DEV / "images").exists() \
+        else sorted({pool95_by_qid[q]["scene_id"] for q in shared_ids})
+    q_by_scene = {}
+    for q in shared_ids:
+        q_by_scene.setdefault(pool95_by_qid[q]["scene_id"], []).append(pool95_by_qid[q])
+    bad += bd.render_images([pool_sc[i] for i in need], q_by_scene, audit=not args.no_audit)
     if bad:
         sys.exit(f"label audit failed on {len(bad)} items, e.g. {bad[:3]}")
 
@@ -114,7 +125,7 @@ def main():
             sys.exit(f"tinted data differs from the committed manifest: {differ}")
     else:
         write_json_atomic(MANIFEST, manifest)
-    print(json.dumps({**manifest["counts"], "images_rendered_this_run": n_rendered, "selected": sel_report}), flush=True)
+    print(json.dumps({**manifest["counts"], "images_rendered_this_run": n_rendered, "shared_images_rendered": len(need), "selected": sel_report}), flush=True)
 
 
 if __name__ == "__main__":

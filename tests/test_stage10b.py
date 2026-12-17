@@ -230,3 +230,42 @@ def test_cell_is_pinned_to_one_full_commit():
     c = re.findall(r"^C=([0-9a-f]{40})$", t, re.M)
     assert len(c) == 1 and "git checkout -q -f $C" in t and "reset --hard" not in t and "DO NOT RUN" not in t
     assert "python colab/stage10b_planted.py all --out $O" in t and "python -m zipfile -c stage10b_results.zip" in t
+
+
+# ---------------------------------------------------------------- the Kaggle condition: a clean data directory (run 1 crashed here)
+def _clean_copy(tmp_path):
+    """The repo as Kaggle has it after `git checkout`: code, configs and committed manifests, but NO images and no earlier build outputs."""
+    import shutil
+    dst = tmp_path / "repo"
+    for d in ("src", "scripts", "configs", "colab"):
+        shutil.copytree(ROOT / d, dst / d, ignore=shutil.ignore_patterns("__pycache__", "*.egg-info"))
+    shutil.copytree(ROOT / "data" / "manifests", dst / "data" / "manifests")
+    return dst
+
+
+def _job(dst, *args):
+    import os
+    import subprocess
+    import sys
+    env = {**os.environ, "PYTHONPATH": str(dst / "src")}
+    return subprocess.run([sys.executable, str(dst / "colab" / "stage10b_planted.py"), *args, "--dry-run", "--out", str(dst / "out")],
+                          cwd=dst, env=env, capture_output=True, text=True)
+
+
+@pytest.mark.slow
+def test_prepare_from_a_clean_data_directory_renders_every_training_and_eval_image(tmp_path):
+    dst = _clean_copy(tmp_path)
+    before = {p.name: p.read_bytes() for p in (dst / "data" / "manifests").glob("*.json")}
+    r = _job(dst, "prepare")
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+    assert "hash match with committed Stage 10b manifest: True" in r.stdout and "all present" in r.stdout
+    assert {p.name: p.read_bytes() for p in (dst / "data" / "manifests").glob("*.json")} == before        # no manifest changed
+    for seed in (0, 1, 2):
+        sel = json.loads((dst / "data" / "dev" / "stage10b" / f"selection_seed{seed}.json").read_text())
+        pool = {json.loads(line)["qid"]: json.loads(line) for line in open(dst / "data" / "dev" / "pool_r95.jsonl")}
+        assert all((dst / "data" / "dev" / "images" / f"{pool[q]['scene_id']}.png").exists() for q in sel["shared"])
+    # a missing image must stop the job before any model code, with its own message
+    victim = next((dst / "data" / "dev" / "images").glob("*.png"))
+    victim.unlink()
+    r2 = _job(dst, "check")
+    assert r2.returncode != 0 and "missing" in (r2.stdout + r2.stderr)

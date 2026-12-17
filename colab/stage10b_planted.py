@@ -50,7 +50,7 @@ def config():
 
 def fingerprint(cfg, args):
     blob = json.dumps({"manifests": [json.loads(p.read_text())["files_sha256"] for p in (s6.MANIFEST, MANIFEST)],
-                       "cfg": {k: v for k, v in cfg.items() if k != "active"}, "model": [MODEL_ID, REVISION, RES], "dry": args.dry_run}, sort_keys=True)
+                       "cfg": {k: v for k, v in cfg.items() if k != "active"}, "model": [MODEL_ID, REVISION, RES], "dry": args.dry_run, "job_rev": 2}, sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()[:16]
 
 
@@ -63,6 +63,26 @@ def cmd_prepare(args):
         t0 = time.time()
         subprocess.run([sys.executable, *cmd], cwd=ROOT, check=True)
         print(f"{cmd[0]}: {time.time() - t0:.0f} s", flush=True)
+    check_images(config())
+
+
+def check_images(cfg):
+    """Every training image of every arm and seed (also hash-checks each selection file) and every eval image must exist: stops BEFORE any GPU work.
+    The epoch count does not change the image set, so arm x seed covers every arm x length x seed run."""
+    ev = load_eval(cfg)[2]
+    missing = [str(i["path"]) for i in ev if not Path(i["path"]).exists()]
+    train = set()
+    for seed in cfg["seeds"]:
+        for arm in cfg["arms"]:
+            try:
+                rows = training_rows(cfg, arm, seed)[0]
+            except AssertionError as e:
+                sys.exit(f"STOP: {str(e)[:300]}")
+            train |= {r["image_path"] for r in rows}
+    missing += [str(p) for p in train if not Path(p).exists()]
+    if missing:
+        sys.exit(f"STOP: {len(missing)} images missing before the GPU work, e.g. {sorted(missing)[:3]}; run `prepare`")
+    print(f"image check: {len(train)} distinct training images, {len(ev)} eval images, all present", flush=True)
 
 
 def load_eval(cfg):
@@ -145,7 +165,7 @@ def analyse(out):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["prepare", "run", "analyse", "all"])
+    ap.add_argument("cmd", choices=["prepare", "check", "run", "analyse", "all"])
     ap.add_argument("--out", default=DEFAULT_OUT)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--skip-version-check", action="store_true")
@@ -162,7 +182,10 @@ def main():
         s4.require_gpu(args)
     if args.cmd in ("prepare", "all"):
         cmd_prepare(args)
+    if args.cmd == "check":
+        check_images(cfg)
     if args.cmd in ("run", "all"):
+        check_images(cfg)
         ev = load_eval(cfg)
         missing = [i["key"] for i in ev[2] if not Path(i["path"]).exists()]
         assert not missing, f"{len(missing)} eval images missing; run `prepare` first"
