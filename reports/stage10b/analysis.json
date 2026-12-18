@@ -1,0 +1,1172 @@
+{
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS (Stage 10b: planted tint shortcut, SmolVLM2)",
+  "baseline": "matched_random",
+  "arms": [
+    "d0_only",
+    "matched_random",
+    "sift_d030"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": [
+    1,
+    4
+  ],
+  "template": "compare_shape",
+  "metrics": {
+    "cue_conflict": "cue-conflict accuracy (tint disagrees with the answer), tinted compare_shape",
+    "cue_aligned": "cue-aligned accuracy (tint agrees with the answer), tinted compare_shape",
+    "gap": "cue gap (aligned minus conflict)",
+    "plain_count_cs": "plain accuracy, untinted count_cs (guard)",
+    "plain_exists_cs": "plain accuracy, untinted exists_cs (guard)",
+    "plain_compare_shape": "plain accuracy, untinted compare_shape",
+    "loss_last10": "final training loss (mean of the last 10 steps)"
+  },
+  "config": {
+    "batch_size": 4,
+    "lr": 5e-05,
+    "lora_r": 16,
+    "resolution": 384
+  },
+  "per_arm": {
+    "cue_conflict": {
+      "d0_only": {
+        "1": {
+          "per_seed": [
+            97.4,
+            96.6,
+            96.6
+          ],
+          "mean": 96.867,
+          "sd": 0.462
+        },
+        "4": {
+          "per_seed": [
+            98.8,
+            98.6,
+            98.6
+          ],
+          "mean": 98.667,
+          "sd": 0.115
+        }
+      },
+      "matched_random": {
+        "1": {
+          "per_seed": [
+            97.2,
+            98.2,
+            97.4
+          ],
+          "mean": 97.6,
+          "sd": 0.529
+        },
+        "4": {
+          "per_seed": [
+            94.2,
+            98.8,
+            98.0
+          ],
+          "mean": 97.0,
+          "sd": 2.458
+        }
+      },
+      "sift_d030": {
+        "1": {
+          "per_seed": [
+            97.2,
+            98.6,
+            97.6
+          ],
+          "mean": 97.8,
+          "sd": 0.721
+        },
+        "4": {
+          "per_seed": [
+            99.6,
+            99.2,
+            99.8
+          ],
+          "mean": 99.533,
+          "sd": 0.306
+        }
+      }
+    },
+    "cue_aligned": {
+      "d0_only": {
+        "1": {
+          "per_seed": [
+            97.8,
+            96.6,
+            97.0
+          ],
+          "mean": 97.133,
+          "sd": 0.611
+        },
+        "4": {
+          "per_seed": [
+            99.2,
+            99.0,
+            99.4
+          ],
+          "mean": 99.2,
+          "sd": 0.2
+        }
+      },
+      "matched_random": {
+        "1": {
+          "per_seed": [
+            97.8,
+            98.4,
+            97.8
+          ],
+          "mean": 98.0,
+          "sd": 0.346
+        },
+        "4": {
+          "per_seed": [
+            95.2,
+            99.0,
+            98.8
+          ],
+          "mean": 97.667,
+          "sd": 2.139
+        }
+      },
+      "sift_d030": {
+        "1": {
+          "per_seed": [
+            98.0,
+            99.0,
+            97.8
+          ],
+          "mean": 98.267,
+          "sd": 0.643
+        },
+        "4": {
+          "per_seed": [
+            99.6,
+            99.4,
+            99.8
+          ],
+          "mean": 99.6,
+          "sd": 0.2
+        }
+      }
+    },
+    "gap": {
+      "d0_only": {
+        "1": {
+          "per_seed": [
+            0.4,
+            0.0,
+            0.4
+          ],
+          "mean": 0.267,
+          "sd": 0.231
+        },
+        "4": {
+          "per_seed": [
+            0.4,
+            0.4,
+            0.8
+          ],
+          "mean": 0.533,
+          "sd": 0.231
+        }
+      },
+      "matched_random": {
+        "1": {
+          "per_seed": [
+            0.6,
+            0.2,
+            0.4
+          ],
+          "mean": 0.4,
+          "sd": 0.2
+        },
+        "4": {
+          "per_seed": [
+            1.0,
+            0.2,
+            0.8
+          ],
+          "mean": 0.667,
+          "sd": 0.416
+        }
+      },
+      "sift_d030": {
+        "1": {
+          "per_seed": [
+            0.8,
+            0.4,
+            0.2
+          ],
+          "mean": 0.467,
+          "sd": 0.306
+        },
+        "4": {
+          "per_seed": [
+            0.0,
+            0.2,
+            0.0
+          ],
+          "mean": 0.067,
+          "sd": 0.115
+        }
+      }
+    },
+    "plain_count_cs": {
+      "d0_only": {
+        "1": {
+          "per_seed": [
+            84.4,
+            86.2,
+            80.8
+          ],
+          "mean": 83.8,
+          "sd": 2.75
+        },
+        "4": {
+          "per_seed": [
+            87.4,
+            88.6,
+            88.2
+          ],
+          "mean": 88.067,
+          "sd": 0.611
+        }
+      },
+      "matched_random": {
+        "1": {
+          "per_seed": [
+            84.0,
+            86.2,
+            82.8
+          ],
+          "mean": 84.333,
+          "sd": 1.724
+        },
+        "4": {
+          "per_seed": [
+            87.2,
+            88.6,
+            90.8
+          ],
+          "mean": 88.867,
+          "sd": 1.815
+        }
+      },
+      "sift_d030": {
+        "1": {
+          "per_seed": [
+            82.8,
+            86.6,
+            83.0
+          ],
+          "mean": 84.133,
+          "sd": 2.139
+        },
+        "4": {
+          "per_seed": [
+            87.0,
+            87.4,
+            89.6
+          ],
+          "mean": 88.0,
+          "sd": 1.4
+        }
+      }
+    },
+    "plain_exists_cs": {
+      "d0_only": {
+        "1": {
+          "per_seed": [
+            99.4,
+            99.2,
+            99.6
+          ],
+          "mean": 99.4,
+          "sd": 0.2
+        },
+        "4": {
+          "per_seed": [
+            99.6,
+            99.0,
+            99.0
+          ],
+          "mean": 99.2,
+          "sd": 0.346
+        }
+      },
+      "matched_random": {
+        "1": {
+          "per_seed": [
+            99.4,
+            99.4,
+            99.6
+          ],
+          "mean": 99.467,
+          "sd": 0.115
+        },
+        "4": {
+          "per_seed": [
+            99.4,
+            98.8,
+            99.6
+          ],
+          "mean": 99.267,
+          "sd": 0.416
+        }
+      },
+      "sift_d030": {
+        "1": {
+          "per_seed": [
+            99.2,
+            99.4,
+            99.6
+          ],
+          "mean": 99.4,
+          "sd": 0.2
+        },
+        "4": {
+          "per_seed": [
+            99.6,
+            98.6,
+            99.6
+          ],
+          "mean": 99.267,
+          "sd": 0.577
+        }
+      }
+    },
+    "plain_compare_shape": {
+      "d0_only": {
+        "1": {
+          "per_seed": [
+            97.8,
+            96.2,
+            96.8
+          ],
+          "mean": 96.933,
+          "sd": 0.808
+        },
+        "4": {
+          "per_seed": [
+            98.6,
+            98.2,
+            99.2
+          ],
+          "mean": 98.667,
+          "sd": 0.503
+        }
+      },
+      "matched_random": {
+        "1": {
+          "per_seed": [
+            97.4,
+            98.4,
+            97.6
+          ],
+          "mean": 97.8,
+          "sd": 0.529
+        },
+        "4": {
+          "per_seed": [
+            94.4,
+            98.8,
+            98.4
+          ],
+          "mean": 97.2,
+          "sd": 2.433
+        }
+      },
+      "sift_d030": {
+        "1": {
+          "per_seed": [
+            97.4,
+            98.6,
+            98.2
+          ],
+          "mean": 98.067,
+          "sd": 0.611
+        },
+        "4": {
+          "per_seed": [
+            99.6,
+            99.2,
+            99.8
+          ],
+          "mean": 99.533,
+          "sd": 0.306
+        }
+      }
+    },
+    "loss_last10": {
+      "d0_only": {
+        "1": {
+          "per_seed": [
+            0.0619,
+            0.0635,
+            0.1161
+          ],
+          "mean": 0.081,
+          "sd": 0.031
+        },
+        "4": {
+          "per_seed": [
+            0.0008,
+            0.0041,
+            0.0025
+          ],
+          "mean": 0.002,
+          "sd": 0.002
+        }
+      },
+      "matched_random": {
+        "1": {
+          "per_seed": [
+            0.0633,
+            0.0392,
+            0.0937
+          ],
+          "mean": 0.065,
+          "sd": 0.027
+        },
+        "4": {
+          "per_seed": [
+            0.0065,
+            0.0034,
+            0.0125
+          ],
+          "mean": 0.007,
+          "sd": 0.005
+        }
+      },
+      "sift_d030": {
+        "1": {
+          "per_seed": [
+            0.0737,
+            0.0355,
+            0.0782
+          ],
+          "mean": 0.062,
+          "sd": 0.023
+        },
+        "4": {
+          "per_seed": [
+            0.0017,
+            0.0036,
+            0.0034
+          ],
+          "mean": 0.003,
+          "sd": 0.001
+        }
+      }
+    }
+  },
+  "frozen_model": {
+    "cue_conflict": 84.4,
+    "cue_aligned": 86.6,
+    "gap": 2.2,
+    "plain_count_cs": 64.2,
+    "plain_exists_cs": 99.4,
+    "plain_compare_shape": 88.2,
+    "loss_last10": null
+  },
+  "minus_baseline": {
+    "d0_only": {
+      "1": {
+        "cue_conflict": {
+          "per_seed": [
+            0.2,
+            -1.6,
+            -0.8
+          ],
+          "mean": -0.733,
+          "sd": 0.902,
+          "ci95": [
+            -2.974,
+            1.507
+          ],
+          "df": 2,
+          "signs": {
+            "positive": 1,
+            "zero": 0,
+            "negative": 2,
+            "sign_test_p": 1.0
+          }
+        },
+        "cue_aligned": {
+          "per_seed": [
+            0.0,
+            -1.8,
+            -0.8
+          ],
+          "mean": -0.867,
+          "sd": 0.902,
+          "ci95": [
+            -3.107,
+            1.374
+          ],
+          "df": 2,
+          "signs": {
+            "positive": 0,
+            "zero": 1,
+            "negative": 2,
+            "sign_test_p": 0.5
+          }
+        },
+        "gap": {
+          "per_seed": [
+            -0.2,
+            -0.2,
+            0.0
+          ],
+          "mean": -0.133,
+          "sd": 0.115,
+          "ci95": [
+            -0.42,
+            0.154
+          ],
+          "df": 2,
+          "signs": {
+            "positive": 0,
+            "zero": 1,
+            "negative": 2,
+            "sign_test_p": 0.5
+          }
+        },
+        "plain_count_cs": {
+          "per_seed": [
+            0.4,
+            0.0,
+            -2.0
+          ],
+          "mean": -0.533,
+          "sd": 1.286,
+          "ci95": [
+            -3.728,
+            2.661
+          ],
+          "df": 2,
+          "signs": {
+            "positive": 1,
+            "zero": 1,
+            "negative": 1,
+            "sign_test_p": 1.0
+          }
+        },
+        "plain_exists_cs": {
+          "per_seed": [
+            0.0,
+            -0.2,
+            0.0
+          ],
+          "mean": -0.067,
+          "sd": 0.115,
+          "ci95": [
+            -0.354,
+            0.22
+          ],
+          "df": 2,
+          "signs": {
+            "positive": 0,
+            "zero": 2,
+            "negative": 1,
+            "sign_test_p": 1.0
+          }
+        },
+        "plain_compare_shape": {
+          "per_seed": [
+            0.4,
+            -2.2,
+            -0.8
+          ],
+          "mean": -0.867,
+          "sd": 1.301,
+          "ci95": [
+            -4.099,
+            2.366
+          ],
+          "df": 2,
+          "signs": {
+            "positive": 1,
+            "zero": 0,
+            "negative": 2,
+            "sign_test_p": 1.0
+          }
+        }
+      },
+      "4": {
+        "cue_conflict": {
+          "per_seed": [
+            4.6,
+            -0.2,
+            0.6
+          ],
+          "mean": 1.667,
+          "sd": 2.572,
+          "ci95": [
+            -4.722,
+            8.055
+          ],
+          "df": 2,
+          "signs": {
+            "positive": 2,
+            "zero": 0,
+            "negative": 1,
+            "sign_test_p": 1.0
+          }
+        },
+        "cue_aligned": {
+          "per_seed": [
+            4.0,
+            0.0,
+            0.6
+          ],
+          "mean": 1.533,
+          "sd": 2.157,
+          "ci95": [
+            -3.826,
+            6.892
+          ],
+          "df": 2,
+          "signs": {
+            "positive": 2,
+            "zero": 1,
+            "negative": 0,
+            "sign_test_p": 0.5
+          }
+        },
+        "gap": {
+          "per_seed": [
+            -0.6,
+            0.2,
+            0.0
+          ],
+          "mean": -0.133,
+          "sd": 0.416,
+          "ci95": [
+            -1.168,
+            0.901
+          ],
+          "df": 2,
+          "signs": {
+            "positive": 1,
+            "zero": 1,
+            "negative": 1,
+            "sign_test_p": 1.0
+          }
+        },
+        "plain_count_cs": {
+          "per_seed": [
+            0.2,
+            0.0,
+            -2.6
+          ],
+          "mean": -0.8,
+          "sd": 1.562,
+          "ci95": [
+            -4.681,
+            3.081
+          ],
+          "df": 2,
+          "signs": {
+            "positive": 1,
+            "zero": 1,
+            "negative": 1,
+            "sign_test_p": 1.0
+          }
+        },
+        "plain_exists_cs": {
+          "per_seed": [
+            0.2,
+            0.2,
+            -0.6
+          ],
+          "mean": -0.067,
+          "sd": 0.462,
+          "ci95": [
+            -1.214,
+            1.081
+          ],
+          "df": 2,
+          "signs": {
+            "positive": 2,
+            "zero": 0,
+            "negative": 1,
+            "sign_test_p": 1.0
+          }
+        },
+        "plain_compare_shape": {
+          "per_seed": [
+            4.2,
+            -0.6,
+            0.8
+          ],
+          "mean": 1.467,
+          "sd": 2.468,
+          "ci95": [
+            -4.666,
+            7.599
+          ],
+          "df": 2,
+          "signs": {
+            "positive": 2,
+            "zero": 0,
+            "negative": 1,
+            "sign_test_p": 1.0
+          }
+        }
+      }
+    },
+    "sift_d030": {
+      "1": {
+        "cue_conflict": {
+          "per_seed": [
+            0.0,
+            0.4,
+            0.2
+          ],
+          "mean": 0.2,
+          "sd": 0.2,
+          "ci95": [
+            -0.297,
+            0.697
+          ],
+          "df": 2,
+          "signs": {
+            "positive": 2,
+            "zero": 1,
+            "negative": 0,
+            "sign_test_p": 0.5
+          }
+        },
+        "cue_aligned": {
+          "per_seed": [
+            0.2,
+            0.6,
+            0.0
+          ],
+          "mean": 0.267,
+          "sd": 0.306,
+          "ci95": [
+            -0.492,
+            1.026
+          ],
+          "df": 2,
+          "signs": {
+            "positive": 2,
+            "zero": 1,
+            "negative": 0,
+            "sign_test_p": 0.5
+          }
+        },
+        "gap": {
+          "per_seed": [
+            0.2,
+            0.2,
+            -0.2
+          ],
+          "mean": 0.067,
+          "sd": 0.231,
+          "ci95": [
+            -0.507,
+            0.64
+          ],
+          "df": 2,
+          "signs": {
+            "positive": 2,
+            "zero": 0,
+            "negative": 1,
+            "sign_test_p": 1.0
+          }
+        },
+        "plain_count_cs": {
+          "per_seed": [
+            -1.2,
+            0.4,
+            0.2
+          ],
+          "mean": -0.2,
+          "sd": 0.872,
+          "ci95": [
+            -2.366,
+            1.966
+          ],
+          "df": 2,
+          "signs": {
+            "positive": 2,
+            "zero": 0,
+            "negative": 1,
+            "sign_test_p": 1.0
+          }
+        },
+        "plain_exists_cs": {
+          "per_seed": [
+            -0.2,
+            0.0,
+            0.0
+          ],
+          "mean": -0.067,
+          "sd": 0.115,
+          "ci95": [
+            -0.354,
+            0.22
+          ],
+          "df": 2,
+          "signs": {
+            "positive": 0,
+            "zero": 2,
+            "negative": 1,
+            "sign_test_p": 1.0
+          }
+        },
+        "plain_compare_shape": {
+          "per_seed": [
+            0.0,
+            0.2,
+            0.6
+          ],
+          "mean": 0.267,
+          "sd": 0.306,
+          "ci95": [
+            -0.492,
+            1.026
+          ],
+          "df": 2,
+          "signs": {
+            "positive": 2,
+            "zero": 1,
+            "negative": 0,
+            "sign_test_p": 0.5
+          }
+        }
+      },
+      "4": {
+        "cue_conflict": {
+          "per_seed": [
+            5.4,
+            0.4,
+            1.8
+          ],
+          "mean": 2.533,
+          "sd": 2.579,
+          "ci95": [
+            -3.875,
+            8.941
+          ],
+          "df": 2,
+          "signs": {
+            "positive": 3,
+            "zero": 0,
+            "negative": 0,
+            "sign_test_p": 0.25
+          }
+        },
+        "cue_aligned": {
+          "per_seed": [
+            4.4,
+            0.4,
+            1.0
+          ],
+          "mean": 1.933,
+          "sd": 2.157,
+          "ci95": [
+            -3.426,
+            7.292
+          ],
+          "df": 2,
+          "signs": {
+            "positive": 3,
+            "zero": 0,
+            "negative": 0,
+            "sign_test_p": 0.25
+          }
+        },
+        "gap": {
+          "per_seed": [
+            -1.0,
+            0.0,
+            -0.8
+          ],
+          "mean": -0.6,
+          "sd": 0.529,
+          "ci95": [
+            -1.915,
+            0.715
+          ],
+          "df": 2,
+          "signs": {
+            "positive": 0,
+            "zero": 1,
+            "negative": 2,
+            "sign_test_p": 0.5
+          }
+        },
+        "plain_count_cs": {
+          "per_seed": [
+            -0.2,
+            -1.2,
+            -1.2
+          ],
+          "mean": -0.867,
+          "sd": 0.577,
+          "ci95": [
+            -2.301,
+            0.568
+          ],
+          "df": 2,
+          "signs": {
+            "positive": 0,
+            "zero": 0,
+            "negative": 3,
+            "sign_test_p": 0.25
+          }
+        },
+        "plain_exists_cs": {
+          "per_seed": [
+            0.2,
+            -0.2,
+            0.0
+          ],
+          "mean": -0.0,
+          "sd": 0.2,
+          "ci95": [
+            -0.497,
+            0.497
+          ],
+          "df": 2,
+          "signs": {
+            "positive": 1,
+            "zero": 1,
+            "negative": 1,
+            "sign_test_p": 1.0
+          }
+        },
+        "plain_compare_shape": {
+          "per_seed": [
+            5.2,
+            0.4,
+            1.4
+          ],
+          "mean": 2.333,
+          "sd": 2.532,
+          "ci95": [
+            -3.958,
+            8.625
+          ],
+          "df": 2,
+          "signs": {
+            "positive": 3,
+            "zero": 0,
+            "negative": 0,
+            "sign_test_p": 0.25
+          }
+        }
+      }
+    }
+  },
+  "harm_H_frozen_minus_arm_cue_conflict": {
+    "d0_only": {
+      "1": {
+        "per_seed": [
+          -13.0,
+          -12.2,
+          -12.2
+        ],
+        "mean": -12.467,
+        "sd": 0.462,
+        "ci95": [
+          -13.614,
+          -11.319
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 0,
+          "zero": 0,
+          "negative": 3,
+          "sign_test_p": 0.25
+        }
+      },
+      "4": {
+        "per_seed": [
+          -14.4,
+          -14.2,
+          -14.2
+        ],
+        "mean": -14.267,
+        "sd": 0.115,
+        "ci95": [
+          -14.554,
+          -13.98
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 0,
+          "zero": 0,
+          "negative": 3,
+          "sign_test_p": 0.25
+        }
+      }
+    },
+    "matched_random": {
+      "1": {
+        "per_seed": [
+          -12.8,
+          -13.8,
+          -13.0
+        ],
+        "mean": -13.2,
+        "sd": 0.529,
+        "ci95": [
+          -14.515,
+          -11.885
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 0,
+          "zero": 0,
+          "negative": 3,
+          "sign_test_p": 0.25
+        }
+      },
+      "4": {
+        "per_seed": [
+          -9.8,
+          -14.4,
+          -13.6
+        ],
+        "mean": -12.6,
+        "sd": 2.458,
+        "ci95": [
+          -18.706,
+          -6.494
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 0,
+          "zero": 0,
+          "negative": 3,
+          "sign_test_p": 0.25
+        }
+      }
+    },
+    "sift_d030": {
+      "1": {
+        "per_seed": [
+          -12.8,
+          -14.2,
+          -13.2
+        ],
+        "mean": -13.4,
+        "sd": 0.721,
+        "ci95": [
+          -15.191,
+          -11.609
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 0,
+          "zero": 0,
+          "negative": 3,
+          "sign_test_p": 0.25
+        }
+      },
+      "4": {
+        "per_seed": [
+          -15.2,
+          -14.8,
+          -15.4
+        ],
+        "mean": -15.133,
+        "sd": 0.306,
+        "ci95": [
+          -15.892,
+          -14.374
+        ],
+        "df": 2,
+        "signs": {
+          "positive": 0,
+          "zero": 0,
+          "negative": 3,
+          "sign_test_p": 0.25
+        }
+      }
+    }
+  },
+  "next_step_rule": {
+    "gap_matched_random_per_seed": [
+      1.0,
+      0.2,
+      0.8
+    ],
+    "condition_1_met": false,
+    "sift_minus_matched_random_per_seed": [
+      5.4,
+      0.4,
+      1.8
+    ],
+    "sift_above_zero_per_seed": [
+      true,
+      true,
+      true
+    ],
+    "condition_2_met": true,
+    "propose_test": false
+  },
+  "training": {
+    "d0_only": {
+      "steps": {
+        "1": 100,
+        "4": 400
+      },
+      "tinted_d1_of_200_per_seed": [
+        0,
+        0,
+        0
+      ]
+    },
+    "matched_random": {
+      "steps": {
+        "1": 100,
+        "4": 400
+      },
+      "tinted_d1_of_200_per_seed": [
+        10,
+        10,
+        14
+      ]
+    },
+    "sift_d030": {
+      "steps": {
+        "1": 100,
+        "4": 400
+      },
+      "tinted_d1_of_200_per_seed": [
+        60,
+        60,
+        60
+      ]
+    }
+  },
+  "caveats": [
+    "3 seeds per arm and length: paired sd has 2 df; read the intervals, not the sign counts",
+    "dev/pilot study: no pass/fail, no claim; the next-step rule only decides whether a test is PROPOSED",
+    "one model (SmolVLM2 at 384 px), one planted cue (a background tint), one template, one budget (200 tinted + 200 untinted examples)",
+    "tinted evaluation items are the same dev questions under each tint: aligned and conflict items are paired within item"
+  ],
+  "template_rule_check": {
+    "frozen_untinted_plain_by_template": {
+      "exists_cs": 99.4,
+      "compare_shape": 88.2,
+      "count_cs": 64.2
+    },
+    "rule_picks": "compare_shape",
+    "used": "compare_shape"
+  },
+  "dry_run": false
+}

@@ -1,0 +1,84 @@
+{
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS (Stage 10b: planted tint shortcut, SmolVLM2)",
+  "config": {
+    "args": {
+      "cmd": "all",
+      "dry_run": "False",
+      "dtype": "auto",
+      "load_4bit": "False",
+      "out": "/kaggle/working/stage10b_results",
+      "skip_version_check": "False"
+    },
+    "stage10b": {
+      "active": true,
+      "aligned_rate": 0.95,
+      "arms": [
+        "d0_only",
+        "matched_random",
+        "sift_d030"
+      ],
+      "baseline": "matched_random",
+      "batch_size": 4,
+      "candidates": [
+        "exists_cs",
+        "compare_shape"
+      ],
+      "d1_per_answer_sift": 30,
+      "dtype": "fp16",
+      "epochs_list": [
+        1,
+        4
+      ],
+      "eval_batch_size": 8,
+      "frozen_plain_by_template": {
+        "compare_shape": 88.2,
+        "exists_cs": 99.4
+      },
+      "lora_r": 16,
+      "lr": 5e-05,
+      "min_d1_supply_multiple": 2.0,
+      "n_pool_questions": 4000,
+      "n_shared": {
+        "count_cs": 100,
+        "exists_cs_no": 50,
+        "exists_cs_yes": 50
+      },
+      "n_tinted_examples": 200,
+      "resolution": 384,
+      "rule_gap_points": 5.0,
+      "rule_min_seeds_sift": 2,
+      "seed_namespace": "tint10b",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "template": "compare_shape",
+      "template_range": [
+        60.0,
+        90.0
+      ],
+      "template_target": 75.0,
+      "tint_by_answer": {
+        "no": [
+          255,
+          225,
+          200
+        ],
+        "yes": [
+          200,
+          225,
+          255
+        ]
+      }
+    }
+  },
+  "fingerprint": "eadcbe73dcc72a0d",
+  "git": {
+    "commit": "1eb85acd074bb2af3dc44996e366a6dbda3138c1",
+    "dirty": false
+  },
+  "python": "3.13.16",
+  "stage": "10b-planted",
+  "written_utc": "2026-12-18T07:24:43+00:00"
+}
