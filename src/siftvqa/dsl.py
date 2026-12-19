@@ -7,6 +7,7 @@ Types: ObjSet (a set of objects), Int, Bool.
   Count(ObjSet)                -> Int
   Exists(ObjSet)               -> Bool
   GreaterThan(Int, Int)        -> Bool
+  LeftOf(ObjSet, ObjSet)       -> Bool   (Stage 11a, dev only: some object of the first set has a smaller centre x than some object of the second)
 """
 from dataclasses import dataclass
 
@@ -72,6 +73,17 @@ class GreaterThan:
         return BOOL
 
 
+@dataclass(frozen=True)
+class LeftOf:
+    left: object
+    right: object
+
+    def out_type(self):
+        _expect(self.left, OBJSET)
+        _expect(self.right, OBJSET)
+        return BOOL
+
+
 def _expect(node, typ):
     got = node.out_type()
     if got != typ:
@@ -91,7 +103,7 @@ def to_dict(p):
     return d
 
 
-_OPS = {c.__name__: c for c in (Scene, FilterColor, FilterShape, Count, Exists, GreaterThan)}
+_OPS = {c.__name__: c for c in (Scene, FilterColor, FilterShape, Count, Exists, GreaterThan, LeftOf)}
 
 
 def from_dict(d):
@@ -113,4 +125,6 @@ def to_str(p):
         return f"count({to_str(p.child)})"
     if isinstance(p, Exists):
         return f"exists({to_str(p.child)})"
+    if isinstance(p, LeftOf):
+        return f"left_of({to_str(p.left)}, {to_str(p.right)})"
     return f"greater_than({to_str(p.left)}, {to_str(p.right)})"

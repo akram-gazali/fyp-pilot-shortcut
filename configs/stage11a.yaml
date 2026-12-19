@@ -1,0 +1,29 @@
+# Stage 11a (dev): headroom pilot for compositional splits. DEV / PILOT ONLY. PROTOCOL.md "Stage 11a (dev)".
+# ACTIVE only after the owner's approval is recorded in PROTOCOL.md; a real run is refused while this is false.
+active: false
+seed_namespace: cov11a
+splits: [C, R, Q]                       # C = count_cs pairs, R = left_cc colour pairs, Q = question type x filter
+colors: [red, blue, green, yellow, purple, orange]
+shapes: [square, circle, triangle]
+held_cs: [[red, square], [blue, circle], [green, triangle], [yellow, square], [purple, circle], [orange, triangle]]   # split C
+r_held_offsets: [2, 3]                  # split R: (index of colour B - index of colour A) mod 6 in this list is held out
+n_pool_scenes: 8000
+n_eval_scenes: 6000
+n_train: 400
+n_eval_per_side: 500                    # ID items and held-out items per split (Q: half per question type)
+min_supply_multiple: 2.0                # training pools: available / needed per answer class, checked
+arms: [random, oracle]
+oracle_epochs: 4
+seeds: [0, 1, 2]
+epochs_list: [1, 4]
+batch_size: 4
+lr: 0.00005
+lora_r: 16
+eval_batch_size: 8
+resolution: 384
+dtype: fp16
+# Go rule (PROTOCOL.md): at 4 epochs, in all 3 seeds
+rule_min_gap: 10.0                      # (1) random-arm held-out score at least this far below its ID score
+rule_max_heldout: 90.0                  # (2) random-arm held-out score below this
+rule_blind_margin: 10.0                 # (3) blind score at most chance + this
+rule_min_oracle_gain: 5.0               # (4) oracle minus random held-out: mean at least this, positive in every seed

@@ -20,6 +20,9 @@ def _run(p, scene):
         return len(_run(p.child, scene)) > 0
     if isinstance(p, dsl.GreaterThan):
         return _run(p.left, scene) > _run(p.right, scene)
+    if isinstance(p, dsl.LeftOf):
+        a, b = _run(p.left, scene), _run(p.right, scene)
+        return any(x["x"] < y["x"] for x in a for y in b)
     raise ValueError(f"unknown node {p!r}")
 
 

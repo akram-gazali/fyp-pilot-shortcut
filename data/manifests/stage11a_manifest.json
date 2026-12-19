@@ -1,0 +1,117 @@
+{
+  "stage": "11a-headroom",
+  "BANNER": "DEV / PILOT ONLY - NOT RESULTS (Stage 11a: headroom pilot, compositional splits)",
+  "config_sha256": {
+    "stage11a": "edf7e136d000da5d517915ae5bf92822f3567bea89fe497876af5612dd1ca2de",
+    "dev": "7815fbe19e826a852f8e7d9b212c4e9ef19a7dfd2691e3f41539d43039df7fa3",
+    "generator": "372ed56b10ce753513b2587ec0b718796ac8e14b51df6ce002c1b2f6c9957456"
+  },
+  "files_sha256": {
+    "eval_items": "c3f76cfda3315e210662d111fe66abb2329b866a113fbe3fcccd8ebae86e55e1",
+    "eval_pool": "97134d8ee89ef1c88dc2def171b071b3a459c5141a17eb92315f91048d240fb0",
+    "pool": "4422b23ca40a79f674c913b45b995d6fa2113ec90269f8eeda5b9769deb391bd",
+    "selection_C_seed0": "6175fc24ecc54cf129c7090f642c0138491954e8ae2e21b3801061718a15dad6",
+    "selection_C_seed1": "c008741764d8cfb9598106d1b8bd9326f1d1a5cb7845d6fa687e6b1989d052ae",
+    "selection_C_seed2": "06932efa1c8bedb03b56a36955a6263bd185f831595ea484d1653ccd5964f9c6",
+    "selection_Q_seed0": "c26ba3ceacaaff983f187fe624ebc067903fe439496bdff3247136dbb4581888",
+    "selection_Q_seed1": "197668d3e59f5cbaceef29ff3292265bedca129a879b9a7d9c34f2e3ca4d5d69",
+    "selection_Q_seed2": "d4c5052b539e25a83b2e9646e8f0e3164de4efb4d751949e1a4026172306ac8b",
+    "selection_R_seed0": "a1fc2791bb54f7b50465a5afaec7f5b5d4ea7706cb1fbdaa2463df9d00b94291",
+    "selection_R_seed1": "77be4da91070dc2b048cca8966fe23fecf114101ebac6d561aba832df8ea974a",
+    "selection_R_seed2": "6926cd8bc04dc4acdafeb2346e206c14e0afc65ebe5c0cf3b16e98bb8317ff9b"
+  },
+  "counts": {
+    "pool_scenes": 8000,
+    "eval_scenes": 6000,
+    "pool_questions": 64000,
+    "eval_pool_questions": 48000,
+    "scenes_with_images": 7211,
+    "label_audit_mismatches": 0,
+    "supply_min_multiple": {
+      "C_random_C_seen": 8.09,
+      "C_oracle_C_all": 10.76,
+      "R_random_R_seen": 7.71,
+      "R_oracle_R_all": 9.78,
+      "Q_random_count_c": 19.64,
+      "Q_random_exists_s": 36.55,
+      "Q_oracle_count_c": 38.12,
+      "Q_oracle_count_s": 47.71,
+      "Q_oracle_exists_c": 79.34,
+      "Q_oracle_exists_s": 73.1
+    },
+    "coverage": {
+      "C_seed0": {
+        "seen_combinations": 12,
+        "covered": 12,
+        "none": 0,
+        "min": 21,
+        "median": 33.5,
+        "max": 42
+      },
+      "C_seed1": {
+        "seen_combinations": 12,
+        "covered": 12,
+        "none": 0,
+        "min": 27,
+        "median": 33.0,
+        "max": 39
+      },
+      "C_seed2": {
+        "seen_combinations": 12,
+        "covered": 12,
+        "none": 0,
+        "min": 27,
+        "median": 32.0,
+        "max": 41
+      },
+      "R_seed0": {
+        "seen_combinations": 18,
+        "covered": 18,
+        "none": 0,
+        "min": 14,
+        "median": 21.5,
+        "max": 39
+      },
+      "R_seed1": {
+        "seen_combinations": 18,
+        "covered": 18,
+        "none": 0,
+        "min": 14,
+        "median": 20.0,
+        "max": 35
+      },
+      "R_seed2": {
+        "seen_combinations": 18,
+        "covered": 18,
+        "none": 0,
+        "min": 10,
+        "median": 22.0,
+        "max": 32
+      },
+      "Q_seed0": {
+        "seen_combinations": 9,
+        "covered": 9,
+        "none": 0,
+        "min": 22,
+        "median": 35,
+        "max": 74
+      },
+      "Q_seed1": {
+        "seen_combinations": 9,
+        "covered": 9,
+        "none": 0,
+        "min": 28,
+        "median": 35,
+        "max": 78
+      },
+      "Q_seed2": {
+        "seen_combinations": 9,
+        "covered": 9,
+        "none": 0,
+        "min": 21,
+        "median": 36,
+        "max": 70
+      }
+    }
+  }
+}

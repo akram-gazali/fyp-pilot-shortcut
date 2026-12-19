@@ -14,6 +14,11 @@ DEV_HELD_OUT_6C = "compare_cx"
 DEV_CANDIDATE_CR = "compare_cr"
 
 
+# Stage 11a (dev): compositional-split templates. Dev only; kept out of TEMPLATES so the main generator and every existing output are unchanged.
+DEV_COV_TEMPLATES = ("count_c", "count_s", "exists_c", "exists_s", "left_cc")
+TIE_PX = 8          # left_cc: a question whose answer depends on an x-gap under this many pixels is never sampled
+
+
 def _cs(color, shape):
     return dsl.FilterColor(dsl.FilterShape(dsl.Scene(), shape), color)
 
@@ -43,6 +48,16 @@ def build_program(template, params):
         return dsl.GreaterThan(dsl.Count(_cs(params["color"], params["shape"])), dsl.Count(_color(params["color_b"])))
     if template == DEV_CANDIDATE_CR:
         return dsl.GreaterThan(dsl.Count(_color(params["color_b"])), dsl.Count(_cs(params["color"], params["shape"])))
+    if template == "count_c":
+        return dsl.Count(_color(params["color"]))
+    if template == "count_s":
+        return dsl.Count(_s(params["shape"]))
+    if template == "exists_c":
+        return dsl.Exists(_color(params["color"]))
+    if template == "exists_s":
+        return dsl.Exists(_s(params["shape"]))
+    if template == "left_cc":
+        return dsl.LeftOf(_color(params["color_a"]), _color(params["color_b"]))
     raise ValueError(template)
 
 
@@ -67,6 +82,8 @@ def question_text(p):
         return f"Is there a {_phrase(p.child, plural=False)}?"
     if isinstance(p, dsl.GreaterThan):
         return f"Are there more {_phrase(p.left.child)} than {_phrase(p.right.child)}?"
+    if isinstance(p, dsl.LeftOf):
+        return f"Is there a {_phrase(p.left, plural=False)} to the left of a {_phrase(p.right, plural=False)}?"
     raise ValueError(p)
 
 
@@ -85,21 +102,41 @@ def _candidates(template, cfg):
         return [{"color_a": a, "color_b": b} for a in colors for b in colors if a != b]
     if template in (DEV_HELD_OUT_6C, DEV_CANDIDATE_CR):
         return [{"color": c, "shape": s, "color_b": b} for c in colors for s in shapes for b in colors if b != c]
+    if template in ("count_c", "exists_c"):
+        return [{"color": c} for c in colors]
+    if template in ("count_s", "exists_s"):
+        return [{"shape": s} for s in shapes]
+    if template == "left_cc":
+        return [{"color_a": a, "color_b": b} for a in colors for b in colors if a != b]
     raise ValueError(template)
 
 
-def sample_params(template, scene, cfg, rng):
+def tie_ambiguous(template, params, scene):
+    """left_cc only: both colours present and the leftmost A and the rightmost B centres less than TIE_PX apart in x."""
+    if template != "left_cc":
+        return False
+    a = [o["x"] for o in scene["objects"] if o["color"] == params["color_a"]]
+    b = [o["x"] for o in scene["objects"] if o["color"] == params["color_b"]]
+    return bool(a and b) and abs(min(a) - max(b)) < TIE_PX
+
+
+def sample_params(template, scene, cfg, rng, allowed=None):
     """Choose the desired answer class first, then a parameter that gives it.
 
     count_cs: answer class uniform over the feasible values in 0..count_max_target.
     exists_cs / compare_*: "yes" with probability p_yes (falls back to the other class
     if the scene cannot give the wanted one). Answer balance is on purpose, not luck.
+    allowed (Stage 11a, default None = unchanged): a set of parameter tuples (the values of the candidate dict, in order) the question may use.
     """
     by_answer = {}
     for params in _candidates(template, cfg):
+        if allowed is not None and tuple(params.values()) not in allowed:
+            continue
+        if tie_ambiguous(template, params, scene):
+            continue
         a = answer_to_str(execute(build_program(template, params), scene))
         by_answer.setdefault(a, []).append(params)
-    if template == "count_cs":
+    if template in ("count_cs", "count_c", "count_s"):
         feasible = sorted(a for a in by_answer if int(a) <= cfg["count_max_target"])
         # answer 0 is always feasible and would dominate; its weight is a config knob
         weights = [cfg.get("count_zero_weight", 1.0) if a == "0" else 1.0 for a in feasible]
