@@ -341,3 +341,9 @@ def test_prepare_from_a_clean_data_directory_renders_every_image_and_changes_no_
     victim.unlink()
     r2 = _job(dst, "check")
     assert r2.returncode != 0 and "missing" in (r2.stdout + r2.stderr)
+
+
+def test_stage11a_is_activated_in_protocol_and_config():
+    t = (ROOT / "PROTOCOL.md").read_text()
+    assert "(ACTIVE from 2026-12-18, approved by the owner)" in t.split("# Stage 11a (dev)")[1].splitlines()[0]
+    assert CFG["active"] is True

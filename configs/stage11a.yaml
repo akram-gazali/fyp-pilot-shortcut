@@ -1,6 +1,6 @@
 # Stage 11a (dev): headroom pilot for compositional splits. DEV / PILOT ONLY. PROTOCOL.md "Stage 11a (dev)".
 # ACTIVE only after the owner's approval is recorded in PROTOCOL.md; a real run is refused while this is false.
-active: false
+active: true
 seed_namespace: cov11a
 splits: [C, R, Q]                       # C = count_cs pairs, R = left_cc colour pairs, Q = question type x filter
 colors: [red, blue, green, yellow, purple, orange]
