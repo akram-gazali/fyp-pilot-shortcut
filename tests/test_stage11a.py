@@ -347,3 +347,11 @@ def test_stage11a_is_activated_in_protocol_and_config():
     t = (ROOT / "PROTOCOL.md").read_text()
     assert "(ACTIVE from 2026-12-18, approved by the owner)" in t.split("# Stage 11a (dev)")[1].splitlines()[0]
     assert CFG["active"] is True
+
+
+def test_cell_is_pinned_to_one_full_commit():
+    import re
+    t = (ROOT / "kaggle" / "STAGE11A_CELL.md").read_text()
+    c = re.findall(r"^C=([0-9a-f]{40})$", t, re.M)
+    assert len(c) == 1 and "git checkout -q -f $C" in t and "reset --hard" not in t and "DO NOT RUN" not in t
+    assert "python colab/stage11a_headroom.py all --out $O" in t and "python -m zipfile -c stage11a_results.zip" in t and "rm -rf $O" in t
