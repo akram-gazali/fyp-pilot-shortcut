@@ -175,9 +175,12 @@ def load_model(args, for_training=False):
     if args.load_4bit:
         from transformers import BitsAndBytesConfig
         kw["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=dtype)
+    rev = getattr(args, "revision", None)          # Stage 12 pins it; None (every earlier job) = the hub's main branch, as before
+    if rev:
+        kw["revision"] = rev
     model = Qwen2_5_VLForConditionalGeneration.from_pretrained(MODEL, **kw)
     # images are resized by us to RxR (multiple of 28); keep the processor from resizing again
-    proc = AutoProcessor.from_pretrained(MODEL, min_pixels=28 * 28 * 4, max_pixels=1024 * 28 * 28)
+    proc = AutoProcessor.from_pretrained(MODEL, min_pixels=28 * 28 * 4, max_pixels=1024 * 28 * 28, **({"revision": rev} if rev else {}))
     if for_training:
         model = add_lora(model, args, dtype)
     return model, proc, dtype
@@ -244,10 +247,11 @@ def candidate_token_ids(proc, templates):
     return table
 
 
-def run_choice(model, proc, items, res, bs, keep=None):
+def run_choice(model, proc, items, res, bs, keep=None, keep_all=False):
     """Choice scoring: one forward pass per batch; the answer is the candidate with the highest log-probability at
     the first answer position. No generation. Returns {key: answer}, seconds per item.
-    keep: optional dict, filled with {key: {answer: log-prob}} for yes/no items (does not change any prediction)."""
+    keep: optional dict, filled with {key: {answer: log-prob}} for yes/no items (does not change any prediction).
+    keep_all (Stage 12): fill it for count items too."""
     import torch
     proc.tokenizer.padding_side = "left"
     model.eval()
@@ -268,7 +272,7 @@ def run_choice(model, proc, items, res, bs, keep=None):
             need = {tid for ids in table[c["template"]].values() for tid in ids}
             best, scores = formats.best_candidate({t: float(logp[row, t]) for t in need}, table[c["template"]])
             out[c["key"]] = best
-            if keep is not None and formats.answer_kind(c["template"]) == "yesno":
+            if keep is not None and (keep_all or formats.answer_kind(c["template"]) == "yesno"):
                 keep[c["key"]] = scores
         if (i // bs) % 20 == 0:
             print(f"  choice {i + len(chunk)}/{len(items)}", flush=True)

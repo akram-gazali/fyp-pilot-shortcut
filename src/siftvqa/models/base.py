@@ -81,3 +81,20 @@ def build_prediction_record(preds, items, save_logprobs=True):
         yn = {k: d["yes"] - d["no"] for k, d in preds.logps.items() if "yes" in d and "no" in d}
         rec["yes_minus_no"] = {k: round(float(v), 4) for k, v in yn.items()}
     return rec
+
+
+def greedy_generate(model, inputs, tokenizer, max_new_tokens, eos_ids):
+    """Greedy decoding of one left-padded batch. -> (texts, cut_off flags): cut off = no end token among the new tokens."""
+    import torch
+    with torch.no_grad():
+        gen = model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False, num_beams=1, use_cache=True, eos_token_id=sorted(eos_ids))
+    new = gen[:, inputs["input_ids"].shape[1]:]
+    cut = [not any(t in eos_ids for t in row) for row in new.tolist()]
+    return tokenizer.batch_decode(new, skip_special_tokens=True), cut
+
+
+def eos_token_ids(model, tokenizer, extra=()):
+    """Every end-of-answer token id: the generation config's, the tokenizer's and any named extra token."""
+    got = getattr(getattr(model, "generation_config", None), "eos_token_id", None)
+    ids = set(got if isinstance(got, list) else [got]) | {tokenizer.eos_token_id} | {tokenizer.convert_tokens_to_ids(t) for t in extra}
+    return {i for i in ids if i is not None}

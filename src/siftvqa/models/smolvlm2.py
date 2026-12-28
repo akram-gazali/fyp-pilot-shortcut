@@ -13,7 +13,7 @@ import time
 
 from siftvqa import formats
 
-from .base import ModelAdapter, Predictions, answer_table, first_single_token_form
+from .base import ModelAdapter, Predictions, answer_table, eos_token_ids, first_single_token_form, greedy_generate
 
 MODEL_ID = "HuggingFaceTB/SmolVLM2-2.2B-Instruct"
 REVISION = "be92141c8d0ceb98596a923c308ac2bbb4a7c466"
@@ -36,7 +36,11 @@ class SmolVLM2Adapter(ModelAdapter):
 
     # ------------------------------------------------------------------ pure helpers (CPU-testable)
     def chat_text(self, question, template):
-        msgs = [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": formats.prompt_text(question, template, "choice")}]}]
+        return self.chat_raw(formats.prompt_text(question, template, "choice"))
+
+    def chat_raw(self, text):
+        """The chat prompt around `text` exactly as given (no answer-format suffix)."""
+        msgs = [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": text}]}]
         return self.proc.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
 
     def _to_dev(self, enc):
@@ -176,6 +180,22 @@ class SmolVLM2Adapter(ModelAdapter):
             if not torch.isfinite(loss).all():
                 raise RuntimeError("non-finite pool loss")
             out += loss.cpu().tolist()
+        return out
+
+    # ------------------------------------------------------------------ generate (Stage 12: count_then_answer)
+    def generate(self, items, max_new_tokens):
+        """items: dicts with key, path, prompt. Greedy; same processor, padding side and image loading as choice scoring.
+        -> {key: (text, cut_off)}."""
+        self.proc.tokenizer.padding_side = "left"
+        self.model.eval()
+        eos = eos_token_ids(self.model, self.proc.tokenizer, (END,))
+        out = {}
+        for i in range(0, len(items), self.bs):
+            chunk = items[i:i + self.bs]
+            enc = self.proc(text=[self.chat_raw(c["prompt"]) for c in chunk], images=[[self.load_image(c["path"])] for c in chunk],
+                            return_tensors="pt", padding=True)
+            texts, cut = greedy_generate(self.model, self._to_dev(enc), self.proc.tokenizer, max_new_tokens, eos)
+            out.update({c["key"]: (t, x) for c, t, x in zip(chunk, texts, cut)})
         return out
 
     # ------------------------------------------------------------------ predict

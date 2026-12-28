@@ -87,6 +87,42 @@ def question_text(p):
     raise ValueError(p)
 
 
+# Stage 12 (PROTOCOL.md "Stage 12"): the question wordings asked about one compare_cs program. New functions only: question_text above is
+# unchanged, so every earlier build stays byte-identical. w_more IS question_text.
+WORDINGS = ("w_more", "w_fewer", "w_scope", "w_same", "w_order")
+
+
+def wording_text(wording, program):
+    """program: a compare_cs GreaterThan (colour+shape count against a shape count)."""
+    a, b = _phrase(program.left.child), _phrase(program.right.child)
+    if wording == "w_more":
+        return question_text(program)
+    if wording == "w_fewer":
+        return f"Are there fewer {a} than {b}?"
+    if wording == "w_scope":
+        return f"Are there more {a} than {b} of any colour?"
+    if wording == "w_same":
+        return f"Are there the same number of {a} as {b}?"
+    if wording == "w_order":
+        return f"Are there fewer {b} than {a}?"
+    raise ValueError(wording)
+
+
+def wording_answer(wording, c1, c2):
+    """Truth of each wording from the two counts (c1 = the colour+shape target, c2 = the shape)."""
+    if wording in ("w_more", "w_scope"):
+        yes = c1 > c2
+    elif wording == "w_fewer":
+        yes = c1 < c2
+    elif wording == "w_same":
+        yes = c1 == c2
+    elif wording == "w_order":
+        yes = c2 < c1
+    else:
+        raise ValueError(wording)
+    return "yes" if yes else "no"
+
+
 def _candidates(template, cfg):
     colors, shapes = cfg["colors"], cfg["shapes"]
     if template in ("count_cs", "exists_cs"):
