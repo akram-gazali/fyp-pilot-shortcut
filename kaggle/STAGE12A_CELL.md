@@ -1,5 +1,5 @@
 # Stage 12A Kaggle job (TEST STUDY): frozen five-case diagnostic, two sessions
-**NOT ACTIVE. Do not run.** The cells hold placeholders until the owner approves Stage 12A in writing: `<ACTIVATION_COMMIT>` is filled at activation, `<CALIBRATION_COMMIT>` after session 1. Once filled, do not edit the hashes, even if the repository has moved on.
+**ACTIVE from 2026-12-28.** Session 1 is pinned to the activation commit `4bca22c91c1baadd17f0f0b6b118b9bb3a8f8131`. `<CALIBRATION_COMMIT>` is filled after session 1; session 2 cannot run before then. Do not edit a filled hash, even if the repository has moved on.
 
 Accelerator **GPU T4**, Internet **On**. Each cell clones the repository, so `.git` exists and the job can check that the calibration file is committed and unchanged. **The commit a cell names must be pushed to GitHub first.**
 
@@ -11,7 +11,7 @@ Estimated GPU time: session 1 about 0.5 h, session 2 about 0.7 to 1.2 h, includi
 set -euo pipefail
 nvidia-smi -L || { echo "STOP: no GPU. Set Accelerator to GPU T4 in the notebook settings."; exit 1; }
 export CUDA_VISIBLE_DEVICES=0 HF_HOME=/kaggle/temp/hf
-C=<ACTIVATION_COMMIT>
+C=4bca22c91c1baadd17f0f0b6b118b9bb3a8f8131
 R=/kaggle/temp/fyp-pilot-shortcut
 O=/kaggle/working/stage12a_dev
 rm -rf $O
