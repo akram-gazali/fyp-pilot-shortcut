@@ -56,8 +56,8 @@ def base_rows(rows):
 
 
 # ------------------------------------------------------------------ cases, counts, labels
-def test_config_is_inactive_and_counts_are_scored_after_the_space():
-    assert CFG["active"] is False and CFG["count_scoring_decision"] == "after_space" and JOB.COUNT_PREFIX == " "
+def test_config_is_active_and_counts_are_scored_after_the_space():
+    assert CFG["active"] is True and CFG["count_scoring_decision"] == "after_space" and JOB.COUNT_PREFIX == " "
 
 
 @pytest.mark.parametrize("split,per_case", [("dev", 60), ("test", 100)])
@@ -644,8 +644,12 @@ def test_prepare_and_dry_run_from_a_clean_data_directory(tmp_path):
     assert "hash match with committed Stage 12A manifest: True" in r.stdout
     assert {p.name: p.read_bytes() for p in (dst / "data" / "manifests").glob("*.json")} == before
 
+    config_path = dst / "configs" / "stage12a.yaml"
+    text = config_path.read_text()
+    config_path.write_text(text.replace("\nactive: true", "\nactive: false"))          # the copy only: an inactive config refuses a real run
     real = _job(dst, "run", "--split", "dev", "--out", out)
     assert real.returncode != 0 and "not active" in real.stdout + real.stderr
+    config_path.write_text(text)
     early = _job(dst, "run", "--split", "test", "--dry-run", "--out", out)
     assert early.returncode != 0 and "does not exist" in early.stdout + early.stderr
     for args in (["run", "--split", "dev"], ["analyse", "--fit-calibration"], ["run", "--split", "test"], ["analyse"]):

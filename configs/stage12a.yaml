@@ -1,6 +1,6 @@
 # Stage 12A (PROTOCOL.md "Stage 12"): frozen five-case diagnostic. TEST STUDY, no training.
-# NOT ACTIVE: a real run is refused while this is false. Needs the owner's written approval.
-active: false
+# ACTIVE from 2026-12-28 (owner approval, PROTOCOL.md); a real run is refused while this is false.
+active: true
 # SmolVLM2 writes a space token and then the digit. Owner decision 2026-12-28: score its count questions after the space; also score them on
 # the bare digit on the test split (secondary). The space-scored counts decide everything.
 count_scoring_decision: after_space
