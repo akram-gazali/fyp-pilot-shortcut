@@ -347,3 +347,232 @@ Approved by the owner on 2026-12-18 (drafted the same day); `configs/stage11a.ya
 | Qwen2.5-VL-3B | Only at 4 epochs (random and oracle arms, seeds 0 to 2) and only on splits that **qualify for SmolVLM2**; a stronger model is not expected to have more headroom. It is a separate, later job with its own activation (the Qwen adapter is not yet in the new job format); Stage 9 settings at 224 px. Not part of the first job. |
 | Reproducibility checks | All existing data and manifests reproduce byte for byte (a test plus every earlier `--check` build); a **clean-data-directory test** as in Stage 10b: starting from an empty `data/` (no images from earlier builds), `prepare` renders every training, oracle and evaluation image of every arm and seed, ends with an every-image check that stops the job before any GPU work, and leaves every manifest unchanged. Images, preds, log-probs and checkpoints are never committed. |
 | GPU estimate | **Measured** (Stage 10b, one T4): 1-epoch training 108 s, 4-epoch training 429 s (400 examples), 0.083 s per evaluation item of a trained model, 0.0758 s frozen, about 4 s per run for loading and overhead. **ASSUMED**: setup, weight download and data rendering 0.35 h. Per split: frozen (1,500 items) 118 s; random, 1 epoch, 3 seeds x (108 + 125 + 4) = 711 s; random, 4 epochs, 3 x (429 + 125 + 4) = 1,674 s; oracle, 4 epochs, 3 x (429 + 83 + 4) = 1,548 s (1,000 items); total 4,051 s = **1.13 h per split**. Three splits 3.38 h plus 0.35 h = **about 3.7 h in one T4 session** (Q and C only: about 2.6 h). Under 4.5 h, but with a margin of only 0.8 h; completed runs are skipped on a rerun, so a second session can finish a cut-off job. No seed or length is cut. Qwen later, per qualifying split: about 0.5 h (ASSUMED). |
+
+## Stage 12: equal-count diagnosis on fresh scenes, then a pair-training pilot (DRAFT, not active)
+
+**Status:** DRAFT, written 2026-12-26 before any Stage 12 code, data or run. It becomes active only on the owner's written approval, recorded in the decision log; Stage 12A and 12B are activated separately. Nothing in it changes an earlier stage's result.
+
+**Why.** Every training study so far (Stages 7, 9, 10a, 10b, 11a) ran into the same problem: too little room to improve. The paired edits are the one place with clear room. A post hoc look at Stage 7's saved margins (relevant edits only, 1,038 of 1,393 sets, EXPLORATORY) found:
+
+| Relevant edit lands on c1 = c2 > 0 | Frozen Qwen | Trained, mean of 32 |
+|---|---|---|
+| (1,1) | 78.2% | 65.5% |
+| (2,2) | 36.9% | 26.9% |
+| (3,3) | 23.7% | 17.5% |
+| AUC (0 to 100), c1 − c2 = 1 against c1 = c2 > 0 | 74.3 | 95.7 (87.7 to 99.2) |
+
+For the trained models, the median tie margin explains the spread of tie accuracy across the 32 models (correlation −0.98). Multi-object edits cost some accuracy, but (2,2) also fails on single-object edits (frozen 33%, n = 30). Reading (not a claim): the frozen model struggles to judge equal counts, more so as counts grow; training improves the ranking but moves the yes/no cut-off towards "yes". Stage 12 tests this on fresh, unedited scenes, and then tests whether training can fix the skill and not only the cut-off.
+
+Notation: for `compare_cs` ("Are there more [colour] [shape1]s than [shape2]s?"), c1 is the count of the colour+shape target and c2 the count of the shape (any colour). The margin is m(I, q) = log p(yes) − log p(no). "Yes" is predicted when m > 0.
+
+### Stage 12.0: complete the Stage 7 breakdown (CPU only, EXPLORATORY)
+
+| Item | Rule |
+|---|---|
+| What | Rebuild the 355 paired sets of the original 500 test scenes with `scripts/build_edits.py`, add them to the 1,038 `test_ext` sets, and recompute the table above on all 1,393 sets, for the frozen model and all 32 trained runs. Split by k (tie size) and by edit kind (single object or `multi`). |
+| Label | EXPLORATORY, post hoc. Used to motivate Stage 12A, never as an IPD headline result. |
+| Check | The 1,038-set numbers above must reproduce exactly before the 355 are added. |
+
+### Stage 12A: frozen five-case diagnostic (TEST STUDY, no training)
+
+**Questions.**
+- **RQ1.** Why do models fail on equal non-zero counts? The candidate explanations are an existence shortcut, a strict "more than" boundary failure, a counting limit that grows with k, a global lean towards "yes", or a mix.
+- **RQ2.** Do failures follow a named shortcut more than other wrong answers would? See the note on the attribution test below.
+- **RQ3.** Does a training-free fix (blank-image calibration) close the gap?
+
+**Data** (new seed namespace `stage12`, content-distinct by hash from every earlier scene, pixel-audited with 0 mismatches allowed, hashed manifest committed before any model sees it):
+
+| Split | Scenes | Use |
+|---|---|---|
+| `stage12_dev` | 300 (60 per case: B1 30 near and 30 far; B2 20 each of k = 1, 2 and 3) | Fitting the calibration parameters only |
+| `stage12_test` | 500 (100 per case) | Scored once, after the dev choices are committed |
+
+One `compare_cs` question per scene. Each scene is built for its case, not found by chance, using the same renderer, colours, shapes, object sizes and placement rules as every earlier stage.
+
+| Case | Counts | Answer to "more" | Composition of 100 test scenes |
+|---|---|---|---|
+| `B1_gt` | c1 > c2 | yes | 50 with c1 − c2 = 1 (`B1_near`), 50 with c1 − c2 ≥ 2 (`B1_far`) |
+| `B2_eq` | c1 = c2 > 0 | no | 34 with k = 1, 33 with k = 2, 33 with k = 3 |
+| `B3_lt` | 0 < c1 < c2 | no | 100 |
+| `B4_lt0` | c1 = 0 < c2 | no | 100 |
+| `B5_zero` | c1 = c2 = 0 | no | 100 |
+
+- **Ties go up to k = 3 only.** A (4,4) tie needs 8 target objects, which is the generator's maximum, so it would leave no room for distractors and would mix tie size with crowding.
+- **Object-count control:** the total number of objects (3 to 8, as before) is drawn from the same distribution in every case as far as the counts allow, and is reported per case. Accuracy is also reported by total objects, and k = 1 is compared with k = 3 on the slice with 6 to 8 objects, so a case effect can't simply be a crowding effect.
+- **Distractors:** they include objects that share only the colour or only the shape of the first target. For example, red circles and blue squares when the target is red squares.
+
+**Question wordings,** on the original image, each analysed separately and never pooled:
+
+| Id | Text | Answer on B1 / B2 / B3 / B4 / B5 |
+|---|---|---|
+| `w_more` | Are there more [colour] [shape1]s than [shape2]s? | yes / no / no / no / no |
+| `w_fewer` | Are there fewer [colour] [shape1]s than [shape2]s? | no / no / yes / yes / no |
+| `w_scope` | Are there more [colour] [shape1]s than [shape2]s of any colour? | as `w_more` |
+| `w_same` | Are there the same number of [colour] [shape1]s as [shape2]s? | no / yes / no / no / yes |
+| `w_order` | Are there fewer [shape2]s than [colour] [shape1]s? | as `w_more` (same meaning, the two sides in the other order) |
+
+**Count questions** (original image, every scene): "How many [colour] [shape1]s are there?" (c1, existing `count_cs` wording) and "How many [shape2]s are there?" (c2, existing `count_s` wording), choice-scored over 0 to 8. They show whether the model counts each side right before it compares, as in the comparison-consistency checks of Zhang et al. (2024).
+
+**Paired edits** (`w_more` only): one irrelevant edit (answer unchanged) and one relevant edit (answer flipped) per test scene, from the existing edit generator. Single-object edits are preferred, and `multi` edits are allowed only as before. Every relevant edit logs its edit kind and the case it lands in.
+
+**Arms** (both models: Qwen2.5-VL-3B at 224 px and SmolVLM2-2.2B at 384 px, fp16, choice scoring, log-probabilities saved for every item):
+
+| Arm | Rule |
+|---|---|
+| `image_blind` | Each distinct question text on a plain mid-grey image (RGB 128, 128, 128). Shows what the model answers from the words alone |
+| `frozen_raw` | Yes if m(I, q) > 0 |
+| `prior_calibrated` | m_cal = m(I, q) − λ · m(I_grey, q) − τ, with λ in {0, 0.5, 1} and τ on a fixed grid. Chosen on `stage12_dev` to maximise balanced accuracy over yes and no; one (λ, τ) per model and wording; committed before `stage12_test` is scored |
+| `count_then_answer` (secondary) | 200 test scenes (40 per case), greedy generation, at most 48 new tokens, with the prompt "Count the [colour] [shape1]s, count the [shape2]s, then answer yes or no." The answer is parsed from the final yes or no; unparseable outputs are counted as wrong and reported |
+
+**Metrics**, per model and wording (each test scene is one independent unit):
+- Accuracy per case and per k on the original image.
+- Worst-case accuracy: the lowest of the five case accuracies.
+- **Joint score:** original, irrelevant edit and relevant edit all right.
+- **Invariant flip rate:** share of irrelevant edits that wrongly change the answer.
+- **Covariant flip rate:** share of relevant edits that rightly change it, among scenes answered right originally.
+- `AUC_tie` (B1_near against B2_eq), `AUC_lt` (B1_near against B3_lt), and AUC by k. All AUCs in Stage 12 are on a 0 to 100 scale, where 50 means chance.
+- **YesBoth(case):** share of scenes answered "yes" to both `w_more` and `w_fewer`.
+- Accuracy of each relevant-edit result by edit kind and landing case.
+- Count accuracy for c1 and c2 per case and per k, and **self-consistency**: the share of scenes where the `w_more` answer agrees with the comparison implied by the model's own two counts, reported separately for scenes with both counts right and with at least one wrong.
+- **Order check:** the share of scenes where `w_order` and `w_more` give different answers (they mean the same thing), per case.
+- Descriptive only: mean confidence on wrong answers.
+
+**Statistics:**
+- **95% intervals:** Wilson for single proportions; paired bootstrap over test scenes (2,000 resamples) for differences.
+- **Arm against arm, on per-scene yes/no outcomes:** exact McNemar test on the same scenes. This is used for the joint score and for B2 accuracy.
+- **Worst-case accuracy:** McNemar doesn't apply, because the worst case can switch from one case to another between arms. Its interval and two-sided p-value come from a case-stratified paired bootstrap: 2,000 draws that resample scenes within each case and recompute the difference in worst-case accuracy in every draw. With Δ* the B = 2,000 bootstrap differences, p = min(1, 2 × (min(#(Δ* ≤ 0), #(Δ* ≥ 0)) + 1) / (B + 1)).
+- **Multiple tests:** Holm correction across the four primary tests (calibrated against raw, on joint score and on worst-case accuracy, for each of the two models).
+
+**RQ2, the attribution test.** Gemini's draft tested whether errors "match" a shortcut on the items where the shortcut is wrong. With yes/no answers that test is empty: there, every error equals the shortcut's answer. Instead, each named rule predicts a different pattern across the cases, and the case design tests them directly:
+
+| Rule | Wrong on | Test |
+|---|---|---|
+| "Ties above zero mean yes" | B2 only | B2 error rate against B5 error rate |
+| "More or equal" (≥ in place of >) | B2 and B5, since 0 ≥ 0 is true | B5 error rate against B4 error rate |
+| Existence ("the first target is there, so yes") | B2 and B3 | B3 error rate against B4 and B5 together. B2 is left out, so a failure only on ties can't make this rule look followed |
+| Drop colour, or drop shape, on the left term (existing what-if rules) | Where the changed count crosses c2, flagged per scene | Flagged against unflagged scenes within the same case (per-case Fisher, combined by Mantel–Haenszel), never pooled across cases |
+
+Each test is Fisher's exact test on error rates (Holm across rules). A test supports its rule only if the error rate moves in the predicted direction: err(B2) > err(B5), err(B5) > err(B4), err(B3) > err(B4 and B5), and a common odds ratio above 1 for flagged against unflagged. For the Mantel–Haenszel tests, any case with zero flagged or zero unflagged scenes is skipped and listed in the report. A rule is "followed" only if its error pattern fits better than the others; the outcome table below says how.
+
+**Outcomes for RQ1.** Fixed now, read per model, on `stage12_test`, original images. Checked in this order, and the first that holds is reported. B2 at k = 1 and at k = 3 are reported in every outcome.
+- "Raw" uses the cut-off m > 0. "Calibrated" uses the dev-fitted (λ, τ) for that model and wording.
+- B2-by-k, YesBoth and `w_same` inside H2 and H3 are all **calibrated**, because raw YesBoth rises whenever a model leans towards "yes".
+- `w_same` uses its own dev-fitted calibration.
+
+| Outcome | Condition | Reading |
+|---|---|---|
+| **H0, no headroom** | Raw B2 ≥ 80% and raw B1_near ≥ 80% | Equal counts don't break unedited scenes for this model; the Stage 7 drop came from edits or training. The edit-kind breakdown decides which |
+| **H1, existence shortcut** | Calibrated B2 ≤ 65% and calibrated B3 ≤ 65% and calibrated B4 ≥ 80% | Answers follow "first target present" |
+| **H2, "more or equal" boundary** | Calibrated B3 ≥ 80% and calibrated B2 ≤ 65% and (YesBoth(B2) − YesBoth(B3) ≥ 20 points, or `w_same` on B2 ≥ 80%) | The model sees equality but treats it as "more". If calibrated B2 at k = 1 is ≥ 80% while k = 3 is ≤ 50%, it is also reported as a counting limit |
+| **H3, counting limit** | Calibrated B2 ≤ 65%, and calibrated B2 at k = 1 ≥ 80%, and calibrated B2 at k = 3 ≤ 50%, and `w_same` on B2 at k = 1 minus at k = 3 ≥ 20 points | Equality is judged right only for small counts |
+| **H4, global lean towards yes** | Raw B2 ≤ 65% and `AUC_tie` ≥ 90.0 and calibrated B2 ≥ 70% and calibrated B2 − raw B2 ≥ 15 points and calibrated B1_near − raw B1_near ≥ −5 points | The ranking is right; only the cut-off is wrong |
+| **H5, mixed** | Anything else | No single cause is claimed; margin histograms and the k breakdown are reported |
+
+Reported beside every outcome:
+- **Scope check:** the difference in accuracy between `w_scope` and `w_more` per case. A difference of ≥ 10 points on B2 or B3 means the wording's scope matters and is reported as a limitation.
+- **Edit check:** on relevant edits landing in B2, single against `multi` edits.
+- **Count check, read for H2 and H3:** on B2 scenes with both counts right, calibrated `w_more` accuracy. If it is ≤ 65%, the failure is in comparing, not counting. If B2 scenes at k = 3 mostly have a wrong count, the counting limit (H3) is supported directly.
+- **Order check:** a disagreement rate between `w_order` and `w_more` of ≥ 15% on any case is reported as a wording-order limitation.
+
+**Pass rules (fixed now):**
+- **Headroom:** raw joint score ≤ 80% or worst-case accuracy ≤ 70% on at least one model.
+- **Calibration helps:** calibrated beats raw by ≥ 3.0 points on joint score (McNemar) or by ≥ 5.0 points on worst-case accuracy (stratified bootstrap), with the interval above 0 and Holm-adjusted p < 0.05, and the invariant flip rate up by no more than 1.5 points.
+
+**GPU estimate (ASSUMED, from measured speeds of 0.07 to 0.086 s per item):**
+- Main scoring: about 10,100 items per model, including the count and order questions, about 14 minutes each.
+- `count_then_answer`: generation speed not yet measured; assumed 0.5 h for both models.
+- Loading and setup: 0.3 h.
+- **Total: about 1.4 h.**
+
+**Decision after 12A:**
+- **H4 on both models:** the story becomes calibration and threshold drift. Stage 12B still runs, because the training question (does training move the cut-off?) is part of it.
+- **H1, H2, H3 or H5 on either model:** Stage 12B runs.
+- **H0 on both models, and raw joint score > 80% on both:** Stage 12B is not run. The edit-kind and training-drift analysis becomes the result.
+- **H0 on original images, but raw joint score ≤ 80%:** the failure lies in the edits. Stage 12B may still run, aimed at edit failures, but only after a short written amendment to this section.
+
+### Stage 12B: pair-training pilot (DEV / PILOT ONLY, 3 seeds; `stage12_test` is never read)
+
+**Question.** With the same budget, does training on paired original and edited pictures fix equal counts better than simply including equal-count examples? Does that gain survive a new comparison question and a new wording?
+
+**Training set** (400 examples per run, the same for all arms except the 200 comparison slots):
+- **200 shared-base examples:** `count_cs`, `exists_cs` and `compare_shape`, the same for every arm of a seed. This protects the other skills.
+- **200 `compare_cs` examples chosen by the arm,** from a new pool `stage12_pool` (own namespace, scene-disjoint from every evaluation set). Natural-distribution scenes, plus case-built scenes and their single-object edits.
+
+Every arm uses **exactly 80 yes and 120 no answers** in its 200 comparison slots. Stage 7 showed that the yes/no cut-off drives tie accuracy, so a different yes share alone could change B2.
+
+| Arm | The 200 compare_cs examples |
+|---|---|
+| `matched_random` | Random from the natural-distribution part of `stage12_pool` only (never its case-built scenes or edits), 80 yes and 120 no |
+| `group_balanced` | Single unedited scenes: 80 in B1 (40 near, 40 far) and 30 each in B2, B3, B4 and B5; B2 k spread as in 12A |
+| `sift_pairs` | 100 pairs, each kept together in one batch (2 pairs per batch of 4). 60 pairs of original and relevant edit landing in B1_near, B2 or B3 (one yes and one no each). 40 pairs of original and irrelevant edit: 10 in B1 (both yes) and 30 across B2 to B5 (both no). Single-object edits only |
+
+The 50 pair batches and the 50 shared-base batches are randomly interleaved across the epoch (fixed by seed), never one block after the other.
+
+Not a training arm: **`matched_random_recalibrated`**, which is `matched_random` with its cut-off re-fitted on `stage12_dev` as in 12A. If re-fitting the cut-off alone fixes equal counts, the training arms must beat it to claim a real gain.
+
+**Settings:** LoRA as in Stage 9s, learning rate 5e-5, batch 4, 1 epoch, seeds 101, 102 and 103. SmolVLM2 first; Qwen only after the SmolVLM2 results are recorded.
+
+**Evaluation** (`stage12b_eval`, own namespace):
+- `compare_cs`: 300 scenes (60 per case) with irrelevant and relevant edits, plus `w_fewer`.
+- **Transfer:** 300 `compare_cc` scenes ("Are there more red objects than blue objects?", never in any training set), 60 per case defined the same way on its two colour counts, with edits.
+- **Retention:** the 1,500 seen-template dev items used since Stage 8.
+- **Recalibration data:** the 300 `stage12_dev` scenes are scored for every trained run, so the cut-off can be re-fitted (about 3,900 items per run in total). Each trained run also re-scores every distinct question text on the mid-grey image with its own weights; the frozen model's blank-image margins are never reused for a trained run. `compare_cc` has no dev set of its own, so it is reported raw and by `AUC_tie` only; that is the stricter transfer check.
+
+**Measures,** per arm and seed:
+- Every 12A measure, on `compare_cs` and `compare_cc`.
+- `AUC_tie`.
+- Calibrated B2 accuracy with the cut-off re-fitted on `stage12_dev`.
+- Retention accuracy.
+- The composition of each training set: cases, k, edit kinds, and yes and no counts.
+
+**Reporting:** each seed, the mean and the range. No significance is claimed from 3 seeds.
+
+**Gate to Stage 12C** (fixed now; the owner may change the numbers before 12B is activated, never after):
+
+| Condition | Rule |
+|---|---|
+| (1) Pairing helps | Mean joint score of `sift_pairs` ≥ `group_balanced` + 3 points, higher in 3 of 3 seeds |
+| (2) More than a cut-off shift | Mean recalibrated B2 accuracy of `sift_pairs` ≥ `matched_random_recalibrated` + 5 points, or mean `AUC_tie` of `sift_pairs` ≥ `matched_random` + 3.0 |
+| (3) Transfer holds | On `compare_cc`, joint score not more than 2 points below `group_balanced`; on `w_fewer`, B1 and B3 not more than 3 points below `matched_random` |
+| (4) Retention | Within 1.5 points of `matched_random` |
+
+**What each outcome leads to:**
+- **All four hold:** Stage 12C.
+- **`group_balanced` ≈ `sift_pairs`, both above recalibrated random:** the finding is that coverage of the equal-count cases matters, not pairing. Stage 12D tests `group_balanced` against `matched_random`.
+- **Condition (2) fails, with two sub-cases reported separately:**
+  - *Sub-case A:* raw `sift_pairs` (or raw `group_balanced`) ≈ `matched_random_recalibrated`, both far above raw `matched_random`. Training improved the ranking, and pairing (or simply covering the cases) kept the cut-off in place without a dev calibration set. That is a finding in its own right, and 12D may test it.
+  - *Sub-case B:* recalibrated `sift_pairs` ≈ `matched_random_recalibrated`, and raw `sift_pairs` is not above raw `matched_random`. Pairing added nothing beyond random, and no Stage 12D training study is run.
+
+**GPU estimate (ASSUMED):**
+- SmolVLM2: 9 runs, about 108 s training plus about 3,900 evaluation items at about 0.083 s each, about 7 minutes per run, 1.1 h.
+- Qwen: 9 runs at up to 17 minutes each, the Stage 9 rate as a safe upper bound, 2.5 h.
+- **Total with setup: about 3.9 h.**
+
+### Stage 12C (conditional) and Stage 12D (confirmation): to be drafted after 12B
+
+- **12C:** `sift_pairs_shuffled` (the same 400 examples with pairs split across batches), and only then a pair-consistency loss. 3 seeds each.
+- **12D:** a pre-registered test of the winning arm or arms, 12 to 16 seeds, on a **new** test split `stage12_confirm`, built and hashed before 12D is drafted. It is not `stage12_test`, because 12A results on that split informed the 12B design.
+- Each gets its own DRAFT section, written before its code, with its own owner approval.
+
+### Rules that apply to all of Stage 12
+- No Stage 12 split overlaps any earlier split or any other Stage 12 split, checked by scene hash.
+- `stage12_test` is scored by frozen models only, once. `stage12_confirm` is untouched until 12D.
+- Every run pins the commit and a configuration fingerprint. The merge and analysis are all-or-nothing.
+- Every output carries its banner: `TEST STUDY (Stage 12A)`, or `DEV / PILOT ONLY - NOT RESULTS` for 12.0 and 12B.
+- No data, images, checkpoints or tokens go into git.
+
+### Stage 12 clarifications (before any code, data or run)
+Owner decisions of 2026-12-28 on points the draft left open. Written before any Stage 12 code, data or run; the draft above is unchanged. Where this subsection and the draft differ, this subsection holds.
+
+| Point | Rule |
+|---|---|
+| Distractors | In B2 to B5, "same-shape-only" (a target-shape object of another colour) and "same-colour-only" (a target-colour object of another shape) distractors are each present in exactly half the scenes of a case, crossed (25% in each of the four combinations). Where present they push the what-if count past c2; where absent the scene holds none of that kind. So present = "flagged". c1 and c2 are chosen first, from pairs that could hold the distractors at that total object count, then presence is assigned, so flagged and unflagged scenes of one case and total share their counts. Some (case, total, c1, c2) cells cannot hold a distractor (for example a 6-object k = 3 scene, or a 3- or 4-object B3 scene, cannot hold a same-shape one); they are built without it, and the stratified test skips strata that cannot compare. B1 can never be flagged; B1 scenes carry the same mix of distractors and are listed as skipped. |
+| **Known limitation** | The distractor design limits c2 to **2 or 3 in B3** and to **1 to 3 in B4**. Reported with every Stage 12A result. |
+| Counts and object totals | c1 and c2 are at most 5. One target multiset of total object counts is used in every case, set by B2: k = 1 uniform over 3 to 8, k = 2 over 4 to 8, k = 3 over 6 to 8. |
+| B1_near and AUC_tie | B1_near is c1 - c2 = 1, so always c1 > c2 and the answer is "yes"; c2 is in {1, 2, 3}, split like B2's k. B1_far is c1 - c2 >= 2. For `AUC_tie` the positive class is B1_near, the negative class B2_eq, and the score is the margin m (raw; the calibrated-margin AUC is also reported). |
+| Calibration | m_cal = m(I, q) - λ · m(I_grey, q) - τ, where m(I_grey, q) is the same question's margin on the mid-grey image, scored by the same model. λ in {0, 0.5, 1}; τ from -15 to 15 in steps of 0.05. Fitted on `stage12_dev` only, per model and wording, to maximise balanced accuracy; ties: the smallest λ, then the smallest \|τ\|. The job logs the dev margin range, flags a chosen τ within 0.5 of a grid edge, and logs the balanced-accuracy curve around the chosen τ. |
+| Two sessions | Session 1 scores `stage12_dev`; `reports/stage12a/calibration.json` is fitted from it, committed and pushed; session 2 checks out that commit and scores `stage12_test`. Scoring test is refused unless the file is tracked by git, unchanged, and carries the matching dev-only fingerprint. |
+| Attribution test | **Calibrated** predictions decide whether a rule is supported; raw results are reported beside them. Five tests (ties, more-or-equal, existence, drop colour, drop shape) form one Holm family on two-sided p-values. A rule is supported only if its Holm-adjusted p < 0.05 AND the effect is in the predicted direction; "followed" means supported. The two drop rules use the Cochran-Mantel-Haenszel test **stratified by case and total object count, without continuity correction**; strata with no flagged, no unflagged or no error variation are skipped and listed; per-case Fisher tests are reported. |
+| Flip rates | Each with its n. Invariant: the prediction differs between original and irrelevant edit, over all scenes. Covariant: the relevant edit is right, among scenes right originally. Unconditional covariant: original and relevant edit both right, over all scenes. |
+| count_then_answer | `w_more` only, both models, 200 test scenes (40 per case, stratified by k and near/far). Prompt: the `w_more` question, then "Count the [colour] [shape1]s, count the [shape2]s, then answer yes or no." Greedy decoding with at most **96 new tokens**, the same image preprocessing as choice scoring. The answer is the last standalone yes or no (`\b(yes\|no)\b`, case and punctuation ignored). An output that was cut off, or has no yes or no, is unparseable: counted wrong, and the numbers unparseable and cut off are reported. The two counts the model writes are parsed and logged when present, with the raw text. |
+| Distinct scenes | The forbidden set covers every earlier original and edited scene: main (train, pool, test) and the test edits; dev pool, dev eval and their edits (Stages 6 and 6c); `test_ext` and its edits; `test_ext2`; Stage 11a; the Stage 10b tinted pool; the generator-tuning scenes. `stage12_dev` and `stage12_test` are disjoint from each other in original and edited scenes. |
