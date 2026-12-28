@@ -3,7 +3,7 @@
 
 Accelerator **GPU T4**, Internet **On**. Each cell clones the repository, so `.git` exists and the job can check that the calibration file is committed and unchanged. **The commit a cell names must be pushed to GitHub first.**
 
-Estimated GPU time: session 1 about 0.5 h, session 2 about 0.7 to 1.2 h (scoring speeds measured in earlier stages; setup, data rebuild on Kaggle and generation time ASSUMED; details in `docs/decision_log.md`, 2026-12-28).
+Estimated GPU time: session 1 about 0.5 h, session 2 about 0.7 to 1.2 h, including 1,000 extra SmolVLM2 bare-digit count items (scoring speeds measured in earlier stages; setup, data rebuild on Kaggle and generation time ASSUMED; details in `docs/decision_log.md`, 2026-12-28).
 
 ## Session 1: score `stage12_dev`
 ```

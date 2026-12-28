@@ -49,6 +49,7 @@ MANIFEST = ROOT / "data" / "manifests" / "stage12a_manifest.json"
 CALIBRATION = ROOT / "reports" / "stage12a" / "calibration.json"
 DEFAULT_OUT = "/kaggle/working/stage12a_results" if s4.ON_KAGGLE else str(ROOT / "runs" / "stage12a")
 JOB_REV = 1
+COUNT_PREFIX = " "                                   # configs/stage12a.yaml count_scoring_decision: after_space
 MODELS = ("smolvlm2", "qwen")
 
 
@@ -123,6 +124,17 @@ def items_for(split):
             seen.add(r["question"])
             items.append(s4.eval_item(an12.blank_key(r["question"]), IMG / "blank.png", r, r["answer"]))
     return items, rows
+
+
+def smolvlm_items(items, split):
+    """SmolVLM2's version of the split's items. It writes a space before a digit ("Assistant: 3" has no single " 3" token), so count
+    questions are scored AFTER that space: these are the counts every measure and rule uses. The test split also scores the count questions
+    on the bare digit, as Stages 8c to 11a did, under "bare::<qid>" (secondary). Yes/no items are unchanged; Qwen needs none of this."""
+    number = lambda it: formats.answer_kind(it["template"]) == "number"
+    out = [{**it, "answer_prefix": COUNT_PREFIX} if number(it) else it for it in items]
+    if split == "test":
+        out += [{**it, "key": an12.BARE + it["key"]} for it in items if number(it) and not it["key"].startswith("blank::")]
+    return out
 
 
 def cta_items(rows):
@@ -224,7 +236,7 @@ def cmd_run(args, cfg):
     gen_items = cta_items(rows) if split == "test" else []
     check_images(items + gen_items)
     fp = fingerprint(cfg, split, args.dry_run)
-    print(f"{s12.BANNER}\nsplit {split}: {len(items)} choice items and {len(gen_items)} generations per model; fingerprint {fp}", flush=True)
+    print(f"{s12.BANNER}\nsplit {split}: {len(items)} choice items (SmolVLM2: {len(smolvlm_items(items, split))}) and {len(gen_items)} generations per model; fingerprint {fp}", flush=True)
     if not args.dry_run:
         s4.preflight(args)
         s4.login_hf()
@@ -235,13 +247,14 @@ def cmd_run(args, cfg):
             print("skip (complete):", path.name)
             continue
         t0 = time.time()
+        mine = smolvlm_items(items, split) if name == "smolvlm2" else items
         if args.dry_run:
-            logps, gen, info = stand_in_logps(items), {i["key"]: stand_in_text(i) for i in gen_items}, {"sec_per_item": 0.0}
+            logps, gen, info = stand_in_logps(mine), {i["key"]: stand_in_text(i) for i in gen_items}, {"sec_per_item": 0.0}
         else:
-            logps, gen, info = {"smolvlm2": score_smolvlm2, "qwen": score_qwen}[name](cfg["models"][name], items, gen_items, limit)
-        assert set(logps) == {i["key"] for i in items}, "not every item was scored"
+            logps, gen, info = {"smolvlm2": score_smolvlm2, "qwen": score_qwen}[name](cfg["models"][name], mine, gen_items, limit)
+        assert set(logps) == {i["key"] for i in mine}, "not every item was scored"
         rec = {"BANNER": s12.BANNER, "fingerprint": fp, "commit": commit(), "dry_run": args.dry_run, "split": split, "model": name,
-               "n_items": len(items), **info, "env": {} if args.dry_run else s4.env_info(), "wall_seconds": round(time.time() - t0, 1),
+               "n_items": len(mine), **info, "env": {} if args.dry_run else s4.env_info(), "wall_seconds": round(time.time() - t0, 1),
                "calibration_sha256": sha256_file(cal_path) if cal else None,
                "cta": {i["key"]: cta_record(i, *gen[i["key"]]) for i in gen_items}, "logps": logps, "complete": True}
         write_json_atomic(path, rec)
@@ -323,8 +336,8 @@ def main():
     if args.cmd == "run" and not args.dry_run:
         if not cfg["active"]:
             sys.exit("STOP: Stage 12A is not active (configs/stage12a.yaml active: false); it needs the owner's written approval")
-        if not cfg["count_scoring_decision"]:
-            sys.exit("STOP: count_scoring_decision is not set (SmolVLM2 writes a space before a digit); the owner has to decide it first")
+        if cfg["count_scoring_decision"] != "after_space":
+            sys.exit("STOP: count_scoring_decision must be after_space, the only count scoring the job implements (owner, 2026-12-28)")
         _load("stage8c_checks", "colab/stage8c_checks.py").check_imports()
         s4.require_gpu(args)
     if args.cmd == "prepare":

@@ -1,4 +1,5 @@
 """Stage 12A: case-targeted scenes, wordings, statistics, calibration, outcome table, attribution, job gates (no model, no GPU)."""
+import copy
 import hashlib
 import importlib.util
 import json
@@ -55,8 +56,8 @@ def base_rows(rows):
 
 
 # ------------------------------------------------------------------ cases, counts, labels
-def test_config_is_inactive_and_count_scoring_is_undecided():
-    assert CFG["active"] is False and CFG["count_scoring_decision"] is None
+def test_config_is_inactive_and_counts_are_scored_after_the_space():
+    assert CFG["active"] is False and CFG["count_scoring_decision"] == "after_space" and JOB.COUNT_PREFIX == " "
 
 
 @pytest.mark.parametrize("split,per_case", [("dev", 60), ("test", 100)])
@@ -506,14 +507,55 @@ def test_bare_count_digits_are_single_tokens(model):
         assert len(encode(f" {d}")) == 2          # a space, then the digit: neither model has a " 3" token
 
 
-def test_smolvlm2_counts_are_scored_on_the_bare_digit():
-    """OPEN DECISION (configs/stage12a.yaml count_scoring_decision): after 'Assistant:' the natural continuation is a space token then the
-    digit, while the adapter's table keeps only the bare digit. This pins the current behaviour; it changes only on the owner's word."""
+def test_smolvlm2_digit_follows_the_space_in_the_scoring_prompt():
+    """The scoring prompt ends "Assistant: ", so the space is already written and each digit is the next single token."""
     encode, tok = _tokenizer("smolvlm2")
-    assert [tok.id_to_token(i) for i in encode("Assistant: 3")][-2:] == ["Ġ", "3"]
-    table = answer_table(encode, ["count_cs"])
-    assert all(table["count_cs"][str(d)] == encode(str(d)) for d in range(9))
+    prompt = "User:<image>How many circles are there? Answer with only a number.<end_of_utterance>\nAssistant:"
+    spaced = encode(prompt + JOB.COUNT_PREFIX)
+    assert tok.id_to_token(spaced[-1]) == "Ġ"
+    for d in range(9):
+        assert encode(f"{prompt} {d}") == spaced + encode(str(d))
+    assert all(answer_table(encode, ["count_cs"])["count_cs"][str(d)] == encode(str(d)) for d in range(9))
     assert encode(" yes") != encode("yes") and len(encode(" yes")) == 1
+
+
+def test_only_smolvlm2_count_items_get_the_space_and_test_also_scores_the_bare_digit():
+    from siftvqa.models.smolvlm2 import SmolVLM2Adapter
+    items = [{"key": k, "template": t, "question": "q", "path": "p", "truth": "1"} for k, t in
+             (("a", "compare_cs"), ("c", "count_cs"), ("s", "count_s"), ("blank::q", "count_s"))]
+    original = copy.deepcopy(items)
+    dev, test = JOB.smolvlm_items(items, "dev"), JOB.smolvlm_items(items, "test")
+    assert items == original                                             # Qwen scores these, untouched
+    assert [i.get("answer_prefix") for i in dev] == [None, " ", " ", " "] and [i["key"] for i in dev] == ["a", "c", "s", "blank::q"]
+    assert [(i["key"], i.get("answer_prefix")) for i in test[4:]] == [("bare::c", None), ("bare::s", None)]
+
+    class Proc:
+        def apply_chat_template(self, msgs, tokenize, add_generation_prompt):
+            return "Assistant:"
+
+    ad = SmolVLM2Adapter()
+    ad.proc = Proc()
+    assert [ad.item_prompt(i) for i in test] == ["Assistant:", "Assistant: ", "Assistant: ", "Assistant: ", "Assistant:", "Assistant:"]
+
+
+def test_bare_digit_counts_are_reported_apart_and_decide_nothing(built):
+    rows = built["test"][1]
+    edits = built["test"][2]
+    logps = _logps(rows, lambda r: 1.0 if r["answer"] == "yes" else -1.0)
+    for e in edits:
+        for name in ("relevant", "irrelevant"):
+            logps[e[name]["scene_id"]] = {"yes": 1.0 if e[name]["answer"] == "yes" else -1.0, "no": 0.0}
+    cal = {w: {"lambda": 0.0, "tau": 0.0} for w in WORDINGS}
+    plain = an.model_report(rows, logps, edits, cal, 50, 0)
+    wrong = {an.BARE + r["qid"]: {str(d): (0.0 if str(d) != r["answer"] and d == (0 if r["answer"] != "0" else 1) else -5.0) for d in range(9)}
+             for r in rows if r["kind"].startswith("count")}
+    both = an.model_report(rows, {**logps, **wrong}, edits, cal, 50, 0)
+    assert "counts_bare_digit" not in plain and both["counts"] == plain["counts"] and both["outcome"] == plain["outcome"]
+    assert both["counts"]["raw"]["count_accuracy"]["B2_eq"]["c1"]["pct"] == 100
+    assert both["counts_bare_digit"]["raw"]["count_accuracy"]["B2_eq"]["c1"]["pct"] == 0
+    md = an.summary_md({"models": {"m": both}, "calibration": {"m": {w: {**c, "tau_near_grid_edge": False} for w, c in cal.items()}},
+                        "cta": {}, "decision": "d", "pass_rules": an.pass_rules({"m": both})})
+    assert "after the space (decides)" in md and "bare digit (secondary)" in md
 
 
 def test_qwen_counts_need_no_leading_space():
@@ -613,6 +655,7 @@ def test_prepare_and_dry_run_from_a_clean_data_directory(tmp_path):
     for m in ("qwen", "smolvlm2"):
         assert a["models"][m]["outcome"]["code"] == "H0"           # the stand-in follows the truth
         assert a["models"][m]["edits"]["raw"]["joint"]["pct"] == 100 and a["models"][m]["counts"]["raw"]["self_consistency"]["all"]["pct"] == 100
+        assert ("counts_bare_digit" in a["models"][m]) == (m == "smolvlm2")
         assert a["cta"][m]["n"] == 200 and a["cta"][m]["unparseable"] == 0
         assert a["cta"][m]["written_count_1_accuracy"]["pct"] == 100 and a["cta"][m]["written_count_2_accuracy"]["pct"] == 100
     assert not (dst / "reports" / "stage12a" / "calibration.json").exists()          # a dry run writes nothing tracked

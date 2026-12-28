@@ -18,6 +18,7 @@ from .diagnostics import auc
 from .stage12data import BANNER, CASES
 from .templates import WORDINGS
 
+BARE = "bare::"                                     # key prefix of SmolVLM2's secondary bare-digit count scores
 MORE_MEANING = ("w_more", "w_scope", "w_order")     # wordings whose answer is c1 > c2: the only ones AUC_tie / AUC_lt are defined for
 
 
@@ -183,14 +184,14 @@ def scores_digest(logps):
 
 
 # ------------------------------------------------------------------ per model
-def index_scenes(rows, logps, cal):
+def index_scenes(rows, logps, cal, count_prefix=""):
     """One dict per scene: metadata and, for every wording, the margin, the blank margin, the raw and calibrated prediction and truth."""
     scenes = {}
     for r in rows:
         s = scenes.setdefault(r["scene_id"], {k: r[k] for k in ("scene_id", "case", "sub", "c1", "c2", "n_objects", "flag_drop_color",
                                                                 "flag_drop_shape")} | {"w": {}, "count": {}})
         if r["kind"].startswith("count"):
-            lp = logps[r["qid"]]
+            lp = logps[count_prefix + r["qid"]]
             s["count"][r["kind"]] = int(max(lp, key=lp.get))
             continue
         m, mb = margin(logps[r["qid"]]), margin(logps[blank_key(r["question"])])
@@ -374,6 +375,9 @@ def model_report(rows, logps, edits, cal, draws, seed):
     outs = {mode: edit_outcomes(scenes, edits, logps, cal, mode) for mode in ("raw", "cal")}
     rep["edits"] = {mode: edit_report(o) for mode, o in outs.items()}
     rep["counts"] = {mode: count_report(scenes, mode) for mode in ("raw", "cal")}
+    if any(k.startswith(BARE) for k in logps):      # secondary only: nothing below, and no outcome or pass rule, reads it
+        bare = index_scenes(rows, logps, cal, count_prefix=BARE)
+        rep["counts_bare_digit"] = {mode: count_report(bare, mode) for mode in ("raw", "cal")}
     rep["yes_both"] = {mode: yes_both(scenes, mode) for mode in ("raw", "cal")}
     rep["order_check"] = {mode: disagreement(scenes, "w_order", "w_more", mode) for mode in ("raw", "cal")}
     rep["order_limitation_cases"] = [c for c in CASES if rep["order_check"]["raw"][c]["pct"] >= 15]
@@ -508,6 +512,14 @@ def summary_md(an):
         for rule in ("drop_color", "drop_shape"):
             skipped = rep["attribution"]["cal"][rule]["skipped"]
             L.append(f"\n{rule}: skipped strata (case:objects): " + (", ".join(f"{k} ({v})" for k, v in skipped.items()) or "none"))
+        L += ["", "Counts (accuracy, %):", "", "| Scoring | " + " | ".join(f"{g} c1 / c2" for g in rep["counts"]["cal"]["count_accuracy"])
+              + " | Self-consistency (calibrated) |", "|" + "---|" * (len(rep["counts"]["cal"]["count_accuracy"]) + 2)]
+        spaced = "after the space (decides)" if "counts_bare_digit" in rep else "digit (decides)"
+        for label, key in ((spaced, "counts"), ("bare digit (secondary)", "counts_bare_digit")):
+            if key in rep:
+                x = rep[key]["cal"]
+                L.append(f"| {label} | " + " | ".join(f"{f(v['c1']['pct'])} / {f(v['c2']['pct'])}" for v in x["count_accuracy"].values())
+                         + f" | {f(x['self_consistency']['all']['pct'])} |")
         c = an["cta"].get(name)
         if c:
             L += ["", f"count_then_answer (n={c['n']}): accuracy {f(c['overall']['pct'])}; unparseable {c['unparseable']}, "

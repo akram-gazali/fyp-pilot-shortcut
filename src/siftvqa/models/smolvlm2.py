@@ -47,6 +47,11 @@ class SmolVLM2Adapter(ModelAdapter):
         """Move a processor batch to the GPU; floating tensors (pixel values) to the model dtype."""
         return {k: (v.to(self.model.device, self.dtype) if v.is_floating_point() else v.to(self.model.device)) for k, v in dict(enc).items()}
 
+    def item_prompt(self, item):
+        """The scoring prompt of one item. `answer_prefix` (Stage 12 count questions: a space) is text the answer is scored AFTER; items
+        without it are unchanged."""
+        return self.chat_text(item["question"], item["template"]) + item.get("answer_prefix", "")
+
     def encode(self, s):
         return self.proc.tokenizer.encode(s, add_special_tokens=False)
 
@@ -200,7 +205,7 @@ class SmolVLM2Adapter(ModelAdapter):
 
     # ------------------------------------------------------------------ predict
     def predict(self, items, method="choice", save_logprobs=True):
-        """items: dicts with key, path, question, template, truth. Candidate log-probs at the first answer position; the log-prob stored for an
+        """items: dicts with key, path, question, template, truth (and optionally answer_prefix). Candidate log-probs at the first answer position; the log-prob stored for an
         answer is the log-sum-exp over its single-token forms (plain, capitalised, leading-space variants)."""
         if self.dry:
             return Predictions({it["key"]: it["truth"] for it in items}, {it["key"]: {a: (0.0 if a == it["truth"] else -1.0) for a in formats.candidates(it["template"])}
@@ -214,7 +219,7 @@ class SmolVLM2Adapter(ModelAdapter):
         out, lps, bad, t0 = {}, {}, 0, time.time()
         for i in range(0, len(items), self.bs):
             chunk = items[i:i + self.bs]
-            enc = self.proc(text=[self.chat_text(c["question"], c["template"]) for c in chunk],
+            enc = self.proc(text=[self.item_prompt(c) for c in chunk],
                             images=[[self.load_image(c["path"])] for c in chunk], return_tensors="pt", padding=True)
             enc = self._to_dev(enc)
             with torch.no_grad():
