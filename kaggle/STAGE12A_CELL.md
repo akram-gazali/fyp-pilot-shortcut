@@ -1,5 +1,5 @@
 # Stage 12A Kaggle job (TEST STUDY): frozen five-case diagnostic, two sessions
-**ACTIVE from 2026-12-28.** Session 1 is pinned to the activation commit `4bca22c91c1baadd17f0f0b6b118b9bb3a8f8131`. `<CALIBRATION_COMMIT>` is filled after session 1; session 2 cannot run before then. Do not edit a filled hash, even if the repository has moved on.
+**ACTIVE from 2026-12-28.** Session 1 is pinned to the activation commit `4bca22c91c1baadd17f0f0b6b118b9bb3a8f8131`. Session 1 has run. Session 2 is pinned to the calibration and amendment commit `058347f60f64cb01c15e2774050a2bf97c66ca4e`. Do not edit a filled hash, even if the repository has moved on.
 
 Accelerator **GPU T4**, Internet **On**. Each cell clones the repository, so `.git` exists and the job can check that the calibration file is committed and unchanged. **The commit a cell names must be pushed to GitHub first.**
 
@@ -41,7 +41,7 @@ Read the printed dev margin ranges and any grid-edge warning, commit `reports/st
 set -euo pipefail
 nvidia-smi -L || { echo "STOP: no GPU. Set Accelerator to GPU T4 in the notebook settings."; exit 1; }
 export CUDA_VISIBLE_DEVICES=0 HF_HOME=/kaggle/temp/hf
-C=<CALIBRATION_COMMIT>
+C=058347f60f64cb01c15e2774050a2bf97c66ca4e
 R=/kaggle/temp/fyp-pilot-shortcut
 O=/kaggle/working/stage12a_test
 mkdir -p $O

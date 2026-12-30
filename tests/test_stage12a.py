@@ -709,9 +709,9 @@ def test_item_counts(built):
         assert len(built[split][2]) == edits and len(rows) == 7 * scenes
 
 
-def test_session_one_cell_is_pinned_to_one_full_commit_and_session_two_waits_for_calibration():
+def test_each_session_cell_is_pinned_to_one_full_commit():
     import re
     t = (ROOT / "kaggle" / "STAGE12A_CELL.md").read_text()
-    assert len(re.findall(r"^C=([0-9a-f]{40})$", t, re.M)) == 1 and re.findall(r"^C=<(\w+)>$", t, re.M) == ["CALIBRATION_COMMIT"]
+    assert len(set(re.findall(r"^C=([0-9a-f]{40})$", t, re.M))) == 2 and not re.findall(r"^C=<", t, re.M)
     assert t.count("git checkout -q -f $C") == 2 and "reset --hard" not in t and "NOT ACTIVE" not in t
     assert "run --split dev --out $O" in t and "run --split test --out $O" in t
