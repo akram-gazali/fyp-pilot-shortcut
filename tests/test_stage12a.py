@@ -403,7 +403,7 @@ def test_scoring_test_needs_a_committed_unchanged_matching_calibration(tmp_path)
 def _values(**over):
     v = {"raw": {"B1_near": 70, "B2": 50, "B3": 90, "B4": 95, "B2_k1": 60, "B2_k3": 40},
          "cal": {"B1_near": 70, "B2": 68, "B3": 75, "B4": 95, "B2_k1": 70, "B2_k3": 60},
-         "auc_tie": 75.0, "yesboth_B2": 10, "yesboth_B3": 5, "same_B2": 60, "same_B2_k1": 70, "same_B2_k3": 60}
+         "auc_tie": 75.0, "yesboth_B2": 10, "yesboth_B3": 5, "same_B2": 60, "same_B2_k1": 70, "same_B2_k3": 60, "same_ba": 90}
     for key, val in over.items():
         if key in ("raw", "cal"):
             v[key] = {**v[key], **val}
@@ -434,6 +434,36 @@ def test_outcome_order_boundaries_and_counting_note():
     assert "not run" in an.decision({"a": "H0", "b": "H0"}, {"a": 90, "b": 81})
     assert "amendment" in an.decision({"a": "H0", "b": "H0"}, {"a": 90, "b": 80})
     assert "Not covered" in an.decision({"a": "H0", "b": "H4"}, {})
+
+
+@pytest.mark.parametrize("ba,amended", [(50, "H5"), (69.99, "H5"), (70, "H2"), (90, "H2")])
+def test_amendment_the_w_same_clause_of_h2_needs_70_balanced_accuracy(ba, amended):
+    v = _values(cal={"B2": 40, "B3": 90}, same_B2=100, same_ba=ba)
+    assert an.outcome(v)[0] == amended and an.outcome(v, same_ba_min=0)[0] == "H2"
+    assert an.outcome({**v, "yesboth_B2": 40, "yesboth_B3": 5})[0] == "H2"          # the YesBoth clause does not depend on w_same
+
+
+def test_amendment_h3_cannot_be_assigned_below_70():
+    v = _values(cal={"B2": 60, "B3": 70, "B2_k1": 85, "B2_k3": 30}, same_B2_k1=80, same_B2_k3=50, same_ba=69)
+    assert an.outcome(v)[0] == "H5" and an.outcome(v, same_ba_min=0)[0] == "H3" and an.outcome({**v, "same_ba": 70})[0] == "H3"
+
+
+def test_an_always_yes_w_same_model_does_not_reach_h2_through_that_clause(built):
+    rows, edits = built["test"][1], built["test"][2]
+    # w_more: everything right except B2, always wrong; w_fewer: all "no", so YesBoth is 0; w_same: "yes" to everything
+    margin = {"w_more": lambda r: 1.0 if (r["answer"] == "yes") != (r["case"] == "B2_eq") else -1.0, "w_fewer": lambda r: -1.0,
+              "w_same": lambda r: 1.0}
+    logps = _logps(rows, lambda r: margin.get(r["kind"], lambda r: 1.0 if r["answer"] == "yes" else -1.0)(r))
+    for e in edits:
+        for name in ("relevant", "irrelevant"):
+            logps[e[name]["scene_id"]] = {"yes": 1.0 if e[name]["answer"] == "yes" else -1.0, "no": 0.0}
+    cal = {w: {"lambda": 0.0, "tau": 0.0} for w in WORDINGS}
+    rep = an.model_report(rows, logps, edits, cal, 20, 0)
+    assert rep["outcome"]["inputs"]["same_B2"] == 100 and rep["same_balanced_accuracy"] == 50
+    assert rep["outcome"]["code"] == "H5" and rep["outcome_original"]["code"] == "H2"
+    md = an.summary_md({"models": {"m": rep}, "calibration": {"m": {w: {**c, "tau_near_grid_edge": False} for w, c in cal.items()}},
+                        "cta": {}, "decision": "d", "decision_original": "o", "pass_rules": an.pass_rules({"m": rep})})
+    assert "Outcome **H5**" in md and "amendment): H2." in md and "decides nothing): o" in md
 
 
 # ------------------------------------------------------------------ attribution: models that fail in one place only
@@ -639,6 +669,8 @@ def test_prepare_and_dry_run_from_a_clean_data_directory(tmp_path):
     dst = _clean_copy(tmp_path)
     before = {p.name: p.read_bytes() for p in (dst / "data" / "manifests").glob("*.json")}
     out = str(dst / "out")
+    tracked = dst / "reports" / "stage12a" / "calibration.json"
+    committed = tracked.read_bytes() if tracked.exists() else None
     r = _job(dst, "prepare", "--out", out)
     assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
     assert "hash match with committed Stage 12A manifest: True" in r.stdout
@@ -662,7 +694,7 @@ def test_prepare_and_dry_run_from_a_clean_data_directory(tmp_path):
         assert ("counts_bare_digit" in a["models"][m]) == (m == "smolvlm2")
         assert a["cta"][m]["n"] == 200 and a["cta"][m]["unparseable"] == 0
         assert a["cta"][m]["written_count_1_accuracy"]["pct"] == 100 and a["cta"][m]["written_count_2_accuracy"]["pct"] == 100
-    assert not (dst / "reports" / "stage12a" / "calibration.json").exists()          # a dry run writes nothing tracked
+    assert (tracked.read_bytes() if tracked.exists() else None) == committed        # a dry run writes nothing tracked
 
     next((dst / "data" / "stage12a" / "images").glob("s12t*.png")).unlink()
     gone = _job(dst, "run", "--split", "test", "--dry-run", "--out", str(dst / "out2"))

@@ -309,10 +309,11 @@ def cmd_analyse(args, cfg):
     cta = {m: an12.cta_report(s["cta"], rows) for m, s in scores.items()}
     for m, rep in cta.items():
         rep["B2_against_frozen_raw"] = an12.cta_against_raw(rep, rows, scores[m]["logps"])
+    joint = {m: r["edits"]["raw"]["joint"]["pct"] for m, r in models.items()}
     result = {"BANNER": s12.BANNER, "limitation": an12.LIMITATION, "dry_run": args.dry_run, "calibration": cal["models"], "models": models,
               "cta": cta, "pass_rules": an12.pass_rules(models),
-              "decision": an12.decision({m: r["outcome"]["code"] for m, r in models.items()},
-                                        {m: r["edits"]["raw"]["joint"]["pct"] for m, r in models.items()}),
+              "decision": an12.decision({m: r["outcome"]["code"] for m, r in models.items()}, joint),
+              "decision_original": an12.decision({m: r["outcome_original"]["code"] for m, r in models.items()}, joint),
               "runs": {m: {k: s[k] for k in ("commit", "fingerprint", "n_items", "sec_per_item", "wall_seconds")} for m, s in scores.items()}}
     write_json_atomic(out / "analysis.json", result)
     md = an12.summary_md(result)

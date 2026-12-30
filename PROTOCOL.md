@@ -579,3 +579,14 @@ Owner decisions of 2026-12-28 on points the draft left open. Written before any 
 | count_then_answer | `w_more` only, both models, 200 test scenes (40 per case, stratified by k and near/far). Prompt: the `w_more` question, then "Count the [colour] [shape1]s, count the [shape2]s, then answer yes or no." Greedy decoding with at most **96 new tokens**, the same image preprocessing as choice scoring. The answer is the last standalone yes or no (`\b(yes\|no)\b`, case and punctuation ignored). An output that was cut off, or has no yes or no, is unparseable: counted wrong, and the numbers unparseable and cut off are reported. The two counts the model writes are parsed and logged when present, with the raw text. |
 | Distinct scenes | The forbidden set covers every earlier original and edited scene: main (train, pool, test) and the test edits; dev pool, dev eval and their edits (Stages 6 and 6c); `test_ext` and its edits; `test_ext2`; Stage 11a; the Stage 10b tinted pool; the generator-tuning scenes. `stage12_dev` and `stage12_test` are disjoint from each other in original and edited scenes. |
 | SmolVLM2 count scoring (added 2026-12-28, after the code and data and before any run) | SmolVLM2 has no single " 3" token: after "Assistant:" it writes a space and then the digit. Its Stage 12 count questions are scored **after that space**, and those counts decide every measure and rule. On `stage12_test` they are also scored on the bare digit, as a secondary measure, and both are reported. Qwen is unaffected. |
+
+### Stage 12 amendment 1 (2026-12-30: after seeing `stage12_dev`, before any `stage12_test` scoring)
+
+**Rule.** The `w_same` clauses of H2 and H3 count only if that model's calibrated `w_same` balanced accuracy on `stage12_test` is at least 70% (the mean of its accuracy on the true-"yes" and the true-"no" scenes, all 500). Below 70%:
+
+- **H2:** "`w_same` on B2 ≥ 80%" cannot satisfy the rule; the YesBoth clause is then the only way to meet that condition.
+- **H3:** "`w_same` on B2 at k = 1 minus at k = 3 ≥ 20 points" is not met, so H3 cannot be assigned to that model. The clause is not dropped from the rule.
+
+The outcome and the decision under the original rule are reported beside the amended ones and decide nothing. Nothing else changes.
+
+**Reason.** On dev, calibrated `w_same` balanced accuracy was 56.25% (SmolVLM2) and 63.19% (Qwen), so these clauses would read a question the models barely answer. SmolVLM2 answers "yes" on 5 of 300 dev scenes raw and on 220 of 300 calibrated.

@@ -326,24 +326,35 @@ def attribution(scenes, mode):
 
 
 # ------------------------------------------------------------------ outcomes
-def outcome(v):
-    """PROTOCOL.md Stage 12A table, checked in order. v: percentages (and AUC_tie) of one model."""
+SAME_BA_MIN = 70.0                                  # amendment 2026-12-30: kept here, not in the config, so session 1 stays valid
+
+
+def outcome(v, same_ba_min=SAME_BA_MIN):
+    """PROTOCOL.md Stage 12A table, checked in order. v: percentages (and AUC_tie) of one model. The `w_same` clauses of H2 and H3 can be
+    met only if the model's calibrated `w_same` balanced accuracy (v["same_ba"]) is at least same_ba_min; 0 gives the original rule."""
     cal, raw = v["cal"], v["raw"]
     notes = []
+    same_counts = v["same_ba"] >= same_ba_min - 1e-9
     if raw["B2"] >= 80 and raw["B1_near"] >= 80:
         return "H0", notes
     if cal["B2"] <= 65 and cal["B3"] <= 65 and cal["B4"] >= 80:
         return "H1", notes
-    if cal["B3"] >= 80 and cal["B2"] <= 65 and (v["yesboth_B2"] - v["yesboth_B3"] >= 20 or v["same_B2"] >= 80):
+    if cal["B3"] >= 80 and cal["B2"] <= 65 and (v["yesboth_B2"] - v["yesboth_B3"] >= 20 or (same_counts and v["same_B2"] >= 80)):
         if cal["B2_k1"] >= 80 and cal["B2_k3"] <= 50:
             notes.append("also a counting limit: calibrated B2 at k=1 >= 80 and at k=3 <= 50")
         return "H2", notes
-    if cal["B2"] <= 65 and cal["B2_k1"] >= 80 and cal["B2_k3"] <= 50 and v["same_B2_k1"] - v["same_B2_k3"] >= 20:
+    if cal["B2"] <= 65 and cal["B2_k1"] >= 80 and cal["B2_k3"] <= 50 and same_counts and v["same_B2_k1"] - v["same_B2_k3"] >= 20:
         return "H3", notes
     if (raw["B2"] <= 65 and v["auc_tie"] >= 90.0 and cal["B2"] >= 70 and cal["B2"] - raw["B2"] >= 15
             and cal["B1_near"] - raw["B1_near"] >= -5):
         return "H4", notes
     return "H5", notes
+
+
+def balanced_accuracy(scenes, w, mode):
+    """Mean of the accuracy on the true-"yes" scenes and on the true-"no" scenes of one wording, per cent."""
+    side = lambda truth: [right(s, w, mode) for s in scenes if s["w"][w]["truth"] is truth]
+    return 50 * sum(sum(x) / len(x) for x in (side(True), side(False)))
 
 
 def outcome_inputs(report):
@@ -357,7 +368,7 @@ def outcome_inputs(report):
     yb = report["yes_both"]["cal"]
     return {"raw": side("raw"), "cal": side("cal"), "auc_tie": report["wordings"]["w_more"]["auc"]["raw"]["AUC_tie"],
             "yesboth_B2": yb["B2_eq"]["pct"], "yesboth_B3": yb["B3_lt"]["pct"], "same_B2": same["by_case"]["B2_eq"]["pct"],
-            "same_B2_k1": same["B2_by_k"][1]["pct"], "same_B2_k3": same["B2_by_k"][3]["pct"]}
+            "same_B2_k1": same["B2_by_k"][1]["pct"], "same_B2_k3": same["B2_by_k"][3]["pct"], "same_ba": report["same_balanced_accuracy"]}
 
 
 def model_report(rows, logps, edits, cal, draws, seed):
@@ -397,9 +408,12 @@ def model_report(rows, logps, edits, cal, draws, seed):
         "B2_accuracy": {**paired_bootstrap(by_case["cal"]["B2_eq"], by_case["raw"]["B2_eq"], draws, seed),
                         "p": disc(by_case["cal"]["B2_eq"], by_case["raw"]["B2_eq"])},
         "worst_case": worst_case_bootstrap(by_case["cal"], by_case["raw"], draws, seed)}
+    rep["same_balanced_accuracy"] = balanced_accuracy(scenes, "w_same", "cal")
     values = outcome_inputs(rep)
     code, notes = outcome(values)
     rep["outcome"] = {"code": code, "notes": notes, "inputs": values}
+    code, notes = outcome(values, same_ba_min=0)    # as written before the amendment; reported beside, decides nothing
+    rep["outcome_original"] = {"code": code, "notes": notes}
     return rep
 
 
@@ -487,9 +501,14 @@ LIMITATION = ("Known limitation: the distractor design limits c2 to 2 or 3 in B3
 def summary_md(an):
     f = lambda x: "-" if x is None else f"{x:.1f}"
     L = [f"# Stage 12A: frozen five-case diagnostic", "", f"**{BANNER}**", "", LIMITATION, "", f"Decision: {an['decision']}", ""]
+    if "decision_original" in an:
+        L += [f"Decision under the original H2/H3 rule (reported beside, decides nothing): {an['decision_original']}", ""]
     for name, rep in an["models"].items():
         cal = an["calibration"][name]
         L += [f"## {name}", "", f"Outcome **{rep['outcome']['code']}**. {' '.join(rep['outcome']['notes'])}", "",
+              f"Original rule (before the 2026-12-30 amendment): {rep['outcome_original']['code']}. "
+              f"{' '.join(rep['outcome_original']['notes'])} Calibrated `w_same` balanced accuracy {f(rep['same_balanced_accuracy'])}% "
+              f"(the `w_same` clauses of H2 and H3 count from {SAME_BA_MIN:g}%).", "",
               "Calibration (dev): " + "; ".join(f"{w} λ={c['lambda']}, τ={c['tau']}" + (" (NEAR GRID EDGE)" if c["tau_near_grid_edge"] else "")
                                                for w, c in cal.items()), "",
               "| Wording | Mode | " + " | ".join(CASES) + " | B2 k=1 | k=2 | k=3 | worst |", "|" + "---|" * 11]
