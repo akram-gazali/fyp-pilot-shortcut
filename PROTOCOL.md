@@ -590,3 +590,32 @@ Owner decisions of 2026-12-28 on points the draft left open. Written before any 
 The outcome and the decision under the original rule are reported beside the amended ones and decide nothing. Nothing else changes.
 
 **Reason.** On dev, calibrated `w_same` balanced accuracy was 56.25% (SmolVLM2) and 63.19% (Qwen), so these clauses would read a question the models barely answer. SmolVLM2 answers "yes" on 5 of 300 dev scenes raw and on 220 of 300 calibrated.
+
+### Stage 12 amendment 2 (2026-12-31: written after the 12A results, before any 12B code, data or run)
+
+Owner decisions. Where this differs from the Stage 12B text above, this holds. Stage 12B is still not active.
+
+1. **New arm `matched_unpaired`.** Each slot of `sift_pairs` is filled by an unrelated single scene with the same case, near/far, k, answer and distractor flags, in the same batch order. It is also matched on c1, c2 and total objects. No two of its scenes are an original and its edit. `group_balanced` stays. Reason: `sift_pairs` has 56 B2 and 70 B1_near examples against 30 and 40 in `group_balanced`, so a win could come from the mix of cases.
+2. **Gate condition (1).** Mean joint score of `sift_pairs` is at least 3 points above **both** `group_balanced` and `matched_unpaired`, and higher in 3 of 3 seeds against each; **and** its mean raw B1_near/B2 mean (below) is not below that of either. Reason: 80% of the 12A test's relevant edits have the answer "yes", so a lean towards "yes" raises the joint score.
+3. **Gate condition (2).** Mean over seeds of the **mean of recalibrated B1_near accuracy and recalibrated B2 accuracy** of `sift_pairs` is at least that of `matched_random_recalibrated` + 5 points, or mean `AUC_tie` of `sift_pairs` is at least that of `matched_random` + 3.0. Reason: in 12A calibration moved B1 and B2 in opposite directions.
+4. **Outcomes.** Added: if `sift_pairs` is within 3 points of `matched_unpaired` on joint score and both beat `matched_random_recalibrated` by more than 5 points on the recalibrated B1_near/B2 mean, the finding is that the mix of cases matters, not pairing. Any result that fits none of the listed outcomes is reported as **inconclusive**, and no Stage 12D training study follows from it without a new written amendment.
+5. **`compare_cs` evaluation:** 390 scenes: B1 60 near and 30 far, B2 120 (40 per k), 60 each of B3, B4 and B5. Its **joint score is the average of the five per-case joint scores**, so the larger cases don't dominate. `compare_cc` stays at 300 scenes (60 per case).
+
+"B1_near/B2 mean" = (accuracy on B1_near + accuracy on B2) / 2.
+
+### Stage 12B clarifications (2026-12-31: written after the 12A results, before any 12B code, data or run)
+
+| Point | Rule |
+|---|---|
+| "≈" and "far above" | "≈" = within 3 points on joint score and within 5 points on the B1_near/B2 mean. "Far above" = more than 5 points. Sub-cases A and B use the B1_near/B2 mean, as gate condition (2) does |
+| Raw or recalibrated | Gate conditions (1), (3) and (4) are read raw |
+| `stage12_test` | Never read. The forbidden set of every new scene covers both original and edited `stage12_test` scenes; their hashes are re-derived from seeds, and nothing but the hashes is kept. The job rebuilds only `stage12_dev` |
+| Items scored | On each 12B evaluation scene: `w_more` with both edits, `w_fewer` and the two count questions. No `w_same`, `w_scope`, `w_order` or `count_then_answer` |
+| Shared base | 200 natural-distribution examples of `stage12_pool`: 80 `count_cs`, 80 `exists_cs` (40 yes, 40 no), 40 `compare_shape`. The same for every arm of a seed |
+| Relevant-edit pairs (60) | Each has one B1_near image ("yes") and one "no" image: 40 with B2 (k spread evenly), 20 with B3. Half start from the B1_near image, half from the other. Single-object edits |
+| Irrelevant-edit pairs (40) | 10 in B1 (5 near, 5 far; both "yes"), 30 across B2 to B5 (8, 8, 7, 7; both "no"). The edit keeps the case, near/far and k, not only the answer. So `sift_pairs` holds B1_near 70, B1_far 10, B2 56, B3 36, B4 14, B5 14: 80 yes, 120 no |
+| Batch order | Every arm: 50 comparison batches and 50 shared-base batches of 4, interleaved in one order fixed by the seed, so arms differ only in content. A pair stays in one batch (2 pairs per batch) |
+| Distractors | Every case-built example balances the two distractor flags as in 12A (each of the four combinations in a quarter of a case; B1 carries the mix but is never flagged). Where a count doesn't divide by four, as evenly as possible, with the actual numbers reported. If a slot can't be filled under the rules the build stops; no rule is loosened. Error with and without each flag is reported per arm (secondary, not in the gate) |
+| Frozen reference | Frozen SmolVLM2 is scored once on the same items |
+| SmolVLM2 counts | Scored after the space, as in 12A |
+| Build | The builder logs progress per case |
