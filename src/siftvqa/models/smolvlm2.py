@@ -132,7 +132,8 @@ class SmolVLM2Adapter(ModelAdapter):
         bs, max_steps = cfg["batch_size"], cfg.get("max_steps")
         for _ep in range(cfg.get("epochs", 1)):             # Stage 10a: each epoch reshuffles the same examples; epoch 1 = the one-pass order
             order = examples[:]
-            rng.shuffle(order)
+            if not cfg.get("fixed_order"):          # Stage 12B: the job gives the batches in order; default unchanged
+                rng.shuffle(order)
             for i in range(0, len(order), bs):
                 rows = order[i:i + bs]
                 batch = self._train_batch(rows, [targets[r["answer"]] for r in rows])

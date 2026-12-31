@@ -105,6 +105,11 @@ def earlier_scenes(gcfg):
     return out
 
 
+def hashes_of(scenes):
+    """Content hashes of scenes; Stage 12B uses it to keep only the hashes of the re-derived Stage 12 splits."""
+    return {scene_hash(s) for s in scenes}
+
+
 def audit_split(images, scenes, rows, edits):
     """Every label re-derived from the pixels. count_cs, count_s and w_more go through siftvqa.audit; the other wordings are recomputed here
     from the two pixel counts. -> list of problems."""

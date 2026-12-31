@@ -1,0 +1,31 @@
+# Stage 12B (PROTOCOL.md "Stage 12", amendment 2, clarifications): pair-training pilot, SmolVLM2 first. DEV / PILOT ONLY.
+# NOT ACTIVE: a real run is refused while this is false. Needs the owner's written approval.
+active: false
+pool_namespace: stage12_pool
+eval_namespace: stage12b_eval
+seeds: [101, 102, 103]
+arms: [matched_random, group_balanced, matched_unpaired, sift_pairs]
+model:
+  model_id: HuggingFaceTB/SmolVLM2-2.2B-Instruct
+  revision: be92141c8d0ceb98596a923c308ac2bbb4a7c466
+  resolution: 384
+  dtype: fp16
+  batch_size: 8                 # evaluation
+train: {batch_size: 4, lr: 0.00005, epochs: 1, lora_r: 16}
+eval:
+  compare_cs: {near: 60, far: 30, b2_k: [40, 40, 40], B3_lt: 60, B4_lt0: 60, B5_zero: 60}
+  compare_cc: {near: 30, far: 30, b2_k: [20, 20, 20], B3_lt: 60, B4_lt0: 60, B5_zero: 60}
+shared_base: {count_cs: 80, exists_cs_yes: 40, exists_cs_no: 40, compare_shape: 40}
+compare_quota: {"yes": 80, "no": 120}                   # every arm (quoted: YAML reads bare yes/no as booleans)
+group_balanced: {near: 40, far: 40, b2_k: [10, 10, 10], B3_lt: 30, B4_lt0: 30, B5_zero: 30}
+sift_pairs:
+  relevant: {b2_k: [14, 13, 13], B3_lt: 20}             # the "no" member; the other is B1_near
+  irrelevant: {near: 5, far: 5, b2_k: [3, 3, 2], B3_lt: 8, B4_lt0: 7, B5_zero: 7}
+# recalibration of the cut-off on stage12_dev, as Stage 12A
+lambdas: [0.0, 0.5, 1.0]
+tau_min: -15.0
+tau_max: 15.0
+tau_step: 0.05
+tau_edge: 0.5
+curve_half_width: 1.0
+blank_rgb: [128, 128, 128]

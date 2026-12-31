@@ -193,6 +193,8 @@ def test_every_script_that_makes_scenes_is_covered_by_the_forbidden_set():
         "build_stage6c.py", "build_stage7.py", "build_stage8.py", "build_stage8a.py", "build_stage9.py", "build_stage10b.py",
         "build_stage11a.py", "build_stage12a.py", "diagnose_stage8a.py", "analyse_stage6b_followup.py", "analyse_stage12_0.py")}
     covered |= {"src/siftvqa/" + n for n in ("scene.py", "devdata.py", "edits.py", "compsplit.py", "planted.py", "stage12data.py")}
+    # Stage 12B comes after 12A: build_stage12b forbids every 12A scene itself, so 12A's set does not change. A later builder must forbid 12B's.
+    covered |= {"src/siftvqa/stage12bdata.py"}
     assert users - covered == set()
 
 
