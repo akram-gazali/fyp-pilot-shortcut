@@ -619,3 +619,12 @@ Owner decisions. Where this differs from the Stage 12B text above, this holds. S
 | Frozen reference | Frozen SmolVLM2 is scored once on the same items |
 | SmolVLM2 counts | Scored after the space, as in 12A |
 | Build | The builder logs progress per case |
+
+#### Addition to amendment 2 (2026-12-31: before any 12B code, data or run)
+
+**Why.** A B1_near image can be made from a B3 image by a single-object edit in only one way: reshaping a C-coloured S2 object into the target (C, S1). A B3 image built under the 12A rule without the flag holds no same-colour distractor, so it has no such edit: **0 of 300** generated scenes had one, in every unflagged setting tried. The 20 B3 relevant pairs could therefore not be balanced on the drop_shape flag.
+
+1. **Exception:** a B3 image of a `sift_pairs` relevant pair that is unflagged for drop_shape holds **exactly one C-coloured S2 object and no (C, S3) object**. One is not enough to flip the answer. The exception also covers the matched slots in `matched_unpaired`, and nothing else: `group_balanced`, the evaluation scenes and every other example keep the 12A rule (unflagged means none present).
+2. **`matched_unpaired`** also matches, slot by slot and for every slot, the number of C-coloured S2 objects and of (C, S3) objects.
+3. **Flags** are computed by the drop_color and drop_shape what-if rules themselves, not from whether a distractor is present.
+4. **B4 in `sift_pairs`** splits 4/4/4/2 across the four flag combinations, because pair members share flags. It is reported, and `matched_unpaired` copies it.
