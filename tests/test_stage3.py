@@ -105,6 +105,7 @@ def test_plan_sums_to_budget():
     assert sum(v for k, v in make_plan(401, {"count_cs": .4, "exists_cs": .4, "compare_shape": .2}, .5).items() if k != "exists_yes") == 401
 
 
+@pytest.mark.slow
 def test_paired_edits():
     made = 0
     for i in range(60):

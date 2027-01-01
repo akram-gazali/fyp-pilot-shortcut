@@ -292,6 +292,7 @@ def _job(dst, *args):
                           env={"PATH": "/usr/bin:/bin", "PYTHONPATH": str(dst / "src")})
 
 
+@pytest.mark.slow
 def test_prepare_and_dry_run_from_a_clean_data_directory(tmp_path):
     dst = _clean_copy(tmp_path)
     out = str(dst / "out")
