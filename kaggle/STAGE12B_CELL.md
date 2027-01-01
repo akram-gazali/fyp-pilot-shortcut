@@ -1,5 +1,5 @@
 # Stage 12B Kaggle job (DEV / PILOT ONLY): pair-training pilot, SmolVLM2, one session
-**NOT ACTIVE. Do not run.** The cell holds a placeholder until the owner approves Stage 12B in writing: `<ACTIVATION_COMMIT>` is filled at activation. Once filled, do not edit the hash.
+Active from 2027-01-01 on the owner's written approval, SmolVLM2 only. The cell is pinned to the activation commit; do not edit the hash.
 
 Accelerator **GPU T4**, Internet **On**. The commit the cell names must be pushed to GitHub first. `stage12_test` is never built or read by this job.
 
@@ -15,7 +15,7 @@ Estimated GPU time: about 3.3 to 4 h, one session (13 runs; details and assumpti
 set -euo pipefail
 nvidia-smi -L || { echo "STOP: no GPU. Set Accelerator to GPU T4 in the notebook settings."; exit 1; }
 export CUDA_VISIBLE_DEVICES=0 HF_HOME=/kaggle/temp/hf
-C=<ACTIVATION_COMMIT>
+C=64263889b8a55aa1233fb3e92b779fc8be51ebbf
 R=/kaggle/temp/fyp-pilot-shortcut
 O=/kaggle/working/stage12b_results
 mkdir -p $O

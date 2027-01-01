@@ -223,9 +223,10 @@ def test_config_is_active_for_smolvlm2_only():
     assert CFG["active"] is True and "SmolVLM2" in CFG["model"]["model_id"] and CFG["seeds"] == [101, 102, 103] and CFG["model"]["revision"].startswith("be92141c")
 
 
-def test_cell_holds_a_placeholder():
+def test_cell_is_pinned_to_one_full_commit():
     t = (ROOT / "kaggle" / "STAGE12B_CELL.md").read_text()
-    assert "C=<ACTIVATION_COMMIT>" in t and "NOT ACTIVE" in t and "git checkout -q -f $C" in t
+    assert len(re.findall(r"^C=[0-9a-f]{40}$", t, re.M)) == 1 and not re.findall(r"^C=<", t, re.M)
+    assert "NOT ACTIVE" not in t and "git checkout -q -f $C" in t
     assert "--resume-from /kaggle/input" in t and "Save & Run All" in t and "RUN INCOMPLETE" in t
 
 
