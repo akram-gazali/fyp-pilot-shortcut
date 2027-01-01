@@ -352,7 +352,7 @@ Approved by the owner on 2026-12-18 (drafted the same day); `configs/stage11a.ya
 
 **Status:** DRAFT, written 2026-12-26 before any Stage 12 code, data or run. It becomes active only on the owner's written approval, recorded in the decision log; Stage 12A and 12B are activated separately. Nothing in it changes an earlier stage's result.
 
-**Activation:** Stage 12A is ACTIVE from 2026-12-28 on the owner's written approval (`configs/stage12a.yaml` `active: true`). Stage 12B is not active.
+**Activation:** Stage 12A is ACTIVE from 2026-12-28 on the owner's written approval (`configs/stage12a.yaml` `active: true`). Stage 12B is ACTIVE for SmolVLM2 only from 2027-01-01 on the owner's written approval (`configs/stage12b.yaml` `active: true`); Qwen is not built and not active.
 
 **Why.** Every training study so far (Stages 7, 9, 10a, 10b, 11a) ran into the same problem: too little room to improve. The paired edits are the one place with clear room. A post hoc look at Stage 7's saved margins (relevant edits only, 1,038 of 1,393 sets, EXPLORATORY) found:
 

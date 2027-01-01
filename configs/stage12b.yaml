@@ -1,6 +1,6 @@
 # Stage 12B (PROTOCOL.md "Stage 12", amendment 2, clarifications): pair-training pilot, SmolVLM2 first. DEV / PILOT ONLY.
-# NOT ACTIVE: a real run is refused while this is false. Needs the owner's written approval.
-active: false
+# ACTIVE from 2027-01-01 for SmolVLM2 only (owner approval, PROTOCOL.md); a real run is refused while this is false.
+active: true
 pool_namespace: stage12_pool
 eval_namespace: stage12b_eval
 seeds: [101, 102, 103]

@@ -219,8 +219,8 @@ def test_train_shuffles_unless_a_fixed_order_is_asked():
     assert "fixed_order" not in (ROOT / "colab" / "stage9s_smolvlm.py").read_text()
 
 
-def test_config_is_inactive():
-    assert CFG["active"] is False and CFG["seeds"] == [101, 102, 103] and CFG["model"]["revision"].startswith("be92141c")
+def test_config_is_active_for_smolvlm2_only():
+    assert CFG["active"] is True and "SmolVLM2" in CFG["model"]["model_id"] and CFG["seeds"] == [101, 102, 103] and CFG["model"]["revision"].startswith("be92141c")
 
 
 def test_cell_holds_a_placeholder():
@@ -298,8 +298,12 @@ def test_prepare_and_dry_run_from_a_clean_data_directory(tmp_path):
     assert r.returncode == 0, r.stdout[-3000:] + r.stderr[-3000:]
     assert "hash match with committed Stage 12B manifest: True" in r.stdout and "stage12_test was not built" in r.stdout
     assert not list(dst.glob("data/**/*test*.jsonl")), "a test file was written"
+    config_path = dst / "configs" / "stage12b.yaml"                      # an inactive config still refuses a real run
+    text = config_path.read_text()
+    config_path.write_text(text.replace("active: true", "active: false"))
     real = _job(dst, "run", "--out", out)
     assert real.returncode != 0 and "not active" in real.stdout + real.stderr
+    config_path.write_text(text)
     for args in (["run", "--dry-run"], ["analyse", "--dry-run"]):
         r = _job(dst, *args, "--out", out)
         assert r.returncode == 0, str(args) + r.stdout[-3000:] + r.stderr[-3000:]
