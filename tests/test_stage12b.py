@@ -226,6 +226,7 @@ def test_config_is_inactive():
 def test_cell_holds_a_placeholder():
     t = (ROOT / "kaggle" / "STAGE12B_CELL.md").read_text()
     assert "C=<ACTIVATION_COMMIT>" in t and "NOT ACTIVE" in t and "git checkout -q -f $C" in t
+    assert "--resume-from /kaggle/input" in t and "Save & Run All" in t and "RUN INCOMPLETE" in t
 
 
 # ------------------------------------------------------------------ gate
@@ -307,3 +308,42 @@ def test_prepare_and_dry_run_from_a_clean_data_directory(tmp_path):
     assert a["gate"]["outcomes"] == [an.INCONCLUSIVE] or a["gate"]["outcomes"]          # identical stand-in arms: no win
     assert not a["gate"]["conditions"]["1_pairing_helps"]
     assert len(list(Path(out).glob("scores_*.json"))) == 13
+    assert an.RETENTION_NOTE in (Path(out) / "summary.md").read_text()
+    again = _job(dst, "run", "--dry-run", "--out", str(dst / "out2"), "--resume-from", out)
+    assert again.returncode == 0, again.stdout[-3000:] + again.stderr[-3000:]
+    assert again.stdout.count("reused from an earlier session") == 13 and again.stdout.count("skip (complete)") == 13
+
+
+def _earlier(folder, name="frozen", **change):
+    rec = {"fingerprint": "fp", "commit": "c1", "complete": True, "logps": {"a": 0, "b": 0}, **change}
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / f"scores_{name}.json").write_text(json.dumps(rec))
+
+
+def _reuse(source, out):
+    out.mkdir(exist_ok=True)
+    JOB.reuse(source, out, ["frozen", "sift_pairs_seed101"], "fp", {"a", "b"}, "c1")
+
+
+def test_finished_runs_of_an_earlier_session_are_reused(tmp_path):
+    _earlier(tmp_path / "input" / "notebook" / "stage12b_results")
+    _reuse(tmp_path / "input", tmp_path / "out")
+    assert [p.name for p in (tmp_path / "out").iterdir()] == ["scores_frozen.json"]
+    _reuse(tmp_path / "nothing_attached", tmp_path / "empty")
+    assert not list((tmp_path / "empty").iterdir())
+
+
+@pytest.mark.parametrize("change, message", [({"fingerprint": "other"}, "different data or configuration"), ({"commit": "c2"}, "scored at commit"),
+                                             ({"complete": False}, "not a complete run"), ({"logps": {"a": 0}}, "not a complete run")])
+def test_a_run_from_another_job_stops_the_reuse(tmp_path, change, message):
+    _earlier(tmp_path / "input", **change)
+    with pytest.raises(SystemExit, match=message):
+        _reuse(tmp_path / "input", tmp_path / "out")
+    assert not list((tmp_path / "out").iterdir())
+
+
+def test_two_different_copies_stop_the_reuse(tmp_path):
+    _earlier(tmp_path / "input" / "one")
+    _earlier(tmp_path / "input" / "two", extra=1)
+    with pytest.raises(SystemExit, match="different copies"):
+        _reuse(tmp_path / "input", tmp_path / "out")

@@ -107,6 +107,10 @@ def gate(values):
     return {"conditions": conditions, "outcomes": found or [INCONCLUSIVE]}
 
 
+RETENTION_NOTE = ("Retention: counts are scored after the space but trained on bare digits, so a change from the frozen model is not evidence "
+                  "of lost counting skill. Gate (4) compares two trained arms.")
+
+
 def summary_md(result):
     f = lambda x: "-" if x is None else f"{x:.1f}"
     L = ["# Stage 12B: pair-training pilot (SmolVLM2)", "", f"**{BANNER}**", "",
@@ -114,7 +118,7 @@ def summary_md(result):
          "| Arm | " + " | ".join(GATE_KEYS) + " |", "|" + "---|" * (len(GATE_KEYS) + 1)]
     for arm, s in result["arms"].items():
         L.append(f"| {arm} | " + " | ".join(f"{f(s[k]['mean'])} ({f(s[k]['min'])} to {f(s[k]['max'])})" for k in GATE_KEYS) + " |")
-    L += ["", "Frozen: " + ", ".join(f"{k} {f(result['frozen'][k])}" for k in GATE_KEYS), "", "## Gate", ""]
+    L += ["", "Frozen: " + ", ".join(f"{k} {f(result['frozen'][k])}" for k in GATE_KEYS), "", RETENTION_NOTE, "", "## Gate", ""]
     L += [f"- {k}: {v}" for k, v in result["gate"]["conditions"].items()] + ["", "Outcome(s):"] + [f"- {o}" for o in result["gate"]["outcomes"]]
     L += ["", "## Distractors (secondary): w_more raw error %, with / without the flag, mean over seeds", "",
           "| Arm | Flag | " + " | ".join(s12.CASES[1:]) + " |", "|" + "---|" * 6]

@@ -4,6 +4,7 @@ stage12_test is never read: prepare rebuilds stage12_dev only.
 
   python colab/stage12b_pairs.py prepare                  # CPU: rebuild the data and check the committed hashes
   python colab/stage12b_pairs.py run --out O              # GPU; resumable, one scores file per run
+  python colab/stage12b_pairs.py run --out O --resume-from DIR   # also reuse finished runs of an earlier session found under DIR
   python colab/stage12b_pairs.py analyse --out O          # CPU
   python colab/stage12b_pairs.py run --dry-run --out O    # CPU stand-in (predictions follow the truth)
 
@@ -137,6 +138,26 @@ def done(path, fp):
     return bool(rec.get("complete"))
 
 
+def reuse(source, out, names, fp, keys, commit):
+    """Copy the finished runs of an earlier session (anywhere under `source`) into `out`. A run is reused only if it comes from the same data
+    and configuration (fingerprint), the same commit and the same items; anything else stops the job before any GPU work."""
+    for name in names:
+        target, found = out / f"scores_{name}.json", sorted(Path(source).rglob(f"scores_{name}.json"))
+        if target.exists() or not found:
+            continue
+        if len({sha256_file(p) for p in found}) > 1:
+            sys.exit(f"STOP: {len(found)} different copies of scores_{name}.json under {source}; attach one earlier output only")
+        rec = json.loads(found[0].read_text())
+        if rec.get("fingerprint") != fp:
+            sys.exit(f"STOP: {found[0]} comes from a different data or configuration (fingerprint {rec.get('fingerprint')}, now {fp})")
+        if rec.get("commit") != commit:
+            sys.exit(f"STOP: {found[0]} was scored at commit {rec.get('commit')}, this job is at {commit}")
+        if not rec.get("complete") or set(rec.get("logps", {})) != keys:
+            sys.exit(f"STOP: {found[0]} is not a complete run of these items")
+        target.write_bytes(found[0].read_bytes())
+        print("reused from an earlier session:", found[0])
+
+
 def check_images(rows):
     missing = [str(r.get("path", r.get("image_path"))) for r in rows if not Path(r.get("path", r.get("image_path"))).exists()]
     if missing:
@@ -198,6 +219,9 @@ def cmd_run(args, cfg):
         for arm in cfg["arms"]:
             check_images(train_rows(arm, seed))
     print(f"{b12.BANNER}\n{len(items)} items per run; 1 frozen run and {len(cfg['arms']) * len(cfg['seeds'])} training runs", flush=True)
+    if args.resume_from:
+        names = ["frozen", *(f"{a}_seed{s}" for s in cfg["seeds"] for a in cfg["arms"])]
+        reuse(args.resume_from, out, names, fp, {i["key"] for i in items}, job.commit())
     one_run(args, cfg, out, "frozen", "frozen", None, fp, items)
     for seed in cfg["seeds"]:
         for arm in cfg["arms"]:
@@ -232,6 +256,7 @@ def main():
     ap.add_argument("cmd", choices=["prepare", "run", "analyse"])
     ap.add_argument("--out", default=DEFAULT_OUT)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--resume-from", help="run: folder holding an earlier session's output")
     ap.add_argument("--skip-version-check", action="store_true")
     args = ap.parse_args()
     cfg = config()
